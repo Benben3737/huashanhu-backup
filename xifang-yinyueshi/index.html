@@ -642,6 +642,11 @@ nav.periods a.active .yr { color: #33524e; }
 .hsh-back { margin-left: auto; font-size: 13.5px; color: #d5f3ef; text-decoration: none; }
 .hsh-back:hover { color: #8ecfc8; }
 </style>
+<style>
+.bg-panel { background: var(--bg-raise); border: 1px solid var(--line); border-left: 3px solid var(--lake, #8ecfc8); border-radius: 12px; padding: 14px 18px; margin: 0 0 6px; }
+.bg-panel .bg-text { margin: 0; color: var(--soft); }
+.sec-head.bghead .sec-tag { background: rgba(142,207,200,.12); color: var(--lake-deep, #d5f3ef); border: 1px solid var(--lake, #8ecfc8); }
+</style>
 </head>
   <body>
 <div class="hsh-bar"><div class="hsh-bar-inner"><a class="hsh-brand" href="../index.html">化山湖</a><span class="hsh-crumb">社区作品 · 音乐</span><a class="hsh-back" href="../community.html">← 返回社区作品</a></div></div>
@@ -1703,8 +1708,10 @@ nav.periods a.active .yr { color: #33524e; }
 
           '<div class="sec-head know"><h2>知识点框架</h2><span class="sec-tag">先搭骨架</span></div>' +
           '<div class="ctable"><div class="crow head"><div>人物</div><div>代表作</div><div>一句话要点</div></div>' + rows + "</div>" +
+          '<div class="sec-head bghead"><h2>社会背景概述</h2><span class="sec-tag">时代背景</span></div>' +
+          '<div class="bg-panel"><p class="bg-text">' + esc(p.name) + '的社会背景概述（待补充：点页面顶部「✎ 编辑文字」进入编辑模式后，点这一段即可填写，填完点「💾 保存到服务器」。）</p></div>' +
           (hasDefns
-            ? '<div class="sec-head termq"><h2>名词解释</h2><span class="sec-tag">考「点」· 每题 4–6 分</span></div>' +
+            ? '<div class="sec-head termq"><h2>名词解释</h2></div>' +
               '<p class="sec-note">一句话定性＋核心特征＋代表人物或作品，求准、求全。本期 ' + defnTotal + ' 条已并入完整答案，可直接背诵。</p>' +
               defns
             : '<p class="terms-label">核心术语清单 <span>名词解释高频点，逐条过：一句话定性＋特征＋一例</span></p>' +
@@ -1977,26 +1984,44 @@ nav.periods a.active .yr { color: #33524e; }
     ".book-card .role", ".topbar-title .name", ".topbar-title .tag",
     ".p-head .p-no", ".sec-head .sec-tag", ".division", "footer.site"].join(",");
   function els() { return Array.prototype.slice.call(document.querySelectorAll(SEL)); }
-  function fp(el) { return (el.innerText || "").replace(/\s+/g, " ").trim().slice(0, 60); }
-  var pristine = [], baseline = [];
+  function fp(el) { return (el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 60); }
+  var pristine = [], baseline = [], editsCache = null, applied = {};
   function snapPristine() { pristine = els().map(fp); }
   function snapBaseline() { baseline = els().map(function (el) { return el.innerHTML; }); }
+  function applyEdits() {
+    if (!editsCache) return;
+    var e = els();
+    Object.keys(editsCache).forEach(function (k) {
+      if (applied[k]) return;
+      var rec = editsCache[k];
+      if (!rec || !rec.html) return;
+      var hint = parseInt(k.slice(1), 10);
+      var target = -1;
+      if (!isNaN(hint) && e[hint] && rec.orig && fp(e[hint]) === rec.orig) target = hint;
+      if (target < 0 && rec.orig) {
+        for (var i = 0; i < e.length; i++) {
+          if (fp(e[i]) === rec.orig) { target = i; break; }
+        }
+      }
+      if (target < 0 || !e[target]) return;
+      e[target].innerHTML = rec.html;
+      e[target].setAttribute("data-ovr", k);
+      applied[k] = true;
+    });
+    snapBaseline();
+  }
   function load() {
     snapPristine(); snapBaseline();
     fetch(API, { method: "GET" }).then(function (r) { return r.json(); }).then(function (j) {
       if (!j || !j.ok || !j.edits) return;
-      var e = els();
-      Object.keys(j.edits).forEach(function (k) {
-        var i = parseInt(k.slice(1), 10);
-        if (isNaN(i) || !e[i]) return;
-        var rec = j.edits[k];
-        if (rec.orig && pristine[i] && rec.orig !== pristine[i]) return;
-        e[i].innerHTML = rec.html;
-      });
-      snapBaseline();
+      editsCache = j.edits;
+      applyEdits();
+      setTimeout(applyEdits, 600);
+      setTimeout(applyEdits, 1800);
     }).catch(function () {});
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", load); else load();
+  window.addEventListener("hashchange", function () { setTimeout(applyEdits, 350); });
   function save() {
     var status = document.getElementById("cloud-save-status");
     var token = sessionStorage.getItem("xifang_edit_token");
@@ -2006,24 +2031,62 @@ nav.periods a.active .yr { color: #33524e; }
       sessionStorage.setItem("xifang_edit_token", token);
     }
     var e = els(), items = [];
+    // Realign each element to its true key before pairing content with fingerprints:
+    // elements carrying a previous cloud edit keep that key; others are matched to
+    // the pristine fingerprint list by value (position-preferred), never by raw index alone.
+    var keyOf = new Array(e.length), used = {};
     e.forEach(function (el, i) {
-      if (el.innerHTML !== baseline[i]) items.push({ key: "b" + i, html: el.innerHTML, orig: pristine[i] });
+      var ovr = el.getAttribute("data-ovr");
+      if (ovr && editsCache && editsCache[ovr]) { keyOf[i] = parseInt(ovr.slice(1), 10); used[keyOf[i]] = true; }
+    });
+    e.forEach(function (el, i) {
+      if (keyOf[i] != null) return;
+      var f = fp(el);
+      if (pristine[i] === f && !used[i]) { keyOf[i] = i; used[i] = true; return; }
+      var best = -1, bestDist = 1e9;
+      for (var j = 0; j < pristine.length; j++) {
+        if (used[j] || pristine[j] !== f) continue;
+        var dist = Math.abs(j - i);
+        if (dist < bestDist) { bestDist = dist; best = j; }
+      }
+      if (best >= 0) { keyOf[i] = best; used[best] = true; }
+    });
+    e.forEach(function (el, i) {
+      if (keyOf[i] == null) return;
+      if (el.innerHTML === baseline[i]) return;
+      var k = "b" + keyOf[i];
+      var orig = (editsCache && editsCache[k]) ? editsCache[k].orig : pristine[keyOf[i]];
+      items.push({ key: k, html: el.innerHTML, orig: orig, elIdx: i });
     });
     if (!items.length) { status.textContent = "没有改动需要保存。"; return; }
-    status.textContent = "正在保存 " + items.length + " 处改动…";
-    fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ token: token, items: items }) })
-      .then(function (r) { return r.json(); })
-      .then(function (j) {
-        if (j && j.ok) {
-          snapBaseline();
-          var d = new Date();
-          status.textContent = "✓ 已保存到服务器（" + d.getHours() + ":" + ("0" + d.getMinutes()).slice(-2) + "），刷新或换设备打开都是新内容。";
-        } else {
-          sessionStorage.removeItem("xifang_edit_token");
-          status.textContent = "保存失败：" + ((j && j.error) || "未知错误") + "，请重试。";
-        }
-      })
-      .catch(function () { status.textContent = "保存失败：网络错误，请重试。"; });
+    if (items.length > 30) {
+      status.textContent = "一次改动过多（" + items.length + " 处），已取消保存以防出错。请分批改、分批保存；若你只改了几处却看到这条消息，请把这句话告诉站主。";
+      return;
+    }
+    var done = 0;
+    function fail(msg) {
+      if (msg === "bad token") sessionStorage.removeItem("xifang_edit_token");
+      status.textContent = "保存失败：" + msg + "（已保存 " + done + "/" + items.length + " 处），请重试。";
+    }
+    function next() {
+      if (done >= items.length) {
+        if (!editsCache) editsCache = {};
+        items.forEach(function (it) { editsCache[it.key] = { html: it.html, orig: it.orig }; applied[it.key] = true; if (e[it.elIdx]) e[it.elIdx].setAttribute("data-ovr", it.key); });
+        snapBaseline();
+        var d = new Date();
+        status.textContent = "✓ 已保存到服务器（" + d.getHours() + ":" + ("0" + d.getMinutes()).slice(-2) + "），刷新或换设备打开都是新内容。";
+        return;
+      }
+      status.textContent = "正在保存 " + (done + 1) + "/" + items.length + " 处改动…";
+      fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ token: token, items: [items[done]] }) })
+        .then(function (r) { return r.text().then(function (t) { var j = null; try { j = JSON.parse(t); } catch (e) {} return { status: r.status, j: j }; }); })
+        .then(function (res) {
+          if (res.j && res.j.ok) { done++; next(); }
+          else fail((res.j && (res.j.error || res.j.message || res.j.code)) || ("HTTP " + res.status));
+        })
+        .catch(function () { fail("网络错误"); });
+    }
+    next();
   }
   var btn = document.getElementById("cloud-save");
   if (btn) btn.addEventListener("click", save);
