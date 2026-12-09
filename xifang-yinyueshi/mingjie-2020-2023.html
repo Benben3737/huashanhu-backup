@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>上音 711 · 2020–2023 真题名解自测</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0b0d10;
+    --panel:#12161c;
+    --panel-2:#171d26;
+    --line:#262f3d;
+    --text:#f3f1ea;
+    --muted:#a8b0bc;
+    --faint:#7c8694;
+    --accent:#8ecfc8;
+    --accent-ink:#0b0d10;
+    --key:#f0968e;
+    --good:#8ecfc8;
+    --weak:#f0968e;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:"Noto Sans SC",-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  button{font-family:inherit;cursor:pointer;min-height:44px;}
+  .wrap{max-width:720px;margin:0 auto;padding:20px 16px 56px;}
+
+  /* ---------- header ---------- */
+  header{padding:10px 0 4px;}
+  h1{
+    font-family:"Noto Serif SC",serif;
+    font-size:clamp(24px,6vw,34px);
+    font-weight:900;
+    line-height:1.3;
+    margin:0 0 14px;
+    letter-spacing:.01em;
+  }
+  h1 .accent{color:var(--accent);}
+  .note{
+    border:1px solid var(--line);
+    background:var(--panel);
+    border-radius:10px;
+    padding:10px 14px;
+    font-size:14px;
+    color:var(--muted);
+    margin:0 0 10px;
+  }
+  .intro{font-size:15px;color:var(--text);margin:0 0 18px;}
+  .intro .key{color:var(--key);font-weight:700;}
+
+  /* ---------- controls ---------- */
+  .controls{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    padding:12px 0 4px;
+  }
+  .shuffle-toggle{
+    display:inline-flex;align-items:center;gap:10px;
+    min-height:44px;padding:6px 4px;cursor:pointer;user-select:none;
+    font-size:15px;font-weight:500;
+  }
+  .shuffle-toggle input{
+    -webkit-appearance:none;appearance:none;
+    width:48px;height:28px;border-radius:999px;flex:none;
+    background:#2a3342;border:1px solid var(--line);
+    position:relative;transition:background .18s ease;
+    margin:0;cursor:pointer;min-height:28px;
+  }
+  .shuffle-toggle input::after{
+    content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;
+    background:#c9d1dc;transition:transform .18s ease, background .18s ease;
+  }
+  .shuffle-toggle input:checked{background:var(--accent);border-color:var(--accent);}
+  .shuffle-toggle input:checked::after{transform:translateX(20px);background:var(--accent-ink);}
+  .shuffle-toggle input:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  .mode-tag{font-size:13px;color:var(--faint);}
+
+  /* ---------- progress ---------- */
+  .progress-line{
+    font-size:14px;color:var(--muted);
+    margin:14px 0 8px;
+    font-variant-numeric:tabular-nums;
+  }
+  .progress-line strong{color:var(--text);font-weight:700;}
+  .progress-line .n-known{color:var(--accent);font-weight:700;}
+  .progress-line .n-weak{color:var(--key);font-weight:700;}
+  .bar{height:6px;border-radius:999px;background:#1d242f;overflow:hidden;margin-bottom:20px;}
+  .bar > div{height:100%;background:var(--accent);border-radius:999px;transition:width .3s ease;width:0%;}
+
+  /* ---------- card ---------- */
+  .card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:28px 22px 22px;
+  }
+  .year-tag{
+    display:inline-block;
+    font-size:13px;font-weight:700;letter-spacing:.08em;
+    color:var(--accent);
+    border:1px solid var(--accent);
+    border-radius:999px;
+    padding:2px 12px;
+    margin-bottom:16px;
+  }
+  .term{
+    font-family:"Noto Serif SC",serif;
+    font-size:clamp(34px,9vw,48px);
+    font-weight:900;
+    line-height:1.25;
+    margin:0 0 6px;
+    word-break:break-word;
+  }
+  .site-name{font-size:14px;color:var(--faint);margin:0 0 4px;min-height:1.4em;}
+  .think-hint{font-size:14px;color:var(--muted);margin:14px 0 0;}
+  .answer{
+    margin-top:20px;
+    border-top:1px solid var(--line);
+    padding-top:18px;
+    font-size:16.5px;
+    line-height:1.9;
+    color:var(--text);
+  }
+  .answer .key{color:var(--key);font-weight:700;}
+  .answer-label{
+    font-size:12.5px;font-weight:700;letter-spacing:.1em;color:var(--accent);margin:0 0 8px;
+  }
+  .answer-body{margin:0;}
+  [hidden]{display:none !important;}
+
+  .actions{margin-top:22px;display:flex;flex-direction:column;gap:10px;}
+  .btn{
+    border-radius:10px;
+    font-size:16px;font-weight:700;
+    padding:10px 18px;
+    border:1px solid var(--line);
+    background:var(--panel-2);
+    color:var(--text);
+    min-height:48px;
+    transition:background .15s ease,border-color .15s ease,opacity .15s ease;
+  }
+  .btn:active{transform:translateY(1px);}
+  .btn-show{
+    background:var(--accent);border-color:var(--accent);color:var(--accent-ink);
+    width:100%;font-size:17px;
+  }
+  .mark-row{display:flex;gap:10px;}
+  .mark-row .btn{flex:1;}
+  .btn-known{border-color:var(--accent);color:var(--accent);background:transparent;}
+  .btn-known:hover{background:rgba(142,207,200,.1);}
+  .btn-weak{border-color:var(--weak);color:var(--weak);background:transparent;}
+  .btn-weak:hover{background:rgba(240,150,142,.1);}
+  .btn:disabled{opacity:.4;cursor:not-allowed;}
+  .skip-row{text-align:center;margin-top:16px;}
+  .skip-link{
+    background:none;border:none;color:var(--faint);
+    font-size:14px;text-decoration:underline;text-underline-offset:3px;
+    min-height:44px;padding:8px 16px;
+  }
+  .skip-link:hover{color:var(--muted);}
+
+  /* ---------- summary ---------- */
+  .summary{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:28px 22px 24px;
+    text-align:center;
+  }
+  .summary h2{
+    font-family:"Noto Serif SC",serif;
+    font-size:26px;font-weight:900;margin:0 0 6px;
+  }
+  .summary .sub{color:var(--muted);font-size:14.5px;margin:0 0 20px;}
+  .score-row{display:flex;gap:12px;justify-content:center;margin-bottom:22px;flex-wrap:wrap;}
+  .score-box{
+    flex:1;min-width:120px;max-width:200px;
+    border:1px solid var(--line);border-radius:12px;
+    padding:14px 10px;background:var(--panel-2);
+  }
+  .score-box .num{font-size:34px;font-weight:900;line-height:1.15;font-variant-numeric:tabular-nums;}
+  .score-box .lbl{font-size:13.5px;color:var(--muted);}
+  .score-box.known .num{color:var(--accent);}
+  .score-box.weak .num{color:var(--key);}
+  .weak-title{
+    text-align:left;font-size:15px;font-weight:700;margin:0 0 10px;
+  }
+  .weak-list{list-style:none;margin:0 0 22px;padding:0;text-align:left;}
+  .weak-list li{margin-bottom:8px;}
+  .weak-item{
+    width:100%;text-align:left;
+    display:flex;align-items:center;gap:10px;
+    background:var(--panel-2);border:1px solid var(--line);border-radius:10px;
+    color:var(--text);font-size:16px;font-weight:500;
+    padding:10px 14px;min-height:48px;
+  }
+  .weak-item .y{
+    flex:none;font-size:12.5px;font-weight:700;color:var(--accent);
+    border:1px solid var(--accent);border-radius:999px;padding:0 9px;line-height:1.9;
+  }
+  .weak-item .go{margin-left:auto;color:var(--faint);font-size:13px;flex:none;}
+  .weak-item:hover{border-color:var(--accent);}
+  .all-known{color:var(--accent);font-size:16px;font-weight:700;margin:0 0 22px;}
+  .summary-actions{display:flex;flex-direction:column;gap:10px;}
+  @media (min-width:560px){
+    .summary-actions{flex-direction:row;}
+    .summary-actions .btn{flex:1;}
+  }
+  .btn-primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);}
+  footer{margin-top:28px;text-align:center;font-size:12.5px;color:var(--faint);}
+  @media (prefers-reduced-motion: reduce){
+    .bar > div,.shuffle-toggle input,.shuffle-toggle input::after,.btn{transition:none;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>上音 711 · <span class="accent">2020–2023 真题名解自测</span></h1>
+    <p class="note">2021 年「意大利」一题因原图仅二字、所指未定，未编入本自测（23/24 题）。</p>
+    <p class="intro">答案即站内名解原文，重点已标红；先默想再点开对照。</p>
+    <div class="controls">
+      <label class="shuffle-toggle">
+        <input type="checkbox" id="shuffleToggle" />
+        <span>打乱顺序</span>
+      </label>
+      <span class="mode-tag" id="modeTag">按年份顺序 · 全套 23 张</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- card view -->
+    <section id="cardView" aria-live="polite">
+      <p class="progress-line" id="progressLine"></p>
+      <div class="bar" aria-hidden="true"><div id="barFill"></div></div>
+      <article class="card">
+        <span class="year-tag" id="yearTag"></span>
+        <h2 class="term" id="termText"></h2>
+        <p class="site-name" id="siteName"></p>
+        <p class="think-hint" id="thinkHint">先在心里默想一遍要点，再点开答案对照。</p>
+        <div class="answer" id="answerBox" hidden>
+          <p class="answer-label">参考答案</p>
+          <div class="answer-body" id="answerBody"></div>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-show" id="showBtn">显示答案</button>
+          <div class="mark-row" id="markRow" hidden>
+            <button type="button" class="btn btn-known" id="knownBtn">会了 ✓</button>
+            <button type="button" class="btn btn-weak" id="weakBtn">还不熟</button>
+          </div>
+        </div>
+        <div class="skip-row">
+          <button type="button" class="skip-link" id="skipBtn">跳过本题</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- summary view -->
+    <section id="summaryView" hidden>
+      <div class="summary">
+        <h2 id="summaryTitle">本轮完成</h2>
+        <p class="sub" id="summarySub"></p>
+        <div class="score-row">
+          <div class="score-box known"><div class="num" id="sumKnown">0</div><div class="lbl">已掌握</div></div>
+          <div class="score-box weak"><div class="num" id="sumWeak">0</div><div class="lbl">待复习</div></div>
+          <div class="score-box"><div class="num" id="sumSkip">0</div><div class="lbl">跳过未标</div></div>
+        </div>
+        <div id="weakSection">
+          <p class="weak-title">还不熟的题目（点任意一条，跳回那张卡重看）</p>
+          <ul class="weak-list" id="weakList"></ul>
+        </div>
+        <p class="all-known" id="allKnown" hidden>这一轮全部掌握了，没有待复习的题目。</p>
+        <div class="summary-actions">
+          <button type="button" class="btn btn-primary" id="weakOnlyBtn">只练不熟的</button>
+          <button type="button" class="btn" id="restartBtn">全部重来</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>进度只保留在本次打开的页面里，刷新后重新开始。</footer>
+</div>
+
+<script>
+var CARDS = [{"year": 2020, "q": "经文歌", "site": "经文歌（Motet）", "ans": "形成于13世纪的多声部复调音乐体裁，<span class='key'>在克劳苏拉的基础上形成<\/span>——在克劳苏拉的上方声部填入新歌词（法语mot意为「词」，故名motet）。通常为三声部：低音定旋律声部采用格里高利圣咏曲调，拉丁文、长时值演唱（多由乐器演奏），上方第二和第三声部自由创作，用法语演唱宗教或世俗内容歌词，形成<span class='key'>多文本、多语言叠置<\/span>的独特织体。13世纪经文歌的代表作曲家有佩罗坦、弗朗科等，弗朗科确立了有量记谱的规则，彼得·德·克鲁斯使上方声部节奏更为细分流动。14世纪「新艺术」时期出现<span class='key'>等节奏经文歌<\/span>，定旋律的节奏型与旋律型周期错位重复，大师为维特里和马肖。经文歌是<span class='key'>中世纪最重要的复调体裁之一<\/span>，标志着复调由礼仪功能走向<span class='key'>独立的艺术表达<\/span>。"}, {"year": 2020, "q": "交响诗", "site": "交响诗", "ans": "单乐章的<span class='key'>标题交响音乐体裁<\/span>，产生于19世纪中叶，是浪漫主义标题音乐<span class='key'>最具代表性的形式<\/span>。创始人是李斯特，他在魏玛时期共作有13首交响诗，代表作有《塔索》《前奏曲》《普罗米修斯》《奥菲欧》等，多取材于文学、神话与历史题材。结构上，交响诗把奏鸣曲式的呈示、展开与再现<span class='key'>压缩进一个乐章<\/span>，以<span class='key'>主题变形手法<\/span>由单一动机派生出多性格的主题，段落对比鲜明而又内在统一，从而摆脱了交响曲四乐章套曲的束缚，使音乐直接服务于诗意内容的展开。理查·施特劳斯将交响诗发展到19世纪的又一高峰，代表作有《查拉图斯特拉如是说》《英雄的生涯》《死与变形》等，规模与配器臻于极致。斯美塔那、西贝柳斯等<span class='key'>民族乐派<\/span>作曲家也以交响诗描绘祖国的山河与传说。"}, {"year": 2020, "q": "印象主义音乐", "site": "印象主义音乐", "ans": "印象主义音乐是19世纪末至20世纪初兴起于法国的音乐流派，以<span class='key'>德彪西<\/span>为创始人与最重要代表，拉威尔为另一位重要作曲家。它受<span class='key'>印象主义绘画与象征主义诗歌<\/span>的影响，主张捕捉瞬间的光影、色彩与气氛，而非讲述宏大的故事或抒发强烈的情感。音乐语言上，德彪西以<span class='key'>全音阶、五声音阶与中古调式<\/span>削弱大小调功能和声，用<span class='key'>九和弦与平行和弦<\/span>追求和弦色彩本身；旋律随意自然、节奏自由流动，曲式段落模糊如即兴，音色与力度得到前所未有的重视，管弦乐队极少全奏。代表作有德彪西的管弦乐<span class='key'>《牧神午后》<\/span>《大海》《夜曲》、钢琴《前奏曲集》与歌剧《佩里亚斯与梅丽桑德》，以及拉威尔的《达芙妮与克罗埃》《波莱罗》。印象主义音乐摆脱了浪漫主义的宏大叙事与德国中心传统，被视为<span class='key'>现代音乐的开端<\/span>之一，深刻启示了20世纪作曲家的创作技法。"}, {"year": 2020, "q": "约翰·凯奇", "site": "凯奇", "ans": "美国作曲家（1912—1992），20世纪著名的先锋派作曲家，曾师从勋伯格，又受瓦雷兹影响。他制作了<span class='key'>「加料钢琴」（prepared piano<\/span>，在琴弦间塞入螺栓、橡皮等物以改变音色），并一生孜孜不倦地进行音乐试验：探究了<span class='key'>偶然音乐（以《易经》掷币决定作曲参数）<\/span>、电子音乐和无声音乐，尽力缩减甚至排除作曲家的作用，加强音乐演奏的不确定性。<span class='key'>钢琴曲《4分33秒》<\/span>（1952）是前所未有的无声音乐——演奏者静坐琴前，环境中的一切声响即是音乐本身；其他代表作还有<span class='key'>《想象的风景第四号》<\/span>（为12台收音机而作）和<span class='key'>《方塔娜混合曲》<\/span>等。受禅宗思想影响，凯奇主张<span class='key'>「让声音成为其自身」<\/span>，深刻改变了20世纪的音乐观念。"}, {"year": 2020, "q": "弥撒曲", "site": "弥撒曲（Messa）", "ans": "天主教弥撒仪式的音乐。弥撒分专用与常规两部分：专用弥撒依季节、圣徒纪念日不同而改变歌词；常规弥撒则始终不变。文艺复兴多声部弥撒曲的固定套曲由<span class='key'>常规弥撒的五首圣咏<\/span>构成：慈悲经、荣耀经、信经、圣哉经、羔羊经。为使五个独立乐章成为统一整体，作曲家采用组织手法：<span class='key'>定旋律弥撒曲<\/span>——以同一现成旋律（圣咏或世俗歌曲）置于定旋律声部贯穿各乐章，迪费《武装人弥撒曲》为典范；<span class='key'>模仿弥撒曲<\/span>——全曲取材于一首现成的复调作品（经文歌或尚松）的全部声部素材加以改作，<span class='key'>16世纪最为盛行<\/span>；释义弥撒曲——以圣咏旋律分布于各声部轮流装饰。弥撒曲是文艺复兴最宏大、最严肃的复调体裁，是<span class='key'>衡量作曲家技巧的首要标尺<\/span>，若斯坎、帕莱斯特里纳、拉索都以弥撒曲著称于世。"}, {"year": 2020, "q": "新德意志乐派", "site": "新德意志乐派", "ans": "新德意志乐派是19世纪中叶以<span class='key'>李斯特、瓦格纳<\/span>为核心的德国音乐流派，名称由评论家布伦德尔于1859年提出，主张<span class='key'>「未来音乐」<\/span>。该派以<span class='key'>标题音乐<\/span>、交响诗、乐剧为旗帜，强调音乐与文学、戏剧的结合，推崇半音化和声与「无终旋律」，与以门德尔松、舒曼、勃拉姆斯为代表的<span class='key'>莱比锡乐派<\/span>（坚持<span class='key'>绝对音乐<\/span>）针锋相对，双方的论战被称为<span class='key'>「浪漫派之争」<\/span>。李斯特在魏玛任宫廷乐长期间大力推介瓦格纳与柏辽兹，写下13首交响诗，以《前奏曲》为代表；瓦格纳则以《特里斯坦与伊索尔德》等乐剧实践其理论。布伦德尔是在舒曼创办的《新音乐杂志》上提出这一名称的，颇具讽刺意味。该派的影响延及布鲁克纳、马勒、理查·施特劳斯，<span class='key'>标题音乐<\/span>的观念更在后世的交响诗与电影配乐中延续，推动了浪漫主义音乐向现代音乐的演进。"}, {"year": 2021, "q": "亨德尔", "site": "亨德尔", "ans": "格奥尔格·弗里德里希·亨德尔（1685—1759），<span class='key'>德裔英国作曲家<\/span>，与巴赫同年出生。青年时代在汉堡歌剧院任职，后赴意大利学习四年（1706—1710），歌剧《阿格里皮娜》在威尼斯获得成功；1712年后定居伦敦，长期为英国王室与公众写作。早期以意大利正歌剧见长（《里纳尔多》是伦敦上演的第一部意大利歌剧），歌剧式微后转向英语清唱剧，成就最高：<span class='key'>《弥赛亚》<\/span>（1742年都柏林首演）以<span class='key'>「哈利路亚」合唱<\/span>闻名于世，此外还有《参孙》《犹大·马加比》。器乐作品有<span class='key'>《水上音乐》<\/span>《皇家焰火音乐》与六首大协奏曲。亨德尔的音乐旋律明朗、气势宏大，<span class='key'>把清唱剧从教堂带进音乐厅<\/span>，使宗教题材成为公众音乐会的内容，是巴洛克晚期最具公众影响力的作曲家。"}, {"year": 2021, "q": "法国民族乐派", "site": "法国民族乐派", "ans": "法国民族乐派是19世纪下半叶法国兴起的民族主义音乐流派，以1871年圣桑与班松创立<span class='key'>国民音乐协会<\/span>（口号<span class='key'>「高卢艺术」<\/span>）为标志。它的形成源于普法战争后法国的民族自觉：法国作曲家要在德奥音乐（尤其是瓦格纳）的强势影响之外，确立本民族的音乐身份。代表人物有<span class='key'>圣桑、弗兰克、福雷<\/span>、丹第与夏布里埃：圣桑以《动物狂欢节》与歌剧《参孙与达丽拉》闻名，弗兰克（比利时裔）以《d小调交响曲》与<span class='key'>循环形式<\/span>影响深远，福雷以《安魂曲》与艺术歌曲见长。风格上，法国民族乐派重视旋律的清晰优雅与和声的精致含蓄，偏爱<span class='key'>室内乐、交响曲与艺术歌曲<\/span>，吸收民间音乐素材而不失法国趣味。它与俄国强力集团、捷克、北欧的民族乐派共同构成了19世纪欧洲音乐<span class='key'>多中心的版图<\/span>，并为德彪西、拉威尔的法国音乐铺平了道路。"}, {"year": 2021, "q": "新古典主义", "site": "新古典主义", "ans": "新古典主义是20世纪上半叶欧洲重要的音乐艺术运动，由<span class='key'>布索尼与斯特拉文斯基<\/span>揭开帷幕。它反对情感浓烈的浪漫主义与朦胧缥缈的印象主义，主张回到古典主义与巴洛克时期的形式与精神，写作结构严谨、客观理性而又优雅明晰的音乐。手法上，新古典主义者采用大协奏曲、古组曲、赋格、卡农、帕萨卡利亚等<span class='key'>古典形式<\/span>，以线性的<span class='key'>复调思维<\/span>取代浪漫主义的和声思维；编制上远离后浪漫主义的大型管弦乐队，回复到<span class='key'>小型室内乐队<\/span>，配器简朴恬淡；内容上摆脱标题音乐，更多写作与文学戏剧无关的<span class='key'>「纯音乐」<\/span>，情感表达冷静克制。代表人物是斯特拉文斯基，芭蕾舞剧<span class='key'>《普尔钦奈拉》<\/span>为开山之作，另有《管乐八重奏》《诗篇交响曲》与歌剧《浪子的历程》；此外还有欣德米特、萨蒂与法国「六人团」。新古典主义以古典形式容纳了十二音、多调性等现代语汇，成为20世纪音乐的重要方向。"}, {"year": 2021, "q": "特里斯坦与伊索尔德", "site": "特里斯坦与伊索尔德", "ans": "《特里斯坦与伊索尔德》是瓦格纳的<span class='key'>乐剧<\/span>，1857—1859年作曲，1865年首演于慕尼黑。取材中世纪凯尔特传说：康沃尔骑士特里斯坦受命迎娶爱尔兰公主伊索尔德，二人误饮爱情魔药而相爱；全剧三幕写船上的相遇、夜晚的幽会与特里斯坦濒死、伊索尔德「爱之死」的升华。音乐上，此剧是瓦格纳乐剧理论的极致实践：以<span class='key'>「无终旋律」<\/span>使音乐连续发展，用<span class='key'>「主导动机」<\/span>贯穿人物与观念；半音化和声把传统调性推向极限，著名的<span class='key'>「特里斯坦和弦」<\/span>由增四度与增六度构成，回避明确的调性中心，悬而不决，解决被一再延迟，直到终场<span class='key'>「爱之死」<\/span>才获得和解。此剧首演时因难度极大而轰动一时，男主角不久后去世，更添传奇。它深刻影响了19世纪末的音乐发展，被视为<span class='key'>通向无调性与现代音乐<\/span>的关键一步。"}, {"year": 2021, "q": "柴可夫斯基", "site": "柴可夫斯基", "ans": "俄国作曲家（1840—1893），19世纪俄罗斯音乐最伟大的代表。他毕业于圣彼得堡音乐学院，后任莫斯科音乐学院教授，与<span class='key'>梅克夫人<\/span>十四年的书信友谊与资助是其创作的重要支撑。创作丰沛，涉及交响乐、戏剧音乐、标题音乐、室内乐、独奏和独唱音乐各领域，将<span class='key'>俄罗斯民族素材与西方专业作曲技巧<\/span>完美地结合。代表作有6部交响曲（如第六交响曲<span class='key'>《悲怆》<\/span>）、歌剧11部（如<span class='key'>《叶甫盖尼·奥涅金》<\/span>《黑桃皇后》）、3部芭蕾舞剧（如<span class='key'>《天鹅湖》<\/span>《睡美人》《胡桃夹子》）、标题序曲《罗密欧与朱丽叶》、第一钢琴协奏曲与d大调小提琴协奏曲等。他的音乐情感真挚、旋律如歌，善于表现<span class='key'>人物内心的矛盾与命运的抗争<\/span>，在世界范围内拥有最广泛的听众。他于1893年在圣彼得堡逝世。"}, {"year": 2022, "q": "众赞歌", "site": "众赞歌（Choral）", "ans": "宗教改革时期路德派教会中<span class='key'>会众用德语演唱的圣歌<\/span>，是路德宗教改革在音乐上的直接产物。马丁·路德重视会众参与礼拜，主张用本民族语言唱歌，并亲自参与创作（如<span class='key'>《上主是我坚固堡垒》<\/span>）。众赞歌的来源有四：格里高利圣咏的德语改编、宗教改革前的德语宗教歌曲、世俗歌曲填宗教词、以及新创作的歌曲。早期众赞歌多为单声部齐唱，旋律简单、节奏规整、采用巴尔形式，易于会众掌握；后由瓦尔特等人编为多声部合唱，旋律置于定旋律声部。众赞歌后来成为<span class='key'>路德派礼拜音乐的核心<\/span>，由它衍生出康塔塔与众赞歌前奏曲等体裁，<span class='key'>巴赫的音乐正建立在众赞歌的传统之上<\/span>。1524年，<span class='key'>第一批众赞歌集在维滕贝格出版<\/span>，众赞歌随宗教改革的推进迅速传遍德语地区，成为新教文化最深入人心的载体之一。"}, {"year": 2022, "q": "喜歌剧", "site": "意大利喜歌剧", "ans": "诙谐幽默的歌剧类型，产生于18世纪的意大利。它源于正歌剧幕间演出的<span class='key'>幕间插剧<\/span>：1733年佩尔戈莱西的<span class='key'>《女仆作夫人》<\/span>本是正歌剧的插剧，因大受欢迎而独立，被视为第一部意大利喜歌剧。与正歌剧相反，喜歌剧题材轻松活泼，取材于日常生活，主角是平民百姓，常描写主仆关系与爱情纠葛，情节幽默滑稽；音乐简短质朴、旋律流畅易记，以清宣叙调和对白推进剧情，重唱（尤其<span class='key'>终曲重唱<\/span>）生动活泼。喜歌剧打破了正歌剧的贵族垄断，把市民生活搬上歌剧舞台，具有鲜明的<span class='key'>启蒙色彩<\/span>。它迅速传遍欧洲，法国、英国、德国相继发展出各自的喜歌剧与歌唱剧；1752年《女仆作夫人》在巴黎上演引发「<span class='key'>喜歌剧之争<\/span>」。莫扎特的《费加罗的婚礼》《唐璜》使喜歌剧达到艺术高峰。"}, {"year": 2022, "q": "维瓦尔第", "site": "维瓦尔第", "ans": "意大利作曲家、小提琴家（1678—1741），威尼斯人，1703年受任神父，因红发被称为<span class='key'>「红发神父」<\/span>；同年起长期任教于威尼斯皮耶塔孤儿院的女子音乐学校，其作品多为该院乐团写作。他的创作核心是协奏曲，<span class='key'>约500多首<\/span>，几乎为每一种乐器都写过协奏曲：他继托雷利之后定型了独奏协奏曲快—慢—快三乐章与利都奈罗形式，慢乐章咏叹调化，独奏部分炫技化，演奏风格富于戏剧性。出版里程碑<span class='key'>《和谐的灵感》<\/span>（1711）轰动欧洲，巴赫曾改编其中多首为键盘协奏曲；《四季》是其作品8号的前四首。他还是标题音乐的先行者。他另作有歌剧约50部与宗教声乐（如《荣耀经》）；晚年赴维也纳，1741年客死该城，作品湮没近两百年，20世纪才被重新发现。维瓦尔第是独奏协奏曲的定型者与巴洛克器乐风格的代表人物。"}, {"year": 2022, "q": "田园交响曲", "site": "《田园交响曲》", "ans": "贝多芬的第六交响曲（F大调，作品68），1808年首演。贝多芬热爱乡间生活，意欲表达大自然在人心里唤起的感受，并亲自为<span class='key'>五个乐章<\/span>一一加上文字说明：1、到达乡村时唤起的愉快感受；2、溪边景色；3、乡民欢乐的集会；4、雷电，暴风雨；5、牧歌，暴风雨后愉快和感激的心情。五个乐章的格局突破了交响曲四乐章的常规，第三、四、五乐章连续演奏。音乐中有对溪水、鸟鸣（夜莺、鹌鹑与杜鹃的叫声由不同乐器摹写）与暴风雨的生动描绘，但贝多芬特别注明：这部作品是<span class='key'>「情感的表现，而不是绘画」<\/span>。它是古典交响曲中<span class='key'>最早的标题交响曲<\/span>，为浪漫主义标题音乐开辟了道路，与同场的《命运》<span class='key'>一刚一柔<\/span>，构成贝多芬交响曲创作的双璧。贝多芬常年在维也纳郊外散步构思，乡野是他最重要的灵感来源之一。"}, {"year": 2022, "q": "巴托克", "site": "巴托克", "ans": "匈牙利作曲家、钢琴家（1881—1945），<span class='key'>20世纪民族主义音乐最伟大的代表<\/span>。他与科达伊一起<span class='key'>深入乡村采集、记谱了数千首匈牙利及东欧民歌<\/span>，作品高度创新：在吸取匈牙利民间音乐素养的同时，借鉴了印象主义、表现主义等现代手法，形成独具匠心的音乐语言——<span class='key'>粗犷的节奏、调式化的旋律与「夜乐」式的音响<\/span>。对20世纪音乐影响颇大。代表作有歌剧《蓝胡子公爵的城堡》、舞剧《神奇的满大人》、钢琴组曲<span class='key'>《小宇宙》<\/span>（153首渐进练习）、《为弦乐、打击乐和钢片琴而作的音乐》<span class='key'>《乐队协奏曲》<\/span>；6首弦乐四重奏蕴含深刻的思想，在20世纪有着崇高的地位，被视为<span class='key'>贝多芬之后最重要的四重奏文献<\/span>。"}, {"year": 2022, "q": "固定乐思", "site": "固定乐思", "ans": "柏辽兹创用的<span class='key'>贯穿性主题手法<\/span>，法语作 idée fixe，意为「<span class='key'>固定观念<\/span>」。指一个代表特定人物或观念的旋律主题，在多乐章作品中反复出现，并随内容发展而变形——改变其节奏、调性、速度与性格，成为统一全曲的轴心。<span class='key'>《幻想交响曲》<\/span>是应用固定乐思最著名的例子：代表「心爱的姑娘」的主题在五个乐章中先后以原形、圆舞曲、进行曲与怪诞变形出现，追踪着主人公的情感轨迹。固定乐思源于歌剧中「<span class='key'>回忆动机<\/span>」的扩展，它使标题性的情节内容获得纯音乐的结构统一手段。这一手法是瓦格纳歌剧「<span class='key'>主导动机<\/span>」的先声，也为李斯特的主题变形与弗朗克的循环形式提供了范式，是浪漫主义交响音乐的核心技法之一。答题时常将固定乐思与主导动机对比：前者是完整的旋律主题、变形幅度有限，后者多为短小动机、贯穿发展更为灵活。"}, {"year": 2023, "q": "茶花女", "site": "茶花女", "ans": "《茶花女》是威尔第中期杰作，<span class='key'>1853年首演于威尼斯凤凰剧院<\/span>。取材小仲马的小说《茶花女》与同名话剧，写巴黎名妓薇奥莱塔与青年阿尔弗雷德的爱情：二人相爱同居，却迫于阿尔弗雷德之父乔治·杰尔蒙的压力而分手；薇奥莱塔病重临终之际，阿尔弗雷德赶回，二人在重逢中诀别。此剧以<span class='key'>当代现实题材<\/span>入歌剧，在当时极为罕见，本身即是对歌剧贵族传统的突破；音乐以优美抒情的旋律刻画薇奥莱塔的内心世界，<span class='key'>饮酒歌<\/span>与<span class='key'>「永远自由」<\/span>的花腔咏叹调脍炙人口，前者写初遇的欢愉，后者写她对自由与爱情的渴望；杰尔蒙父子二重唱则是全剧的戏剧高潮。首演时因演员与题材争议而失利，不久即成威尔第最常演的歌剧之一，与《弄臣》《游吟诗人》并称<span class='key'>中期三杰作<\/span>，标志着威尔第<span class='key'>现实主义倾向<\/span>与人物心理刻画的深化。"}, {"year": 2023, "q": "理查-施特劳斯", "site": "理查·施特劳斯", "ans": "德国作曲家、指挥家（1864—1949），<span class='key'>浪漫主义晚期交响诗与歌剧的巨匠<\/span>。19世纪末他以交响诗成名：20多岁写出《唐璜》《死与变形》，此后有《蒂尔的恶作剧》《查拉图斯特拉如是说》《堂吉诃德》《英雄的生涯》等，把交响诗的<span class='key'>规模、配器与标题描写推向极致<\/span>。1900年后他转向歌剧：《莎乐美》（1905）与《埃莱克特拉》（1909）以<span class='key'>大胆的不协和音响<\/span>震动乐坛，《玫瑰骑士》（1911）则以圆舞曲与抒情风格风靡世界；晚年作有《最后四首歌》。他还是世界级的指挥家。理查·施特劳斯的音乐风格<span class='key'>衔接了19世纪与20世纪<\/span>：由晚期浪漫主义的繁盛华丽，一直走到现代主义的门槛。他的作品篇幅宏大、技巧艰深，至今仍是世界各大歌剧院与乐团常演的保留曲目。"}, {"year": 2023, "q": "康塔塔", "site": "康塔塔（Cantata）", "ans": "由宣叙调、咏叹调、重唱（及合唱）组成的<span class='key'>多乐章声乐套曲<\/span>。词源为意大利语「歌唱」，与指器乐演奏的「奏鸣曲」相对，17世纪初泛指声乐作品。它起源于意大利：单声歌曲与牧歌独唱化之后，形成以爱情为题材的室内独唱康塔塔，多为独唱加通奏低音，卡奇尼、蒙泰威尔第、卡里西米、A.斯卡拉第（作有600余首）是其代表。传入德国后，康塔塔与路德派礼拜结合，成为教堂音乐的重要形式：歌词包含《圣经》经文、众赞歌与自由诗，结构上宣叙调、咏叹调与众赞歌交替。巴赫任莱比锡托马斯教堂乐长期间按教会年历写作了数个「康塔塔年集」，现存<span class='key'>约200首<\/span>，其<span class='key'>众赞歌康塔塔<\/span>以一首众赞歌统贯全曲，是该体裁的成熟形式。康塔塔是巴洛克声乐的核心体裁之一，也是作曲家日常练兵的舞台。"}, {"year": 2023, "q": "牧歌", "site": "意大利牧歌（Madrigale）", "ans": "14世纪和16世纪意大利的一种世俗歌曲，16世纪的最为著名：<span class='key'>多声部无伴奏合唱的世俗声乐体裁<\/span>，通常4—6个声部，歌词取自<span class='key'>彼特拉克<\/span>、阿里奥斯托等人的抒情诗，题材多为爱情。其最大特点是<span class='key'>「词画法」<\/span>——音乐逐词描绘歌词意象：写「上升」则旋律上行，写「黑暗」则用半音低音，写「笑」则快速跑动。早期牧歌（维拉尔特、阿尔卡代尔特）织体较简单、主调性强；中期罗勒、马伦齐奥使之精致化；晚期<span class='key'>蒙特威尔第与杰苏阿尔多<\/span>把半音和声与不协和音推到极端，情感表现空前强烈。牧歌是文艺复兴人文主义在音乐中最生动的体现，它对歌词的敏感处理直接<span class='key'>孕育了1600年前后的歌剧与单声部歌曲<\/span>。牧歌集是当时意大利<span class='key'>最畅销的印刷乐谱品种之一<\/span>，作曲家多以出版牧歌集确立声望，贵族沙龙与学院是其主要演出场合。"}, {"year": 2023, "q": "表现主义音乐", "site": "表现主义音乐", "ans": "表现主义音乐是20世纪初兴起于<span class='key'>德奥<\/span>的音乐流派，与法国印象主义音乐相对立。它不描绘自然的光影与气氛，而主张凸现人的内心主观感受，挖掘潜意识，以夸张的形式表达焦虑、恐惧与痛苦。代表人物是勋伯格及其学生贝尔格、韦伯恩，合称<span class='key'>「第二维也纳乐派」<\/span>。勋伯格的创作由后浪漫主义进入<span class='key'>无调性<\/span>时期，写下《五首管弦乐小品》《期待》与配乐诵唱<span class='key'>《月迷彼埃罗》<\/span>——后者是表现主义音乐的经典之作；1923年左右他形成<span class='key'>「十二音体系」<\/span>，为无调性音乐建立了系统的组织方法。贝尔格的歌剧《沃采克》与《小提琴协奏曲》、韦伯恩短小精炼的「点描主义」作品同样影响深远。表现主义音乐以极端的情感强度与全新的音高组织，开启了<span class='key'>20世纪现代音乐的大门<\/span>。"}, {"year": 2023, "q": "正歌剧", "site": "正歌剧", "ans": "严肃庄重的歌剧类型，产生于17世纪的意大利，盛行于巴洛克时期至古典主义中期，是巴洛克与古典早期歌剧的主流形态。题材高尚，多采用神话、历史与古代英雄故事，演出于贵族府邸或公开歌剧院。其结构规范是：宣叙调（多为清宣叙调）推进剧情，<span class='key'>返始咏叹调<\/span>抒情并展示歌唱技巧，咏叹调与宣叙调严格交替；角色多为神祇、国王与英雄，<span class='key'>阉人歌手<\/span>与明星歌手的炫技演唱是其显著特征。台本方面，<span class='key'>梅塔斯塔西奥<\/span>是正歌剧最重要的剧本作家，一生写作27部台本，被各国作曲家反复谱曲百余次，成为全欧正歌剧的脚本范式。重要作曲家有A.斯卡拉第、亨德尔与莫扎特（《伊多梅纽斯》《皇帝的仁慈》）。正歌剧的程式化与炫技倾向最终招致<span class='key'>格鲁克的歌剧改革<\/span>，但它确立的严肃歌剧传统影响深远。"}];
+
+(function(){
+  "use strict";
+
+  var shuffleToggle = document.getElementById("shuffleToggle");
+  var modeTag = document.getElementById("modeTag");
+  var cardView = document.getElementById("cardView");
+  var summaryView = document.getElementById("summaryView");
+  var progressLine = document.getElementById("progressLine");
+  var barFill = document.getElementById("barFill");
+  var yearTag = document.getElementById("yearTag");
+  var termText = document.getElementById("termText");
+  var siteName = document.getElementById("siteName");
+  var thinkHint = document.getElementById("thinkHint");
+  var answerBox = document.getElementById("answerBox");
+  var answerBody = document.getElementById("answerBody");
+  var showBtn = document.getElementById("showBtn");
+  var markRow = document.getElementById("markRow");
+  var knownBtn = document.getElementById("knownBtn");
+  var weakBtn = document.getElementById("weakBtn");
+  var skipBtn = document.getElementById("skipBtn");
+  var sumKnown = document.getElementById("sumKnown");
+  var sumWeak = document.getElementById("sumWeak");
+  var sumSkip = document.getElementById("sumSkip");
+  var summarySub = document.getElementById("summarySub");
+  var weakSection = document.getElementById("weakSection");
+  var weakList = document.getElementById("weakList");
+  var allKnown = document.getElementById("allKnown");
+  var weakOnlyBtn = document.getElementById("weakOnlyBtn");
+  var restartBtn = document.getElementById("restartBtn");
+
+  // deck: array of indices into CARDS, in play order for this round.
+  // marks: object cardIndex -> "known" | "weak" (absent = unmarked/skipped)
+  var deck = [];
+  var pos = 0;
+  var marks = {};
+  var roundLabel = "全套";
+
+  function shuffledIndices(){
+    var a = CARDS.map(function(_, i){ return i; });
+    for (var i = a.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function orderedIndices(){
+    return CARDS.map(function(_, i){ return i; });
+  }
+
+  function startRound(newDeck, label){
+    deck = newDeck.slice();
+    pos = 0;
+    marks = {};
+    roundLabel = label;
+    updateModeTag();
+    showCard();
+  }
+
+  function startFull(){
+    startRound(shuffleToggle.checked ? shuffledIndices() : orderedIndices(), "全套");
+  }
+
+  function updateModeTag(){
+    if (roundLabel === "全套"){
+      modeTag.textContent = shuffleToggle.checked ? "随机顺序 · 全套 23 张" : "按年份顺序 · 全套 23 张";
+    } else {
+      modeTag.textContent = "只练不熟的 · 共 " + deck.length + " 张";
+    }
+  }
+
+  function counts(){
+    var k = 0, w = 0;
+    for (var key in marks){
+      if (marks[key] === "known") k++;
+      else if (marks[key] === "weak") w++;
+    }
+    return { known: k, weak: w, marked: k + w };
+  }
+
+  function currentCard(){
+    return CARDS[deck[pos]];
+  }
+
+  function renderProgress(){
+    var c = counts();
+    progressLine.innerHTML = "第 <strong>" + (pos + 1) + " / " + deck.length + "</strong> 张" +
+      " · 已掌握 <span class='n-known'>" + c.known + "</span>" +
+      " · 待复习 <span class='n-weak'>" + c.weak + "</span>";
+    var pct = deck.length ? Math.round((pos / deck.length) * 100) : 0;
+    barFill.style.width = pct + "%";
+  }
+
+  function showCard(){
+    summaryView.hidden = true;
+    cardView.hidden = false;
+    var card = currentCard();
+    yearTag.textContent = card.year + " 年真题";
+    termText.textContent = card.q;
+    siteName.textContent = (card.site && card.site !== card.q) ? "站内条目：" + card.site : "";
+    answerBody.innerHTML = card.ans;
+    answerBox.hidden = true;
+    thinkHint.hidden = false;
+    showBtn.hidden = false;
+    markRow.hidden = true;
+    renderProgress();
+    window.scrollTo(0, 0);
+  }
+
+  function revealAnswer(){
+    answerBox.hidden = false;
+    thinkHint.hidden = true;
+    showBtn.hidden = true;
+    markRow.hidden = false;
+    answerBox.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }
+
+  function advance(){
+    if (pos < deck.length - 1){
+      pos++;
+      showCard();
+    } else {
+      showSummary();
+    }
+  }
+
+  function mark(kind){
+    marks[deck[pos]] = kind;
+    advance();
+  }
+
+  function showSummary(){
+    cardView.hidden = true;
+    summaryView.hidden = false;
+    var c = counts();
+    var skipped = deck.length - c.marked;
+    sumKnown.textContent = c.known;
+    sumWeak.textContent = c.weak;
+    sumSkip.textContent = skipped;
+    summarySub.textContent = roundLabel === "全套"
+      ? "全套 23 张已过完一轮。"
+      : "这一轮共 " + deck.length + " 张待复习题目。";
+    barFill.style.width = "100%";
+
+    // build weak list
+    weakList.innerHTML = "";
+    var weakIdx = deck.filter(function(ci){ return marks[ci] === "weak"; });
+    if (weakIdx.length === 0){
+      weakSection.hidden = true;
+      allKnown.hidden = false;
+      weakOnlyBtn.disabled = true;
+    } else {
+      weakSection.hidden = false;
+      allKnown.hidden = true;
+      weakOnlyBtn.disabled = false;
+      weakIdx.forEach(function(ci){
+        var card = CARDS[ci];
+        var li = document.createElement("li");
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "weak-item";
+        btn.innerHTML = "<span class='y'>" + card.year + "</span><span></span><span class='go'>重看 →</span>";
+        btn.querySelector("span:nth-child(2)").textContent = card.q;
+        btn.addEventListener("click", function(){ jumpTo(ci); });
+        li.appendChild(btn);
+        weakList.appendChild(li);
+      });
+    }
+    window.scrollTo(0, 0);
+  }
+
+  function jumpTo(cardIndex){
+    var p = deck.indexOf(cardIndex);
+    if (p === -1) return;
+    pos = p;
+    showCard();
+    revealAnswer();
+  }
+
+  showBtn.addEventListener("click", revealAnswer);
+  knownBtn.addEventListener("click", function(){ mark("known"); });
+  weakBtn.addEventListener("click", function(){ mark("weak"); });
+  skipBtn.addEventListener("click", function(){ advance(); });
+
+  weakOnlyBtn.addEventListener("click", function(){
+    var weakIdx = deck.filter(function(ci){ return marks[ci] === "weak"; });
+    if (!weakIdx.length) return;
+    if (shuffleToggle.checked){
+      for (var i = weakIdx.length - 1; i > 0; i--){
+        var j = Math.floor(Math.random() * (i + 1));
+        var t = weakIdx[i]; weakIdx[i] = weakIdx[j]; weakIdx[j] = t;
+      }
+    }
+    startRound(weakIdx, "只练不熟的");
+  });
+
+  restartBtn.addEventListener("click", startFull);
+
+  shuffleToggle.addEventListener("change", function(){
+    startFull();
+  });
+
+  document.addEventListener("keydown", function(e){
+    if (!cardView.hidden){
+      if (answerBox.hidden && (e.key === " " || e.key === "Enter") && document.activeElement === document.body){
+        e.preventDefault();
+        revealAnswer();
+      } else if (!answerBox.hidden && e.key === "1"){
+        mark("known");
+      } else if (!answerBox.hidden && e.key === "2"){
+        mark("weak");
+      }
+    }
+  });
+
+  startFull();
+})();
+</script>
+</body>
+</html>

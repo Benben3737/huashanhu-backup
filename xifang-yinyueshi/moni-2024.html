@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>上音 711 西音史模拟考 · 2024 年卷</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #0b0d10;
+        --panel: #12161d;
+        --panel-2: #171d26;
+        --line: #26303c;
+        --line-soft: #1d252f;
+        --ink: #e9edf1;
+        --muted: #9dabb8;
+        --faint: #6d7c8a;
+        --accent: #8ecfc8;
+        --accent-dim: #5d8f89;
+        --accent-bg: rgba(142, 207, 200, 0.08);
+        --danger: #e8736a;
+        --warn: #d9a45b;
+        --serif: "Noto Serif SC", "Songti SC", "STSong", serif;
+        --sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+        --mono: "IBM Plex Mono", "SF Mono", Consolas, monospace;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--sans);
+        font-size: 16px;
+        line-height: 1.7;
+        -webkit-font-smoothing: antialiased;
+      }
+      button { font-family: inherit; cursor: pointer; }
+      .wrap { max-width: 840px; margin: 0 auto; padding: 0 18px 72px; }
+
+      /* ---------- 开始屏 ---------- */
+      #startScreen { padding-top: 56px; }
+      .start-card {
+        border: 1px solid var(--line);
+        background: var(--panel);
+        border-radius: 10px;
+        padding: 44px 40px 40px;
+      }
+      .start-kicker {
+        font-size: 13px; letter-spacing: 0.22em; color: var(--accent);
+        margin: 0 0 14px; font-weight: 500;
+      }
+      .start-card h1 {
+        font-family: var(--serif); font-weight: 900;
+        font-size: clamp(26px, 5.4vw, 38px); line-height: 1.3;
+        margin: 0 0 8px;
+      }
+      .start-sub { color: var(--muted); margin: 0 0 30px; font-size: 15px; }
+      .stat-grid {
+        display: grid; grid-template-columns: repeat(4, 1fr);
+        border: 1px solid var(--line-soft); border-radius: 8px; overflow: hidden;
+        margin-bottom: 30px;
+      }
+      .stat {
+        padding: 16px 10px 13px; text-align: center; background: var(--panel-2);
+      }
+      .stat + .stat { border-left: 1px solid var(--line-soft); }
+      .stat b {
+        display: block; font-family: var(--serif); font-size: 24px; font-weight: 700;
+        color: var(--accent); line-height: 1.2;
+      }
+      .stat span { font-size: 12.5px; color: var(--muted); }
+      .rules { margin: 0 0 32px; padding: 0; list-style: none; }
+      .rules li {
+        padding: 9px 0 9px 22px; position: relative; color: var(--muted);
+        font-size: 14.5px; border-bottom: 1px dashed var(--line-soft);
+      }
+      .rules li:last-child { border-bottom: none; }
+      .rules li::before {
+        content: ""; position: absolute; left: 2px; top: 19px;
+        width: 7px; height: 7px; border-radius: 50%;
+        border: 1.5px solid var(--accent-dim);
+      }
+      .rules li strong { color: var(--ink); font-weight: 500; }
+      .btn-primary {
+        display: block; width: 100%; min-height: 54px;
+        background: var(--accent); color: #0b0d10; border: none; border-radius: 8px;
+        font-size: 17px; font-weight: 700; letter-spacing: 0.12em;
+        transition: background 0.15s ease;
+      }
+      .btn-primary:hover { background: #a5ddd6; }
+      .btn-primary:active { background: #79bcb4; }
+      .start-note { text-align: center; color: var(--faint); font-size: 13px; margin: 16px 0 0; }
+
+      /* ---------- 考试顶栏 ---------- */
+      #examScreen { display: none; }
+      .exam-bar {
+        position: sticky; top: 0; z-index: 50;
+        background: rgba(11, 13, 16, 0.94);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--line);
+        margin: 0 -18px; padding: 12px 18px;
+      }
+      .exam-bar-inner {
+        max-width: 840px; margin: 0 auto;
+        display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+      }
+      .timer-block { display: flex; align-items: baseline; gap: 10px; }
+      .timer-label { font-size: 12.5px; color: var(--muted); letter-spacing: 0.14em; }
+      #timer {
+        font-family: var(--mono); font-size: 30px; font-weight: 600;
+        color: var(--accent); line-height: 1; min-width: 96px;
+      }
+      #timer.danger { color: var(--danger); animation: pulse 1s ease-in-out infinite; }
+      @keyframes pulse { 50% { opacity: 0.55; } }
+      @media (prefers-reduced-motion: reduce) {
+        #timer.danger { animation: none; }
+        html { scroll-behavior: auto; }
+      }
+      .bar-progress { font-size: 13.5px; color: var(--muted); margin-left: auto; }
+      .bar-progress b { color: var(--ink); font-family: var(--mono); font-weight: 600; }
+      .btn-submit {
+        min-height: 44px; padding: 0 26px;
+        background: var(--accent); color: #0b0d10; border: none; border-radius: 7px;
+        font-size: 15.5px; font-weight: 700; letter-spacing: 0.08em;
+      }
+      .btn-submit:hover { background: #a5ddd6; }
+      .bar-score { display: none; align-items: baseline; gap: 8px; }
+      .bar-score .score-num {
+        font-family: var(--mono); font-size: 28px; font-weight: 600; color: var(--accent);
+      }
+      .bar-score .score-of { color: var(--muted); font-size: 13.5px; }
+
+      .exam-head { padding: 30px 0 6px; }
+      .exam-head h2 {
+        font-family: var(--serif); font-size: 24px; font-weight: 700; margin: 0 0 4px;
+      }
+      .exam-head p { color: var(--muted); font-size: 14px; margin: 0; }
+      .section-title {
+        font-family: var(--serif); font-size: 19px; font-weight: 700;
+        margin: 38px 0 4px; padding-bottom: 10px;
+        border-bottom: 1px solid var(--line);
+        display: flex; align-items: baseline; gap: 12px;
+      }
+      .section-title small { font-family: var(--sans); font-size: 13px; color: var(--muted); font-weight: 400; }
+
+      /* ---------- 题目卡 ---------- */
+      .q-card {
+        border: 1px solid var(--line); background: var(--panel);
+        border-radius: 10px; padding: 26px 28px 24px; margin-top: 20px;
+      }
+      .q-head { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 16px; }
+      .q-no {
+        flex: none; font-family: var(--mono); font-size: 13px; font-weight: 600;
+        color: var(--accent); border: 1px solid var(--accent-dim); border-radius: 6px;
+        padding: 3px 9px; margin-top: 4px;
+      }
+      .q-title { font-family: var(--serif); font-size: 20px; font-weight: 700; margin: 0; line-height: 1.45; }
+      .q-meta { font-size: 13px; color: var(--muted); margin-top: 3px; }
+      .q-meta .pts { color: var(--accent); }
+      textarea {
+        width: 100%; min-height: 190px; resize: vertical;
+        background: #0d1117; color: var(--ink);
+        border: 1px solid var(--line); border-radius: 8px;
+        padding: 14px 16px; font-family: var(--sans); font-size: 15.5px; line-height: 1.8;
+        outline: none;
+      }
+      textarea:focus { border-color: var(--accent-dim); box-shadow: 0 0 0 2px rgba(142,207,200,0.15); }
+      textarea:disabled { opacity: 0.85; background: #0a0d11; }
+      .q-essay textarea { min-height: 340px; }
+      .count-row {
+        display: flex; justify-content: space-between; align-items: center;
+        margin-top: 8px; font-size: 13px; color: var(--faint); gap: 10px; flex-wrap: wrap;
+      }
+      .count-row .count b { font-family: var(--mono); font-weight: 600; color: var(--muted); font-size: 14px; }
+      .count-row .count.ok b { color: var(--accent); }
+      .count-row .count.over b { color: var(--warn); }
+      .count-status.ok { color: var(--accent); }
+      .count-status.over { color: var(--warn); }
+
+      /* ---------- 交卷后 ---------- */
+      .review { display: none; margin-top: 22px; border-top: 1px dashed var(--line); padding-top: 20px; }
+      .submitted .review { display: block; }
+      .review h4 {
+        font-family: var(--serif); font-size: 15.5px; font-weight: 700;
+        color: var(--accent); margin: 0 0 10px; letter-spacing: 0.04em;
+      }
+      .model-answer {
+        background: var(--accent-bg); border: 1px solid var(--line-soft);
+        border-radius: 8px; padding: 16px 18px; font-size: 15px; line-height: 1.9;
+        color: #d7dee5;
+      }
+      .model-answer p { margin: 0 0 12px; text-indent: 2em; }
+      .model-answer p:last-child { margin-bottom: 0; }
+      .checklist { margin-top: 18px; }
+      .checklist-head {
+        display: flex; justify-content: space-between; align-items: baseline;
+        gap: 10px; flex-wrap: wrap; margin-bottom: 6px;
+      }
+      .checklist-head h4 { margin: 0; }
+      .per-point { font-size: 12.5px; color: var(--faint); }
+      .check-item {
+        display: flex; align-items: flex-start; gap: 11px;
+        padding: 10px 12px; min-height: 44px; cursor: pointer;
+        border-radius: 7px; font-size: 14.5px; color: var(--muted);
+      }
+      .check-item:hover { background: var(--panel-2); }
+      .check-item input[type="checkbox"] {
+        flex: none; width: 19px; height: 19px; margin-top: 3px;
+        accent-color: var(--accent); cursor: pointer;
+      }
+      .check-item input:checked ~ span { color: var(--ink); }
+      .q-score {
+        margin-top: 14px; font-size: 14px; color: var(--muted);
+        border-top: 1px dashed var(--line-soft); padding-top: 12px;
+      }
+      .q-score b { font-family: var(--mono); color: var(--accent); font-size: 16px; font-weight: 600; }
+
+      /* ---------- 成绩区 ---------- */
+      #resultPanel { display: none; margin-top: 34px; }
+      .result-card {
+        border: 1px solid var(--accent-dim); background: var(--panel);
+        border-radius: 10px; padding: 30px 32px; text-align: center;
+      }
+      .result-card .r-label { font-size: 13px; letter-spacing: 0.2em; color: var(--muted); margin: 0 0 8px; }
+      .result-card .r-score { font-family: var(--mono); font-size: 52px; font-weight: 600; color: var(--accent); line-height: 1.1; }
+      .result-card .r-score small { font-size: 22px; color: var(--muted); }
+      .result-card .r-detail { color: var(--muted); font-size: 14.5px; margin: 10px 0 24px; }
+      .btn-ghost {
+        min-height: 50px; padding: 0 34px;
+        background: transparent; color: var(--accent);
+        border: 1px solid var(--accent-dim); border-radius: 8px;
+        font-size: 16px; font-weight: 700; letter-spacing: 0.1em;
+      }
+      .btn-ghost:hover { background: var(--accent-bg); }
+      .bottom-actions { margin-top: 26px; text-align: center; }
+      #autoNote { display: none; color: var(--danger); font-size: 14px; margin: 14px 0 0; text-align: center; }
+
+      @media (max-width: 640px) {
+        .start-card { padding: 32px 22px 28px; }
+        .stat-grid { grid-template-columns: repeat(2, 1fr); }
+        .stat:nth-child(3) { border-left: none; }
+        .stat:nth-child(n+3) { border-top: 1px solid var(--line-soft); }
+        .q-card { padding: 20px 18px; }
+        #timer { font-size: 25px; min-width: 80px; }
+        .bar-progress { margin-left: 0; }
+        .result-card { padding: 24px 18px; }
+        .result-card .r-score { font-size: 42px; }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 开始屏 -->
+    <div class="wrap" id="startScreen">
+      <div class="start-card">
+        <p class="start-kicker">上海音乐学院 · 711 西方音乐史</p>
+        <h1>模拟考 · 2024 年卷</h1>
+        <p class="start-sub">2024 年回忆版真题 —— 按真实考试节奏，限时完成全卷，交卷后对照参考答案逐项自评。</p>
+        <div class="stat-grid">
+          <div class="stat"><b>6 题</b><span>名词解释 · 每题 5 分</span></div>
+          <div class="stat"><b>2 题</b><span>论述题 · 每题 10 分</span></div>
+          <div class="stat"><b>50 分</b><span>本卷满分</span></div>
+          <div class="stat"><b>60 分钟</b><span>限时作答</span></div>
+        </div>
+        <ul class="rules">
+          <li><strong>名词解释</strong>：每题写 <strong>300–500 字</strong>，共 6 题。</li>
+          <li><strong>论述题</strong>：每篇写 <strong>800–1000 字</strong>，共 2 题。</li>
+          <li>点击「开始考试」即开始倒计时；<strong>时间到自动交卷</strong>，剩余不足 5 分钟时计时变红。</li>
+          <li>交卷后每题下方会出现<strong>参考答案</strong>与<strong>得分要点</strong>清单，勾选自己写到的要点，页面自动估算得分。</li>
+        </ul>
+        <button class="btn-primary" id="startBtn" type="button">开始考试</button>
+        <p class="start-note">建议留出完整的一小时，关掉其他页面，模拟真实考场。</p>
+      </div>
+    </div>
+
+    <!-- 考试屏 -->
+    <div id="examScreen">
+      <div class="exam-bar">
+        <div class="exam-bar-inner">
+          <div class="timer-block">
+            <span class="timer-label">剩余时间</span>
+            <span id="timer">60:00</span>
+          </div>
+          <div class="bar-score" id="barScore">
+            <span class="score-num" id="barScoreNum">0</span>
+            <span class="score-of">/ 50 分（自评估算）</span>
+          </div>
+          <span class="bar-progress" id="barProgress">已答 <b>0 / 8</b> 题</span>
+          <button class="btn-submit" id="submitBtn" type="button">交卷</button>
+        </div>
+      </div>
+      <div class="wrap">
+        <div class="exam-head">
+          <h2>2024 年卷（回忆版）</h2>
+          <p>名词解释 6 题＋论述题 2 题 · 满分 50 分 · 限时 60 分钟</p>
+          <p id="autoNote">时间到，已自动交卷。</p>
+        </div>
+        <div id="questionsRoot"></div>
+        <div id="resultPanel">
+          <div class="result-card">
+            <p class="r-label">自评估算总分</p>
+            <div class="r-score"><span id="totalScore">0</span><small> / 50</small></div>
+            <p class="r-detail" id="resultDetail"></p>
+            <button class="btn-ghost" id="retryBtn" type="button">再考一次</button>
+          </div>
+        </div>
+        <div class="bottom-actions" id="bottomActions">
+          <button class="btn-submit" id="submitBtn2" type="button" style="min-height:52px;padding:0 44px;">交卷并查看参考答案</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      var QUESTIONS = [
+        {
+          type: "term", title: "古希腊悲剧", points: 5, min: 300, max: 500,
+          answer: ["古希腊悲剧是公元前6世纪末起源于雅典的戏剧形式，源于酒神狄奥尼索斯祭祀中的酒神颂歌，「悲剧」一词意为「山羊之歌」；传说泰斯庇斯（约前534年）让一名演员脱离歌队与之对话，被视为悲剧的开端。三大悲剧家为：埃斯库罗斯（约前525—前456，「悲剧之父」，增设第二演员，存《被缚的普罗米修斯》《俄瑞斯忒亚》）、索福克勒斯（约前496—前406，增设第三演员，存《俄狄浦斯王》）、欧里庇得斯（约前480—前406，长于心理刻画，存《美狄亚》）；三人共作近三百部，完整传世三十二部。悲剧是诗、乐、舞结合的综合艺术：由演员的道白、歌唱与合唱队的合唱歌（进场歌、合唱歌、退场歌）交替组成，合唱承担评论剧情、抒发情感与分场的功能，伴奏乐器为阿夫洛斯管与里拉琴，音乐是不可分割的组成部分。悲剧在雅典酒神大节上竞赛上演，由城邦资助并设奖。亚里士多德《诗学》为悲剧下定义：对严肃行动的模仿，能引起怜悯与恐惧而使情感得到净化。古希腊悲剧被视为后世西方戏剧与歌剧的远古源头。"],
+          keys: ["公元前6世纪末起源于雅典的戏剧形式", "「山羊之歌」", "三大悲剧家", "诗、乐、舞结合的综合艺术", "引起怜悯与恐惧而使情感得到净化", "后世西方戏剧与歌剧的远古源头"]
+        },
+        {
+          type: "term", title: "肖邦", points: 5, min: 300, max: 500,
+          answer: ["波兰钢琴家、作曲家（1810—1849），被誉为「钢琴诗人」，浪漫主义钢琴音乐的最高代表。他的创作几乎全部集中在钢琴领域，约200首：夜曲、玛祖卡、波罗乃兹、圆舞曲、谐谑曲、叙事曲、前奏曲、练习曲、奏鸣曲与协奏曲等，几乎每一种钢琴体裁都在他手中被深化与革新。他革新了钢琴语汇：如歌的旋律线条、自由的弹性节奏（rubato）、半音化的和声色彩与踏板的音色运用，使装饰音与即兴性成为结构要素。他的玛祖卡与波罗乃兹根植于波兰民间舞曲，寄托着深沉的民族情感，《英雄》波罗乃兹是其爱国情怀的象征。肖邦1830年后旅居巴黎，以沙龙为主要活动场所。他的音乐内涵深邃、情感细腻，深刻影响了李斯特及后世的钢琴创作。他被安葬于巴黎拉雪兹神父公墓，心脏则运回华沙保存。"],
+          keys: ["钢琴诗人", "弹性节奏（rubato）", "装饰音与即兴性成为结构要素", "玛祖卡与波罗乃兹", "《英雄》波罗乃兹"]
+        },
+        {
+          type: "term", title: "勋伯格", points: 5, min: 300, max: 500,
+          answer: ["美籍奥地利作曲家（1874—1951），20世纪音乐巨人之一。他与门生贝尔格、韦伯恩一起被称为「第二维也纳乐派」，是十二音作曲法的开山鼻祖。其一生创作分为四个时期，涵盖了自调性音乐到序列音乐的几个阶段：早期晚期浪漫主义风格的弦乐六重奏《升华之夜》、交响诗《佩利亚斯与梅丽桑德》；中期自由无调性的表现主义阶段，有配乐诵唱《月光下的彼埃罗》、独幕歌剧《期待》；1921年后创立十二音体系，作有《钢琴组曲》（作品25）、歌剧《摩西与阿伦》；晚年在美国写下康塔塔《一个华沙幸存者》等。勋伯格还著有《和声学》等理论著作，他的探索彻底改变了20世纪音乐的面貌。"],
+          keys: ["「第二维也纳乐派」", "十二音作曲法的开山鼻祖", "自由无调性的表现主义", "《月光下的彼埃罗》", "创立十二音体系", "《一个华沙幸存者》"]
+        },
+        {
+          type: "term", title: "罗密欧与朱丽叶", points: 5, min: 300, max: 500,
+          answer: ["《罗密欧与朱丽叶》最常见指柴科夫斯基的同名幻想序曲，1869年作曲、1870年首演，1880年再修订。取材莎士比亚同名悲剧，以奏鸣曲式写成：庄严的修士劳伦斯主题象征命运，冲突主题以急促的节奏表现两大家族的仇恨，抒情的爱情主题是全曲核心，先由英国管与中提琴轻声奏出，后在高潮处由乐队全奏，是柴科夫斯基最著名的旋律之一。题材由巴拉基列夫建议，初演反响平平，经两次修订后成为柴科夫斯基最受欢迎的管弦乐作品之一。同名作品还有柏辽兹的「戏剧交响曲」（1839，作品17号），为独唱、合唱与乐队而作，共七个乐章，其中有阳台场景与「玛布女王」谐谑曲。考试时若题目未注明作者，应先按柴科夫斯基的幻想序曲作答，并注明尚有柏辽兹版本。"],
+          keys: ["幻想序曲", "爱情主题", "「戏剧交响曲」", "柴科夫斯基的幻想序曲作答"]
+        },
+        {
+          type: "term", title: "交响诗", points: 5, min: 300, max: 500,
+          answer: ["单乐章的标题交响音乐体裁，产生于19世纪中叶，是浪漫主义标题音乐最具代表性的形式。创始人是李斯特，他在魏玛时期共作有13首交响诗，代表作有《塔索》《前奏曲》《普罗米修斯》《奥菲欧》等，多取材于文学、神话与历史题材。结构上，交响诗把奏鸣曲式的呈示、展开与再现压缩进一个乐章，以主题变形手法由单一动机派生出多性格的主题，段落对比鲜明而又内在统一，从而摆脱了交响曲四乐章套曲的束缚，使音乐直接服务于诗意内容的展开。理查·施特劳斯将交响诗发展到19世纪的又一高峰，代表作有《查拉图斯特拉如是说》《英雄的生涯》《死与变形》等，规模与配器臻于极致。斯美塔那、西贝柳斯等民族乐派作曲家也以交响诗描绘祖国的山河与传说。"],
+          keys: ["标题交响音乐体裁", "最具代表性的形式", "压缩进一个乐章", "主题变形手法", "民族乐派"]
+        },
+        {
+          type: "term", title: "D.斯卡拉第", points: 5, min: 300, max: 500,
+          answer: ["意大利键盘作曲家（1685—1757），A.斯卡拉第之子，与巴赫、亨德尔同生于1685年。他早年在意大利任职，1719年后赴里斯本任葡萄牙公主玛丽亚·芭芭拉的音乐教师，1729年随公主（后为西班牙王后）迁居马德里，终老西班牙。他的核心创作是为羽管键琴写作的555首奏鸣曲（柯克帕特里克目录K.1—555；隆戈旧版编为545首），绝大多数生前未出版，仅1738年出版过《练习曲集》30首。其奏鸣曲是单乐章二部曲式：前后两半各反复，后半回到主调收束，篇幅短小而构思精绝，是古典奏鸣曲式的重要前源。风格上他大量使用双手交叉、远距离大跳、重复音与倚音等炫技手法，并吸收西班牙民间音乐的吉他音响与节奏、调式色彩。D.斯卡拉第是键盘奏鸣曲体裁的开拓者，巴洛克键盘音乐中最具个性与前瞻性的作曲家。"],
+          keys: ["555首奏鸣曲", "单乐章二部曲式"]
+        },
+        {
+          type: "essay", title: "简述德奥艺术歌曲的发展。", points: 10, min: 800, max: 1000,
+          answer: [
+            "艺术歌曲（Lied）是德奥浪漫主义最具代表性的体裁之一。它的产生不是孤立的音乐事件，而是德语诗歌的繁荣、市民家庭音乐生活的兴起与钢琴的普及三者合流的结果；其百年发展史，构成了一条由舒伯特奠基、经舒曼与勃拉姆斯深化、至沃尔夫与马勒达到极致的清晰线索。",
+            "产生的土壤在18世纪末已经备好：柏林歌曲乐派倡导的朴素分节歌、莫扎特与贝多芬的尝试，特别是贝多芬的声乐套曲《致远方的爱人》（1816），预示了歌曲向严肃体裁的跃升。而真正的奠基者是舒伯特：他一生写作歌曲六百余首，选用歌德、海涅、缪勒等人的诗作，使钢琴伴奏由附庸升为与人声平等的描绘者，并以《美丽的磨坊姑娘》《冬之旅》两部声乐套曲赋予歌曲以叙事的整体构思。舒伯特之后，艺术歌曲成为德奥作曲家安放最私密情感的首选体裁。",
+            "第二代以舒曼与门德尔松为代表。舒曼在1840年的「歌曲之年」写下二百五十余首歌曲（《桃金娘》《诗人之恋》《女人的爱情与生命》），把钢琴的地位再推进一步：长大的前奏、间奏与后奏承担起人声未尽的心理独白，诗与乐在「双重叙事」中交织。门德尔松的歌曲则以清新明朗见长，其钢琴小品「无词歌」本质上是无词的艺术歌曲，反证了 Lied 美学对器乐领域的渗透。",
+            "第三代呈现分流：勃拉姆斯的歌曲回归民歌式的质朴与严谨的形式感，一生写作歌曲三百余首，晚年的《四首严肃的歌》以低沉的人声写尽对死亡的沉思；沃尔夫则走向另一极——他把瓦格纳式的朗诵风格与主导动机手法带入歌曲，钢琴部分成为精细的心理显微镜，《莫里克歌曲集》《歌德歌曲集》中诗、声、琴三者密不可分，艺术歌曲的戏剧化至此登峰造极。",
+            "世纪末，艺术歌曲与交响曲合流：马勒把歌曲旋律用作交响主题（《少年魔法号角》与交响曲的血缘），并写作管弦歌曲《大地之歌》；理查·施特劳斯则以管弦乐伴奏的歌曲（如身后出版的《最后四首歌》）为这一传统写下辉煌的尾声。至此，Lied 已从家庭沙龙的方寸之地，扩张为可与歌剧、交响曲比肩的宏大体裁。",
+            "综上，德奥艺术歌曲的发展史，是「诗与乐平等结合」这一美学理想逐步实现的历史：钢琴由伴奏而描绘而叙事，人声由歌唱而朗诵而独白，体裁由小品而套曲而交响化。它所确立的词乐关系典范，不仅是德奥音乐的核心遗产，也深刻影响了法国 mélodie 与各国艺术歌曲的写作。"
+          ],
+          keys: ["艺术歌曲（Lied）", "市民家庭音乐生活", "声乐套曲", "《致远方的爱人》", "歌曲之年", "双重叙事", "沃尔夫", "《大地之歌》", "诗与乐平等结合"]
+        },
+        {
+          type: "essay", title: "简述巴洛克协奏曲的发展与艺术特点。", points: 10, min: 800, max: 1000,
+          answer: [
+            "巴洛克协奏曲是巴洛克器乐音乐的核心体裁，以「协奏风格」——独奏与合奏的对比竞奏——为结构动力，集中体现了巴洛克的对比美学。它的发展经历了从合奏协奏到独奏协奏的演变，形式主要有三种。",
+            "这一体裁的发展有一条清晰的链条：协奏风格先在声乐领域成熟（加布里埃利的威尼斯多合唱队传统），17世纪末由托雷利引入器乐，科雷利确立大协奏曲的规范，维瓦尔第将其推向全欧，巴赫则在《勃兰登堡协奏曲》中集其大成。亨德尔、泰勒曼等人也各有贡献，使协奏曲成为巴洛克最具活力的器乐形式。",
+            "大协奏曲是最具代表性的形式：主奏组（两把小提琴与大提琴加通奏低音）与弦乐合奏组交替竞奏，快乐章以利都奈罗原则组织——乐队的固定主题段反复回归，独奏组在其间展示技巧。科雷利是创导者，作品6号12首大协奏曲确立了规范；亨德尔作品6号与巴赫《勃兰登堡协奏曲》是其高峰。",
+            "独奏协奏曲由大协奏曲的独奏组「瘦身」而来：托雷利率先写作，维瓦尔第作协奏曲约500首，定型了快—慢—快三乐章与利都奈罗形式，慢乐章咏叹调化、独奏部分炫技化。乐队协奏曲则不设独奏组，以弦乐队整体演奏，托雷利1692年开先河，巴赫《勃兰登堡协奏曲》第3、6首是范例。",
+            "协奏曲的繁荣离不开社会土壤：威尼斯的孤儿院音乐学校（如维瓦尔第任教的皮耶塔）以乐队演出吸引赞助，罗马与伦敦的贵族沙龙则以协奏曲为娱乐中心；亨德尔在伦敦的歌剧与清唱剧演出之外，也以大协奏曲服务于公众音乐会。协奏曲由此从宫廷走向市民社会，成为近代公众音乐生活的重要内容。",
+            "从体裁史看，巴洛克协奏曲的三种形式并非彼此取代，而是并行演进：大协奏曲在亨德尔手中达到顶峰，独奏协奏曲由维瓦尔第定型后传遍欧洲，乐队协奏曲则为交响曲的诞生铺平了道路——三者共同构成了古典协奏曲与交响曲的前史。",
+            "巴洛克协奏曲的艺术特点在于对比与统一：音量、音色与织体密度的梯次对比，固定主题段在不同调性上的回归，以及数字低音支撑下的和声驱动。它确立了协奏思维，为独奏协奏曲与古典协奏曲奠定了基础，也直接通向古典协奏曲与交响曲。"
+          ],
+          keys: ["「协奏风格」", "利都奈罗", "科雷利", "维瓦尔第", "快—慢—快三乐章", "皮耶塔", "公众音乐会", "前史", "通向古典协奏曲与交响曲"]
+        }
+      ];
+
+      var TOTAL_SECONDS = 60 * 60;
+      var remaining = TOTAL_SECONDS;
+      var timerId = null;
+      var endAt = 0;
+      var submitted = false;
+      var usedSeconds = 0;
+
+      var root = document.getElementById("questionsRoot");
+      var timerEl = document.getElementById("timer");
+
+      function fmt(sec) {
+        sec = Math.max(0, sec);
+        var m = Math.floor(sec / 60), s = sec % 60;
+        return (m < 10 ? "0" + m : m) + ":" + (s < 10 ? "0" + s : s);
+      }
+      function fmtScore(n) {
+        return (Math.round(n * 10) / 10).toString().replace(/\.0$/, "");
+      }
+      function charCount(text) {
+        return text.replace(/\s/g, "").length;
+      }
+
+      function buildQuestions() {
+        var html = "";
+        QUESTIONS.forEach(function (q, i) {
+          if (i === 0) {
+            html += '<h3 class="section-title">一、名词解释 <small>6 题 · 每题 5 分 · 每题写 300–500 字</small></h3>';
+          }
+          if (i === 6) {
+            html += '<h3 class="section-title">二、论述题 <small>2 题 · 每题 10 分 · 每篇写 800–1000 字</small></h3>';
+          }
+          var perPoint = q.points / q.keys.length;
+          html += '<article class="q-card' + (q.type === "essay" ? " q-essay" : "") + '" id="card-' + i + '">';
+          html += '<div class="q-head"><span class="q-no">' + (q.type === "term" ? "名解 " : "论述 ") + (q.type === "term" ? (i + 1) : (i - 5)) + '</span>';
+          html += '<div><h3 class="q-title">' + q.title + '</h3>';
+          html += '<div class="q-meta"><span class="pts">' + q.points + ' 分</span> · 目标字数 ' + q.min + '–' + q.max + ' 字</div></div></div>';
+          html += '<textarea id="ta-' + i + '" placeholder="在此作答……" aria-label="第 ' + (i + 1) + ' 题作答区"></textarea>';
+          html += '<div class="count-row"><span class="count" id="count-' + i + '">已写 <b>0</b> 字</span>';
+          html += '<span class="count-status" id="status-' + i + '">目标 ' + q.min + '–' + q.max + ' 字</span></div>';
+          /* 交卷后：参考答案 + 自评清单 */
+          html += '<div class="review">';
+          html += '<h4>参考答案</h4><div class="model-answer">';
+          q.answer.forEach(function (p) { html += '<p>' + p + '</p>'; });
+          html += '</div>';
+          html += '<div class="checklist"><div class="checklist-head"><h4>得分要点 · 自评勾选</h4>';
+          html += '<span class="per-point">共 ' + q.keys.length + ' 项 · 每项约 ' + fmtScore(perPoint) + ' 分</span></div>';
+          q.keys.forEach(function (k, j) {
+            html += '<label class="check-item"><input type="checkbox" class="key-check" data-q="' + i + '" id="chk-' + i + '-' + j + '"><span>' + k + '</span></label>';
+          });
+          html += '</div>';
+          html += '<div class="q-score">本题自评：<b id="qscore-' + i + '">0</b> / ' + q.points + ' 分</div>';
+          html += '</div></article>';
+        });
+        root.innerHTML = html;
+
+        QUESTIONS.forEach(function (q, i) {
+          var ta = document.getElementById("ta-" + i);
+          ta.addEventListener("input", function () { updateCount(i); updateProgress(); });
+        });
+        var checks = document.querySelectorAll(".key-check");
+        for (var c = 0; c < checks.length; c++) {
+          checks[c].addEventListener("change", updateScores);
+        }
+      }
+
+      function updateCount(i) {
+        var q = QUESTIONS[i];
+        var n = charCount(document.getElementById("ta-" + i).value);
+        var countEl = document.getElementById("count-" + i);
+        var statusEl = document.getElementById("status-" + i);
+        countEl.innerHTML = "已写 <b>" + n + "</b> 字";
+        countEl.className = "count";
+        statusEl.className = "count-status";
+        if (n === 0) {
+          statusEl.textContent = "目标 " + q.min + "–" + q.max + " 字";
+        } else if (n < q.min) {
+          statusEl.textContent = "还差 " + (q.min - n) + " 字达到下限";
+        } else if (n <= q.max) {
+          countEl.classList.add("ok");
+          statusEl.classList.add("ok");
+          statusEl.textContent = "字数已达标";
+        } else {
+          countEl.classList.add("over");
+          statusEl.classList.add("over");
+          statusEl.textContent = "已超出上限 " + (n - q.max) + " 字";
+        }
+      }
+
+      function updateProgress() {
+        var done = 0;
+        QUESTIONS.forEach(function (q, i) {
+          if (document.getElementById("ta-" + i).value.replace(/\s/g, "").length > 0) done++;
+        });
+        document.getElementById("barProgress").innerHTML = "已答 <b>" + done + " / 8</b> 题";
+      }
+
+      function updateScores() {
+        var total = 0;
+        QUESTIONS.forEach(function (q, i) {
+          var boxes = document.querySelectorAll('.key-check[data-q="' + i + '"]');
+          var checked = 0;
+          for (var b = 0; b < boxes.length; b++) if (boxes[b].checked) checked++;
+          var score = q.points * checked / q.keys.length;
+          total += score;
+          document.getElementById("qscore-" + i).textContent = fmtScore(score);
+        });
+        document.getElementById("totalScore").textContent = fmtScore(total);
+        document.getElementById("barScoreNum").textContent = fmtScore(total);
+      }
+
+      function tick() {
+        remaining = Math.round((endAt - Date.now()) / 1000);
+        if (remaining <= 0) {
+          remaining = 0;
+          timerEl.textContent = "00:00";
+          submitExam(true);
+          return;
+        }
+        timerEl.textContent = fmt(remaining);
+        timerEl.classList.toggle("danger", remaining < 300);
+      }
+
+      function startTimer() {
+        stopTimer();
+        endAt = Date.now() + TOTAL_SECONDS * 1000;
+        remaining = TOTAL_SECONDS;
+        timerEl.textContent = "60:00";
+        timerEl.classList.remove("danger");
+        timerId = setInterval(tick, 250);
+      }
+      function stopTimer() {
+        if (timerId !== null) { clearInterval(timerId); timerId = null; }
+      }
+
+      function startExam() {
+        submitted = false;
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("examScreen").style.display = "block";
+        document.body.classList.remove("submitted");
+        window.scrollTo(0, 0);
+        startTimer();
+      }
+
+      function submitExam(auto) {
+        if (submitted) return;
+        submitted = true;
+        stopTimer();
+        usedSeconds = TOTAL_SECONDS - remaining;
+        document.body.classList.add("submitted");
+        QUESTIONS.forEach(function (q, i) {
+          document.getElementById("ta-" + i).disabled = true;
+        });
+        document.getElementById("submitBtn").style.display = "none";
+        document.getElementById("submitBtn2").style.display = "none";
+        document.getElementById("barProgress").style.display = "none";
+        document.getElementById("barScore").style.display = "flex";
+        document.getElementById("autoNote").style.display = auto ? "block" : "none";
+        var mm = Math.floor(usedSeconds / 60), ss = usedSeconds % 60;
+        document.getElementById("resultDetail").textContent =
+          "本次用时 " + mm + " 分 " + (ss < 10 ? "0" + ss : ss) + " 秒。对照每题下方的参考答案，勾选自己写到的得分要点，总分会随勾选实时更新。";
+        document.getElementById("resultPanel").style.display = "block";
+        updateScores();
+        document.getElementById("resultPanel").scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+
+      function retry() {
+        QUESTIONS.forEach(function (q, i) {
+          var ta = document.getElementById("ta-" + i);
+          ta.value = "";
+          ta.disabled = false;
+          updateCount(i);
+        });
+        var checks = document.querySelectorAll(".key-check");
+        for (var c = 0; c < checks.length; c++) checks[c].checked = false;
+        submitted = false;
+        document.body.classList.remove("submitted");
+        document.getElementById("resultPanel").style.display = "none";
+        document.getElementById("autoNote").style.display = "none";
+        document.getElementById("barScore").style.display = "none";
+        document.getElementById("submitBtn").style.display = "";
+        document.getElementById("submitBtn2").style.display = "";
+        document.getElementById("barProgress").style.display = "";
+        updateProgress();
+        updateScores();
+        window.scrollTo(0, 0);
+        startTimer();
+      }
+
+      buildQuestions();
+      document.getElementById("startBtn").addEventListener("click", startExam);
+      document.getElementById("submitBtn").addEventListener("click", function () { submitExam(false); });
+      document.getElementById("submitBtn2").addEventListener("click", function () { submitExam(false); });
+      document.getElementById("retryBtn").addEventListener("click", retry);
+    </script>
+  </body>
+</html>

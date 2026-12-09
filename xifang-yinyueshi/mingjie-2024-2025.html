@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>上音 711 · 2024–2025 真题名解自测</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0b0d10;
+    --panel:#12161c;
+    --panel-2:#171d26;
+    --line:#262f3d;
+    --text:#f3f1ea;
+    --muted:#a8b0bc;
+    --faint:#7c8694;
+    --accent:#8ecfc8;
+    --accent-ink:#0b0d10;
+    --key:#f0968e;
+    --good:#8ecfc8;
+    --weak:#f0968e;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:"Noto Sans SC",-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  button{font-family:inherit;cursor:pointer;min-height:44px;}
+  .wrap{max-width:720px;margin:0 auto;padding:20px 16px 56px;}
+
+  /* ---------- header ---------- */
+  header{padding:10px 0 4px;}
+  h1{
+    font-family:"Noto Serif SC",serif;
+    font-size:clamp(24px,6vw,34px);
+    font-weight:900;
+    line-height:1.3;
+    margin:0 0 14px;
+    letter-spacing:.01em;
+  }
+  h1 .accent{color:var(--accent);}
+  .note{
+    border:1px solid var(--line);
+    background:var(--panel);
+    border-radius:10px;
+    padding:10px 14px;
+    font-size:14px;
+    color:var(--muted);
+    margin:0 0 10px;
+  }
+  .intro{font-size:15px;color:var(--text);margin:0 0 18px;}
+  .intro .key{color:var(--key);font-weight:700;}
+
+  /* ---------- controls ---------- */
+  .controls{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    padding:12px 0 4px;
+  }
+  .shuffle-toggle{
+    display:inline-flex;align-items:center;gap:10px;
+    min-height:44px;padding:6px 4px;cursor:pointer;user-select:none;
+    font-size:15px;font-weight:500;
+  }
+  .shuffle-toggle input{
+    -webkit-appearance:none;appearance:none;
+    width:48px;height:28px;border-radius:999px;flex:none;
+    background:#2a3342;border:1px solid var(--line);
+    position:relative;transition:background .18s ease;
+    margin:0;cursor:pointer;min-height:28px;
+  }
+  .shuffle-toggle input::after{
+    content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;
+    background:#c9d1dc;transition:transform .18s ease, background .18s ease;
+  }
+  .shuffle-toggle input:checked{background:var(--accent);border-color:var(--accent);}
+  .shuffle-toggle input:checked::after{transform:translateX(20px);background:var(--accent-ink);}
+  .shuffle-toggle input:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  .mode-tag{font-size:13px;color:var(--faint);}
+
+  /* ---------- progress ---------- */
+  .progress-line{
+    font-size:14px;color:var(--muted);
+    margin:14px 0 8px;
+    font-variant-numeric:tabular-nums;
+  }
+  .progress-line strong{color:var(--text);font-weight:700;}
+  .progress-line .n-known{color:var(--accent);font-weight:700;}
+  .progress-line .n-weak{color:var(--key);font-weight:700;}
+  .bar{height:6px;border-radius:999px;background:#1d242f;overflow:hidden;margin-bottom:20px;}
+  .bar > div{height:100%;background:var(--accent);border-radius:999px;transition:width .3s ease;width:0%;}
+
+  /* ---------- card ---------- */
+  .card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:28px 22px 22px;
+  }
+  .year-tag{
+    display:inline-block;
+    font-size:13px;font-weight:700;letter-spacing:.08em;
+    color:var(--accent);
+    border:1px solid var(--accent);
+    border-radius:999px;
+    padding:2px 12px;
+    margin-bottom:16px;
+  }
+  .term{
+    font-family:"Noto Serif SC",serif;
+    font-size:clamp(34px,9vw,48px);
+    font-weight:900;
+    line-height:1.25;
+    margin:0 0 6px;
+    word-break:break-word;
+  }
+  .site-name{font-size:14px;color:var(--faint);margin:0 0 4px;min-height:1.4em;}
+  .think-hint{font-size:14px;color:var(--muted);margin:14px 0 0;}
+  .answer{
+    margin-top:20px;
+    border-top:1px solid var(--line);
+    padding-top:18px;
+    font-size:16.5px;
+    line-height:1.9;
+    color:var(--text);
+  }
+  .answer .key{color:var(--key);font-weight:700;}
+  .answer-label{
+    font-size:12.5px;font-weight:700;letter-spacing:.1em;color:var(--accent);margin:0 0 8px;
+  }
+  .answer-body{margin:0;}
+  [hidden]{display:none !important;}
+
+  .actions{margin-top:22px;display:flex;flex-direction:column;gap:10px;}
+  .btn{
+    border-radius:10px;
+    font-size:16px;font-weight:700;
+    padding:10px 18px;
+    border:1px solid var(--line);
+    background:var(--panel-2);
+    color:var(--text);
+    min-height:48px;
+    transition:background .15s ease,border-color .15s ease,opacity .15s ease;
+  }
+  .btn:active{transform:translateY(1px);}
+  .btn-show{
+    background:var(--accent);border-color:var(--accent);color:var(--accent-ink);
+    width:100%;font-size:17px;
+  }
+  .mark-row{display:flex;gap:10px;}
+  .mark-row .btn{flex:1;}
+  .btn-known{border-color:var(--accent);color:var(--accent);background:transparent;}
+  .btn-known:hover{background:rgba(142,207,200,.1);}
+  .btn-weak{border-color:var(--weak);color:var(--weak);background:transparent;}
+  .btn-weak:hover{background:rgba(240,150,142,.1);}
+  .btn:disabled{opacity:.4;cursor:not-allowed;}
+  .skip-row{text-align:center;margin-top:16px;}
+  .skip-link{
+    background:none;border:none;color:var(--faint);
+    font-size:14px;text-decoration:underline;text-underline-offset:3px;
+    min-height:44px;padding:8px 16px;
+  }
+  .skip-link:hover{color:var(--muted);}
+
+  /* ---------- summary ---------- */
+  .summary{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:28px 22px 24px;
+    text-align:center;
+  }
+  .summary h2{
+    font-family:"Noto Serif SC",serif;
+    font-size:26px;font-weight:900;margin:0 0 6px;
+  }
+  .summary .sub{color:var(--muted);font-size:14.5px;margin:0 0 20px;}
+  .score-row{display:flex;gap:12px;justify-content:center;margin-bottom:22px;flex-wrap:wrap;}
+  .score-box{
+    flex:1;min-width:120px;max-width:200px;
+    border:1px solid var(--line);border-radius:12px;
+    padding:14px 10px;background:var(--panel-2);
+  }
+  .score-box .num{font-size:34px;font-weight:900;line-height:1.15;font-variant-numeric:tabular-nums;}
+  .score-box .lbl{font-size:13.5px;color:var(--muted);}
+  .score-box.known .num{color:var(--accent);}
+  .score-box.weak .num{color:var(--key);}
+  .weak-title{
+    text-align:left;font-size:15px;font-weight:700;margin:0 0 10px;
+  }
+  .weak-list{list-style:none;margin:0 0 22px;padding:0;text-align:left;}
+  .weak-list li{margin-bottom:8px;}
+  .weak-item{
+    width:100%;text-align:left;
+    display:flex;align-items:center;gap:10px;
+    background:var(--panel-2);border:1px solid var(--line);border-radius:10px;
+    color:var(--text);font-size:16px;font-weight:500;
+    padding:10px 14px;min-height:48px;
+  }
+  .weak-item .y{
+    flex:none;font-size:12.5px;font-weight:700;color:var(--accent);
+    border:1px solid var(--accent);border-radius:999px;padding:0 9px;line-height:1.9;
+  }
+  .weak-item .go{margin-left:auto;color:var(--faint);font-size:13px;flex:none;}
+  .weak-item:hover{border-color:var(--accent);}
+  .all-known{color:var(--accent);font-size:16px;font-weight:700;margin:0 0 22px;}
+  .summary-actions{display:flex;flex-direction:column;gap:10px;}
+  @media (min-width:560px){
+    .summary-actions{flex-direction:row;}
+    .summary-actions .btn{flex:1;}
+  }
+  .btn-primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);}
+  footer{margin-top:28px;text-align:center;font-size:12.5px;color:var(--faint);}
+  @media (prefers-reduced-motion: reduce){
+    .bar > div,.shuffle-toggle input,.shuffle-toggle input::after,.btn{transition:none;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>上音 711 · <span class="accent">2024–2025 真题名解自测</span></h1>
+    <p class="note">本套收录 2024、2025 两年真题名词解释，共 12 张（2024 年 6 张＋2025 年 6 张），答案为站内名解原文。</p>
+    <p class="intro">答案即站内名解原文，重点已标红；先默想再点开对照。</p>
+    <div class="controls">
+      <label class="shuffle-toggle">
+        <input type="checkbox" id="shuffleToggle" />
+        <span>打乱顺序</span>
+      </label>
+      <span class="mode-tag" id="modeTag">按年份顺序 · 全套 12 张</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- card view -->
+    <section id="cardView" aria-live="polite">
+      <p class="progress-line" id="progressLine"></p>
+      <div class="bar" aria-hidden="true"><div id="barFill"></div></div>
+      <article class="card">
+        <span class="year-tag" id="yearTag"></span>
+        <h2 class="term" id="termText"></h2>
+        <p class="site-name" id="siteName"></p>
+        <p class="think-hint" id="thinkHint">先在心里默想一遍要点，再点开答案对照。</p>
+        <div class="answer" id="answerBox" hidden>
+          <p class="answer-label">参考答案</p>
+          <div class="answer-body" id="answerBody"></div>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-show" id="showBtn">显示答案</button>
+          <div class="mark-row" id="markRow" hidden>
+            <button type="button" class="btn btn-known" id="knownBtn">会了 ✓</button>
+            <button type="button" class="btn btn-weak" id="weakBtn">还不熟</button>
+          </div>
+        </div>
+        <div class="skip-row">
+          <button type="button" class="skip-link" id="skipBtn">跳过本题</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- summary view -->
+    <section id="summaryView" hidden>
+      <div class="summary">
+        <h2 id="summaryTitle">本轮完成</h2>
+        <p class="sub" id="summarySub"></p>
+        <div class="score-row">
+          <div class="score-box known"><div class="num" id="sumKnown">0</div><div class="lbl">已掌握</div></div>
+          <div class="score-box weak"><div class="num" id="sumWeak">0</div><div class="lbl">待复习</div></div>
+          <div class="score-box"><div class="num" id="sumSkip">0</div><div class="lbl">跳过未标</div></div>
+        </div>
+        <div id="weakSection">
+          <p class="weak-title">还不熟的题目（点任意一条，跳回那张卡重看）</p>
+          <ul class="weak-list" id="weakList"></ul>
+        </div>
+        <p class="all-known" id="allKnown" hidden>这一轮全部掌握了，没有待复习的题目。</p>
+        <div class="summary-actions">
+          <button type="button" class="btn btn-primary" id="weakOnlyBtn">只练不熟的</button>
+          <button type="button" class="btn" id="restartBtn">全部重来</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>进度只保留在本次打开的页面里，刷新后重新开始。</footer>
+</div>
+
+<script>
+var CARDS = [{"year": 2024, "q": "古希腊悲剧", "site": "古希腊悲剧", "ans": "古希腊悲剧是<span class='key'>公元前6世纪末起源于雅典的戏剧形式<\/span>，源于酒神狄奥尼索斯祭祀中的酒神颂歌，「悲剧」一词意为<span class='key'>「山羊之歌」<\/span>；传说泰斯庇斯（约前534年）让一名演员脱离歌队与之对话，被视为悲剧的开端。<span class='key'>三大悲剧家<\/span>为：埃斯库罗斯（约前525—前456，「悲剧之父」，增设第二演员，存《被缚的普罗米修斯》《俄瑞斯忒亚》）、索福克勒斯（约前496—前406，增设第三演员，存《俄狄浦斯王》）、欧里庇得斯（约前480—前406，长于心理刻画，存《美狄亚》）；三人共作近三百部，完整传世三十二部。悲剧是<span class='key'>诗、乐、舞结合的综合艺术<\/span>：由演员的道白、歌唱与合唱队的合唱歌（进场歌、合唱歌、退场歌）交替组成，合唱承担评论剧情、抒发情感与分场的功能，伴奏乐器为阿夫洛斯管与里拉琴，音乐是不可分割的组成部分。悲剧在雅典酒神大节上竞赛上演，由城邦资助并设奖。亚里士多德《诗学》为悲剧下定义：对严肃行动的模仿，能<span class='key'>引起怜悯与恐惧而使情感得到净化<\/span>。古希腊悲剧被视为<span class='key'>后世西方戏剧与歌剧的远古源头<\/span>。"}, {"year": 2024, "q": "肖邦", "site": "肖邦", "ans": "波兰钢琴家、作曲家（1810—1849），被誉为「<span class='key'>钢琴诗人<\/span>」，浪漫主义钢琴音乐的最高代表。他的创作几乎全部集中在钢琴领域，约200首：夜曲、玛祖卡、波罗乃兹、圆舞曲、谐谑曲、叙事曲、前奏曲、练习曲、奏鸣曲与协奏曲等，几乎每一种钢琴体裁都在他手中被深化与革新。他革新了钢琴语汇：如歌的旋律线条、自由的<span class='key'>弹性节奏（rubato）<\/span>、半音化的和声色彩与踏板的音色运用，使<span class='key'>装饰音与即兴性成为结构要素<\/span>。他的<span class='key'>玛祖卡与波罗乃兹<\/span>根植于波兰民间舞曲，寄托着深沉的民族情感，<span class='key'>《英雄》波罗乃兹<\/span>是其爱国情怀的象征。肖邦1830年后旅居巴黎，以沙龙为主要活动场所。他的音乐内涵深邃、情感细腻，深刻影响了李斯特及后世的钢琴创作。他被安葬于巴黎拉雪兹神父公墓，心脏则运回华沙保存。"}, {"year": 2024, "q": "勋伯格", "site": "勋伯格", "ans": "美籍奥地利作曲家（1874—1951），20世纪音乐巨人之一。他与门生贝尔格、韦伯恩一起被称为<span class='key'>「第二维也纳乐派」<\/span>，是<span class='key'>十二音作曲法的开山鼻祖<\/span>。其一生创作分为四个时期，涵盖了自调性音乐到序列音乐的几个阶段：早期晚期浪漫主义风格的弦乐六重奏《升华之夜》、交响诗《佩利亚斯与梅丽桑德》；中期<span class='key'>自由无调性的表现主义<\/span>阶段，有配乐诵唱<span class='key'>《月光下的彼埃罗》<\/span>、独幕歌剧《期待》；1921年后<span class='key'>创立十二音体系<\/span>，作有《钢琴组曲》（作品25）、歌剧《摩西与阿伦》；晚年在美国写下康塔塔<span class='key'>《一个华沙幸存者》<\/span>等。勋伯格还著有《和声学》等理论著作，他的探索彻底改变了20世纪音乐的面貌。"}, {"year": 2024, "q": "《罗密欧与朱丽叶》", "site": "罗密欧与朱丽叶", "ans": "《罗密欧与朱丽叶》最常见指柴科夫斯基的同名<span class='key'>幻想序曲<\/span>，1869年作曲、1870年首演，1880年再修订。取材莎士比亚同名悲剧，以奏鸣曲式写成：庄严的修士劳伦斯主题象征命运，冲突主题以急促的节奏表现两大家族的仇恨，抒情的<span class='key'>爱情主题<\/span>是全曲核心，先由英国管与中提琴轻声奏出，后在高潮处由乐队全奏，是柴科夫斯基最著名的旋律之一。题材由巴拉基列夫建议，初演反响平平，经两次修订后成为柴科夫斯基最受欢迎的管弦乐作品之一。同名作品还有柏辽兹的<span class='key'>「戏剧交响曲」<\/span>（1839，作品17号），为独唱、合唱与乐队而作，共七个乐章，其中有阳台场景与「玛布女王」谐谑曲。考试时若题目未注明作者，应先按<span class='key'>柴科夫斯基的幻想序曲作答<\/span>，并注明尚有柏辽兹版本。"}, {"year": 2024, "q": "交响诗", "site": "交响诗", "ans": "单乐章的<span class='key'>标题交响音乐体裁<\/span>，产生于19世纪中叶，是浪漫主义标题音乐<span class='key'>最具代表性的形式<\/span>。创始人是李斯特，他在魏玛时期共作有13首交响诗，代表作有《塔索》《前奏曲》《普罗米修斯》《奥菲欧》等，多取材于文学、神话与历史题材。结构上，交响诗把奏鸣曲式的呈示、展开与再现<span class='key'>压缩进一个乐章<\/span>，以<span class='key'>主题变形手法<\/span>由单一动机派生出多性格的主题，段落对比鲜明而又内在统一，从而摆脱了交响曲四乐章套曲的束缚，使音乐直接服务于诗意内容的展开。理查·施特劳斯将交响诗发展到19世纪的又一高峰，代表作有《查拉图斯特拉如是说》《英雄的生涯》《死与变形》等，规模与配器臻于极致。斯美塔那、西贝柳斯等<span class='key'>民族乐派<\/span>作曲家也以交响诗描绘祖国的山河与传说。"}, {"year": 2024, "q": "D·斯卡拉蒂", "site": "D.斯卡拉第", "ans": "意大利键盘作曲家（1685—1757），A.斯卡拉第之子，与巴赫、亨德尔同生于1685年。他早年在意大利任职，1719年后赴里斯本任葡萄牙公主玛丽亚·芭芭拉的音乐教师，1729年随公主（后为西班牙王后）迁居马德里，终老西班牙。他的核心创作是为羽管键琴写作的<span class='key'>555首奏鸣曲<\/span>（柯克帕特里克目录K.1—555；隆戈旧版编为545首），绝大多数生前未出版，仅1738年出版过《练习曲集》30首。其奏鸣曲是<span class='key'>单乐章二部曲式<\/span>：前后两半各反复，后半回到主调收束，篇幅短小而构思精绝，是古典奏鸣曲式的重要前源。风格上他大量使用双手交叉、远距离大跳、重复音与倚音等炫技手法，并吸收西班牙民间音乐的吉他音响与节奏、调式色彩。D.斯卡拉第是键盘奏鸣曲体裁的开拓者，巴洛克键盘音乐中最具个性与前瞻性的作曲家。"}, {"year": 2025, "q": "抒情歌剧", "site": "抒情歌剧", "ans": "19世纪法国歌剧种类<span class='key'>（opéra lyrique）<\/span>。规模介于大歌剧与轻歌剧之间，不追求大歌剧的宏大场面，也不取轻歌剧的诙谐讽刺，常采用浪漫主义文学题材写作，讲求真挚情感的表达，以<span class='key'>旋律的抒情性<\/span>为核心。代表作有古诺的<span class='key'>《浮士德》<\/span>——<span class='key'>抒情歌剧的奠基之作<\/span>，托马斯的《迷娘》和圣桑的《参孙与达丽拉》；稍后马斯内的《曼侬》《维特》把这一体裁推向新的高度，情感刻画更为细腻。抒情歌剧多写<span class='key'>爱情悲剧<\/span>，人物性格与内心独白是音乐描写的重点，咏叹调旋律优美如歌。这一体裁体现了19世纪法国歌剧的主流审美，对后来的法国与意大利抒情歌剧创作影响深远。与大歌剧相比，它篇幅适中、制作成本较低，因而在19世纪法国各地的歌剧院中广泛上演、长盛不衰。"}, {"year": 2025, "q": "瓦格纳", "site": "瓦格纳", "ans": "德国作曲家（1813—1883），浪漫主义时期<span class='key'>最具革命性的歌剧作曲家<\/span>。他早年写作《黎恩济》《漂泊的荷兰人》等歌剧，1848年后流亡瑞士，写下《艺术与革命》《未来的艺术作品》等著作，系统提出歌剧改革理论：以取材神话的<span class='key'>「乐剧」<\/span>取代传统歌剧，主张诗、乐、舞台融合的<span class='key'>「整体艺术」<\/span>，用<span class='key'>主导动机<\/span>与<span class='key'>「无终旋律」<\/span>使音乐连续发展，取消咏叹调与宣叙调的划分。代表作有《唐豪塞》《罗恩格林》<span class='key'>《特里斯坦与伊索尔德》<\/span>、四联剧《尼伯龙根的指环》和《纽伦堡的名歌手》等。《特里斯坦》的半音和声把传统调性推向极限，深刻影响了19世纪末的音乐发展；1876年他创办<span class='key'>拜罗伊特节日剧院<\/span>，专演自己的乐剧。他的半音化和声与庞大乐队编制，开启了晚期浪漫主义通向现代音乐的大门。"}, {"year": 2025, "q": "帕莱斯特里纳", "site": "帕莱斯特里纳（Palestrina）", "ans": "意大利作曲家（约1525—1594），<span class='key'>罗马乐派的代表人物<\/span>，生于罗马附近的帕莱斯特里纳镇，长期任圣玛利亚大教堂、圣彼得大教堂的乐长与歌手。他毕生致力于教会音乐，作品以弥撒曲（104部）、经文歌为大宗。其风格的核心是<span class='key'>「清晰」与「平衡」<\/span>：旋律以级进为主、大跳必反向回收，不协和音严格按准备—解决规范处理并置于弱拍，织体虽为多声部模仿，但歌词始终清晰可辨，音响纯净超脱。相传他的<span class='key'>《马切卢斯教皇弥撒》<\/span>说服特伦托会议保留复调音乐（此说后世附会成分大），但其风格确实成为<span class='key'>反宗教改革教会音乐的典范<\/span>。帕莱斯特里纳风格后被总结为<span class='key'>「严格对位」的教学规范<\/span>，影响直至今日的对位课堂。他早年曾在<span class='key'>罗马的圣玛利亚大教堂<\/span>担任儿童合唱指挥，此后终身未离开罗马的教会音乐圈子。"}, {"year": 2025, "q": "清唱剧", "site": "清唱剧（Oratorio）", "ans": "大型宗教（或世俗）题材的戏剧性声乐套曲，由宣叙调、咏叹调、重唱与合唱组成，有情节、有角色分工，但<span class='key'>只唱不演<\/span>——没有布景、服装与舞台动作，通常在教堂或音乐厅演出，这是它与歌剧的根本区别。其名称源于罗马圣菲利波·内里的「祈祷厅」集会；1600年卡瓦里埃利的<span class='key'>《灵魂与肉体的表现》<\/span>常被视为第一部清唱剧。早期清唱剧设有「叙述者」，以叙事性宣叙调串联全剧；17世纪中叶<span class='key'>卡里西米<\/span>以《耶弗他》等作品确立了拉丁语清唱剧的范式，分部结构与宣叙调—咏叹调—合唱的布局趋于定型。巴洛克晚期，<span class='key'>亨德尔<\/span>把清唱剧发展为英语民族体裁，《弥赛亚》《扫罗》《参孙》将合唱的地位空前突出。清唱剧是巴洛克声乐中与歌剧并立的大型体裁，其合唱写作深刻影响了后世大型声乐创作。"}, {"year": 2025, "q": "六人团", "site": "六人团", "ans": "<span class='key'>1920年成立于法国的青年作曲家团体（Les Six）<\/span>，成员包括米约、奥涅格、普朗克、奥里克、杜雷和塔耶弗尔，其中前三人尤为重要。他们受到作曲家萨蒂和诗人科克托的艺术理想的影响，<span class='key'>科克托的《公鸡与丑角》是其美学宣言<\/span>：<span class='key'>反对印象主义的朦胧与瓦格纳的沉重<\/span>，强调<span class='key'>音乐的简朴、理性、明快<\/span>，崇尚街头音乐厅、爵士乐与日常生活的题材，这些为日后新古典主义音乐的基本特征。代表作有米约的芭蕾《世界之创造》、歌剧清唱剧《克里斯托夫·哥伦布》和奥涅格的交响诗<span class='key'>《太平洋231》<\/span>（以音响描绘蒸汽机车）等。六人团作为团体活动的时间不长，但它标志着法国音乐在战后向清新简洁风格的转向。"}, {"year": 2025, "q": "幻想交响曲", "site": "《幻想交响曲》", "ans": "法国作曲家柏辽兹的交响曲（作品14，1830年），<span class='key'>标题交响曲<\/span>历史上里程碑式的作品。构思来自作曲家的亲身恋爱经历（对莎士比亚剧女演员史密森的单恋），柏辽兹亲自撰写了详细的文字说明，引导听众理解乐曲内容。全曲共5个乐章：梦与热情、舞会、田野景色、断头台进行曲、妖魔夜宴之梦，乐章的形式根据表现内容确定。曲中有一个贯穿各乐章的主题「<span class='key'>固定乐思<\/span>」，代表作曲家心爱的姑娘，根据音乐表现的需要不断变形——在舞会中化作圆舞曲、在断头台前最后闪现、在夜宴上被丑化为粗俗的舞曲。配器上它革新了交响乐队的音响，末乐章还引用了<span class='key'>《愤怒之日》<\/span>的旋律。《幻想交响曲》<span class='key'>确立了标题交响曲的范式<\/span>，是浪漫主义交响音乐的开端之作。柏辽兹也由此奠定了他在法国浪漫主义乐派中的领袖地位。"}];
+
+(function(){
+  "use strict";
+
+  var shuffleToggle = document.getElementById("shuffleToggle");
+  var modeTag = document.getElementById("modeTag");
+  var cardView = document.getElementById("cardView");
+  var summaryView = document.getElementById("summaryView");
+  var progressLine = document.getElementById("progressLine");
+  var barFill = document.getElementById("barFill");
+  var yearTag = document.getElementById("yearTag");
+  var termText = document.getElementById("termText");
+  var siteName = document.getElementById("siteName");
+  var thinkHint = document.getElementById("thinkHint");
+  var answerBox = document.getElementById("answerBox");
+  var answerBody = document.getElementById("answerBody");
+  var showBtn = document.getElementById("showBtn");
+  var markRow = document.getElementById("markRow");
+  var knownBtn = document.getElementById("knownBtn");
+  var weakBtn = document.getElementById("weakBtn");
+  var skipBtn = document.getElementById("skipBtn");
+  var sumKnown = document.getElementById("sumKnown");
+  var sumWeak = document.getElementById("sumWeak");
+  var sumSkip = document.getElementById("sumSkip");
+  var summarySub = document.getElementById("summarySub");
+  var weakSection = document.getElementById("weakSection");
+  var weakList = document.getElementById("weakList");
+  var allKnown = document.getElementById("allKnown");
+  var weakOnlyBtn = document.getElementById("weakOnlyBtn");
+  var restartBtn = document.getElementById("restartBtn");
+
+  // deck: array of indices into CARDS, in play order for this round.
+  // marks: object cardIndex -> "known" | "weak" (absent = unmarked/skipped)
+  var deck = [];
+  var pos = 0;
+  var marks = {};
+  var roundLabel = "全套";
+
+  function shuffledIndices(){
+    var a = CARDS.map(function(_, i){ return i; });
+    for (var i = a.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function orderedIndices(){
+    return CARDS.map(function(_, i){ return i; });
+  }
+
+  function startRound(newDeck, label){
+    deck = newDeck.slice();
+    pos = 0;
+    marks = {};
+    roundLabel = label;
+    updateModeTag();
+    showCard();
+  }
+
+  function startFull(){
+    startRound(shuffleToggle.checked ? shuffledIndices() : orderedIndices(), "全套");
+  }
+
+  function updateModeTag(){
+    if (roundLabel === "全套"){
+      modeTag.textContent = shuffleToggle.checked ? "随机顺序 · 全套 12 张" : "按年份顺序 · 全套 12 张";
+    } else {
+      modeTag.textContent = "只练不熟的 · 共 " + deck.length + " 张";
+    }
+  }
+
+  function counts(){
+    var k = 0, w = 0;
+    for (var key in marks){
+      if (marks[key] === "known") k++;
+      else if (marks[key] === "weak") w++;
+    }
+    return { known: k, weak: w, marked: k + w };
+  }
+
+  function currentCard(){
+    return CARDS[deck[pos]];
+  }
+
+  function renderProgress(){
+    var c = counts();
+    progressLine.innerHTML = "第 <strong>" + (pos + 1) + " / " + deck.length + "</strong> 张" +
+      " · 已掌握 <span class='n-known'>" + c.known + "</span>" +
+      " · 待复习 <span class='n-weak'>" + c.weak + "</span>";
+    var pct = deck.length ? Math.round((pos / deck.length) * 100) : 0;
+    barFill.style.width = pct + "%";
+  }
+
+  function showCard(){
+    summaryView.hidden = true;
+    cardView.hidden = false;
+    var card = currentCard();
+    yearTag.textContent = card.year + " 年真题";
+    termText.textContent = card.q;
+    siteName.textContent = (card.site && card.site !== card.q) ? "站内条目：" + card.site : "";
+    answerBody.innerHTML = card.ans;
+    answerBox.hidden = true;
+    thinkHint.hidden = false;
+    showBtn.hidden = false;
+    markRow.hidden = true;
+    renderProgress();
+    window.scrollTo(0, 0);
+  }
+
+  function revealAnswer(){
+    answerBox.hidden = false;
+    thinkHint.hidden = true;
+    showBtn.hidden = true;
+    markRow.hidden = false;
+    answerBox.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }
+
+  function advance(){
+    if (pos < deck.length - 1){
+      pos++;
+      showCard();
+    } else {
+      showSummary();
+    }
+  }
+
+  function mark(kind){
+    marks[deck[pos]] = kind;
+    advance();
+  }
+
+  function showSummary(){
+    cardView.hidden = true;
+    summaryView.hidden = false;
+    var c = counts();
+    var skipped = deck.length - c.marked;
+    sumKnown.textContent = c.known;
+    sumWeak.textContent = c.weak;
+    sumSkip.textContent = skipped;
+    summarySub.textContent = roundLabel === "全套"
+      ? "全套 12 张已过完一轮。"
+      : "这一轮共 " + deck.length + " 张待复习题目。";
+    barFill.style.width = "100%";
+
+    // build weak list
+    weakList.innerHTML = "";
+    var weakIdx = deck.filter(function(ci){ return marks[ci] === "weak"; });
+    if (weakIdx.length === 0){
+      weakSection.hidden = true;
+      allKnown.hidden = false;
+      weakOnlyBtn.disabled = true;
+    } else {
+      weakSection.hidden = false;
+      allKnown.hidden = true;
+      weakOnlyBtn.disabled = false;
+      weakIdx.forEach(function(ci){
+        var card = CARDS[ci];
+        var li = document.createElement("li");
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "weak-item";
+        btn.innerHTML = "<span class='y'>" + card.year + "</span><span></span><span class='go'>重看 →</span>";
+        btn.querySelector("span:nth-child(2)").textContent = card.q;
+        btn.addEventListener("click", function(){ jumpTo(ci); });
+        li.appendChild(btn);
+        weakList.appendChild(li);
+      });
+    }
+    window.scrollTo(0, 0);
+  }
+
+  function jumpTo(cardIndex){
+    var p = deck.indexOf(cardIndex);
+    if (p === -1) return;
+    pos = p;
+    showCard();
+    revealAnswer();
+  }
+
+  showBtn.addEventListener("click", revealAnswer);
+  knownBtn.addEventListener("click", function(){ mark("known"); });
+  weakBtn.addEventListener("click", function(){ mark("weak"); });
+  skipBtn.addEventListener("click", function(){ advance(); });
+
+  weakOnlyBtn.addEventListener("click", function(){
+    var weakIdx = deck.filter(function(ci){ return marks[ci] === "weak"; });
+    if (!weakIdx.length) return;
+    if (shuffleToggle.checked){
+      for (var i = weakIdx.length - 1; i > 0; i--){
+        var j = Math.floor(Math.random() * (i + 1));
+        var t = weakIdx[i]; weakIdx[i] = weakIdx[j]; weakIdx[j] = t;
+      }
+    }
+    startRound(weakIdx, "只练不熟的");
+  });
+
+  restartBtn.addEventListener("click", startFull);
+
+  shuffleToggle.addEventListener("change", function(){
+    startFull();
+  });
+
+  document.addEventListener("keydown", function(e){
+    if (!cardView.hidden){
+      if (answerBox.hidden && (e.key === " " || e.key === "Enter") && document.activeElement === document.body){
+        e.preventDefault();
+        revealAnswer();
+      } else if (!answerBox.hidden && e.key === "1"){
+        mark("known");
+      } else if (!answerBox.hidden && e.key === "2"){
+        mark("weak");
+      }
+    }
+  });
+
+  startFull();
+})();
+</script>
+</body>
+</html>
