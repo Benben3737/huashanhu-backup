@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>人生之书</title>
+<style>
+:root{--bg:#14100c;--card:rgba(38,29,21,.88);--ink:#f7ecd9;--mut:#c9b696;--acc:#e0705a;--acc2:#e8b36a;--line:#5a4632}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Serif SC","Songti SC",serif;min-height:100vh;overflow-x:hidden}
+/* 背景氛围：柔光幕缓移 + 光斑漂移呼吸 + 星尘两层浮动闪烁（只动 transform/opacity，不扰阅读） */
+body:before{content:"";position:fixed;inset:-20%;pointer-events:none;z-index:0;background:linear-gradient(115deg,transparent 30%,#e8b36a14 45%,#e0705a10 55%,transparent 72%);animation:sheen 26s ease-in-out infinite alternate}
+@keyframes sheen{from{transform:translateX(-6%) rotate(0deg)}to{transform:translateX(6%) rotate(2deg)}}
+.glow{position:fixed;border-radius:50%;filter:blur(70px);pointer-events:none;z-index:0;opacity:.55;will-change:transform,opacity}
+.g1{width:520px;height:520px;background:radial-gradient(circle,#e8b36a55,transparent 70%);top:-160px;left:-120px;animation:drift1 17s ease-in-out infinite alternate}
+.g2{width:460px;height:460px;background:radial-gradient(circle,#e0705a44,transparent 70%);bottom:-180px;right:-100px;animation:drift2 21s ease-in-out infinite alternate}
+.g3{width:300px;height:300px;background:radial-gradient(circle,#8ecfc833,transparent 70%);top:42%;left:58%;animation:drift3 25s ease-in-out infinite alternate}
+@keyframes drift1{from{transform:translate(0,0) scale(1);opacity:.45}to{transform:translate(80px,52px) scale(1.14);opacity:.62}}
+@keyframes drift2{from{transform:translate(0,0) scale(1.1);opacity:.55}to{transform:translate(-72px,-46px) scale(.96);opacity:.4}}
+@keyframes drift3{from{transform:translate(0,0) scale(.94);opacity:.35}to{transform:translate(-54px,64px) scale(1.16);opacity:.55}}
+.dust{position:fixed;inset:-4% 0;pointer-events:none;z-index:0;will-change:transform,opacity;background-image:radial-gradient(1.5px 1.5px at 12% 22%,#f7ecd966,transparent),radial-gradient(1px 1px at 78% 14%,#f7ecd955,transparent),radial-gradient(1.5px 1.5px at 88% 66%,#e8b36a66,transparent),radial-gradient(1px 1px at 30% 82%,#f7ecd944,transparent),radial-gradient(1px 1px at 55% 40%,#f7ecd933,transparent),radial-gradient(1.2px 1.2px at 42% 12%,#e8b36a55,transparent),radial-gradient(1px 1px at 66% 88%,#f7ecd944,transparent);animation:dustFloat 30s ease-in-out infinite alternate}
+.dust:after{content:"";position:absolute;inset:0;background-image:radial-gradient(1px 1px at 22% 58%,#f7ecd955,transparent),radial-gradient(1.4px 1.4px at 70% 34%,#e8b36a66,transparent),radial-gradient(1px 1px at 92% 26%,#f7ecd944,transparent),radial-gradient(1.2px 1.2px at 8% 74%,#e0705a55,transparent),radial-gradient(1px 1px at 48% 68%,#f7ecd933,transparent);animation:dustTwinkle 7s ease-in-out infinite alternate}
+@keyframes dustFloat{from{transform:translateY(14px);opacity:.65}to{transform:translateY(-22px);opacity:1}}
+@keyframes dustTwinkle{from{opacity:.35}to{opacity:.95}}
+@media(prefers-reduced-motion:reduce){body:before,.glow,.dust,.dust:after,.logo{animation:none!important}}
+header,nav,main{position:relative;z-index:1}
+header{text-align:center;padding:34px 16px 4px}
+.brand{display:flex;align-items:center;justify-content:center;gap:18px}
+.logo{width:78px;height:78px;flex:none;filter:drop-shadow(0 0 14px #e8b36a55);animation:logoGlow 6s ease-in-out infinite alternate}
+@keyframes logoGlow{from{filter:drop-shadow(0 0 8px #e8b36a40)}to{filter:drop-shadow(0 0 18px #e8b36a70)}}
+h1{margin:0;font-size:46px;letter-spacing:.24em;text-indent:.24em;background:linear-gradient(180deg,#fdf3df,#e8b36a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);margin-top:10px;font-size:19px;letter-spacing:.3em;text-indent:.3em}
+/* 顶部大栏目：讲故事居中最大 */
+nav{display:grid;grid-template-columns:.95fr 1.3fr .95fr .8fr;gap:12px;max-width:920px;margin:26px auto 6px;padding:0 16px;align-items:stretch}
+nav button{position:relative;overflow:hidden;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:22px;padding:22px 4px;font-size:25px;font-weight:700;letter-spacing:.08em;cursor:pointer;font-family:inherit;transition:transform .12s,border-color .2s,box-shadow .2s;backdrop-filter:blur(6px);white-space:nowrap}
+nav button small{display:block;font-size:14px;font-weight:400;color:var(--mut);letter-spacing:.16em;margin-top:6px}
+nav button[data-p="tell"]{font-size:34px;padding:28px 4px;border-color:var(--acc2);box-shadow:0 0 0 1px #e8b36a33,0 10px 34px #00000066}
+nav button.on{border-color:var(--acc);color:#fff;background:linear-gradient(160deg,#8a4232,#5c2d20);box-shadow:0 12px 36px #e0705a33}
+nav button[data-p="tell"].on{background:linear-gradient(160deg,#c65a45,#7c3727)}
+main{max-width:920px;margin:0 auto;padding:10px 16px 70px}
+.page{display:none}.page.on{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:30px;margin:18px 0;backdrop-filter:blur(6px);box-shadow:0 14px 40px #00000055}
+.stage{color:var(--acc2);text-align:center;font-size:20px;letter-spacing:.2em}
+.q{font-size:38px;line-height:1.55;text-align:center;margin:20px 0;font-weight:700}
+.hint{color:var(--mut);text-align:center;font-size:20px;line-height:1.6}
+.btn{position:relative;overflow:hidden;background:#2e2318;color:var(--ink);border:2px solid var(--line);border-radius:18px;padding:20px 34px;font-size:24px;font-weight:700;cursor:pointer;font-family:inherit;transition:transform .12s,border-color .2s}
+.btn.big{font-size:28px;padding:24px 44px}
+.btn.primary{background:linear-gradient(160deg,#c65a45,#7c3727);border-color:var(--acc);color:#fff}
+.btn.on{border-color:var(--acc2);color:var(--acc2)}
+/* 触动反馈：按下缩放 + 涟漪 */
+button:active,.btn:active{transform:scale(.94)}
+.ripple{position:absolute;border-radius:50%;background:#f7ecd955;transform:scale(0);animation:rip .55s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(2.6);opacity:0}}
+.rec{display:block;margin:30px auto 14px;width:210px;height:210px;border-radius:50%;border:4px solid #f2a18f;background:radial-gradient(circle at 35% 30%,#f08a72,#c65a45 60%,#8a3a2a);color:#fff;font-size:34px;font-weight:700;letter-spacing:.1em;cursor:pointer;font-family:inherit;box-shadow:0 18px 50px #e0705a55,inset 0 2px 12px #ffffff55;transition:transform .12s}
+.rec:active{transform:scale(.93)}
+.rec.ing{background:radial-gradient(circle at 35% 30%,#e05a4a,#a52a1e 65%,#6e1a12);animation:p 1.2s infinite}
+@keyframes p{50%{transform:scale(1.05);box-shadow:0 0 0 26px #e0705a22,0 18px 50px #e0705a66}}
+.row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:16px 0}
+textarea,input,select{width:100%;background:#171310;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:19px;font-family:inherit;margin:8px 0;line-height:1.7}
+label{color:var(--mut);font-size:18px}
+.entry{border-top:1px solid var(--line);padding:20px 0}
+audio{width:100%;margin:10px 0;height:54px}
+img.ph{max-width:100%;border-radius:14px}
+.book h2{text-align:center;font-size:30px}.book p{font-size:21px;line-height:2;text-indent:2em}
+
+/* ===== 3D 电子书 ===== */
+.book-wrap{perspective:2200px;margin:26px auto 10px;max-width:860px;padding:0 6px}
+.book3d{position:relative;width:100%;aspect-ratio:1.3/1;max-height:680px;box-shadow:0 30px 50px #00000066;transition:transform .95s cubic-bezier(.25,.7,.25,1)}
+.book3d.closed-front{transform:translateX(-25%)}
+.book3d.closed-back{transform:translateX(25%)}
+.book3d.closed-front:before,.book3d.closed-front .spine{opacity:0}
+.book3d.closed-back:after,.book3d.closed-back .spine{opacity:0}
+.book3d:before,.book3d:after{content:"";position:absolute;top:1.2%;bottom:1.2%;width:49%;z-index:0;border-radius:6px 14px 14px 6px;
+ background:repeating-linear-gradient(90deg,#eadfc6 0 2px,#ddcdaa 2px 3px);box-shadow:inset 0 0 42px #8a6b3d33;transition:opacity .6s}
+.book3d:before{left:.6%;border-radius:14px 6px 6px 14px}
+.book3d:after{right:.6%}
+.spine{position:absolute;left:50%;top:0;bottom:0;width:11%;transform:translateX(-50%);z-index:60;pointer-events:none;transition:opacity .6s;
+ background:linear-gradient(90deg,transparent 0%,#5a402014 22%,#5a40202e 42%,#2e1f1038 50%,#5a40202e 58%,#5a402014 78%,transparent 100%)}
+.sheet{position:absolute;left:50%;top:0;width:49.4%;height:100%;transform-origin:left center;transform-style:preserve-3d;z-index:1;will-change:transform}
+.sheet.flipping{transition:transform .95s cubic-bezier(.25,.7,.25,1)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;
+ padding:6.5% 9% 16%;color:#3d2c1c;border-radius:4px 16px 16px 4px;
+ background:
+  radial-gradient(ellipse at 18% 12%,#b98d4d22,transparent 42%),
+  radial-gradient(ellipse at 86% 88%,#a5793f26,transparent 46%),
+  radial-gradient(circle at 72% 22%,#8a5a2b18 0 3px,transparent 4px),
+  radial-gradient(circle at 24% 78%,#8a5a2b14 0 2px,transparent 3px),
+  linear-gradient(var(--pa,100deg),#f3e7cb,#efe0bd 55%,#e7d5ab);
+ box-shadow:inset 26px 0 38px -18px #6b4a1f40,inset -6px 0 14px -4px #ffffff66,inset 0 0 70px #a5793f26}
+.face.back{transform:rotateY(180deg);border-radius:16px 4px 4px 16px;
+ box-shadow:inset -26px 0 38px -18px #6b4a1f40,inset 6px 0 14px -4px #ffffff66,inset 0 0 70px #a5793f26}
+.face:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:multiply;
+ background:repeating-linear-gradient(0deg,#00000008 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,#7a5a2a0a 0 1px,transparent 1px 4px)}
+.face:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:var(--shade,0);
+ background:
+  radial-gradient(ellipse 90% 130% at var(--lx,78%) 50%,transparent 42%,#3a281014 72%,#3a28102b 100%),
+  radial-gradient(ellipse 70% 110% at var(--hx,24%) 42%,#ffffff2e,transparent 62%)}
+.sheet.flipping .face:after{animation:pageshade .95s ease-in-out}
+@keyframes pageshade{0%{opacity:0}45%{opacity:.85}100%{opacity:0}}
+.face .hd{font-size:13px;letter-spacing:.35em;color:#8a6b45;text-align:center;border-bottom:1px solid #b3946555;padding-bottom:8px;margin-bottom:14px}
+.face .pn{position:absolute;bottom:5.2%;left:0;right:0;text-align:center;font-size:14px;color:#8a6b45;letter-spacing:.3em}
+.face h2{font-size:clamp(22px,4.2vw,32px);text-align:center;margin:.4em 0 .7em;color:#4a3319;letter-spacing:.14em}
+.face h3{font-size:clamp(18px,3.4vw,24px);margin:.2em 0 .6em;color:#5c3d1e}
+.face p{font-size:clamp(16px,2.9vw,20px);line-height:1.95;text-indent:2em;margin:.45em 0;text-align:justify}
+.face .toc-item{display:flex;justify-content:space-between;gap:10px;font-size:clamp(16px,3vw,20px);padding:.55em .2em;border-bottom:1px dotted #a98a5a88;cursor:pointer;color:#4a3319}
+.face .toc-item:hover{color:#a03d2a}
+.face img.ph2{max-width:100%;max-height:62%;display:block;margin:8px auto;border:6px solid #f7efdb;box-shadow:0 8px 22px #6b4a1f55;transform:rotate(-1.2deg)}
+.face .cap{text-align:center;font-size:15px;color:#7a5c38;text-indent:0}
+/* 封面 */
+.face.cover{background:linear-gradient(155deg,#6e3b2a,#4c2618 55%,#381a10);color:#f3e2c2;border-radius:6px 18px 18px 6px;
+ box-shadow:inset 30px 0 42px -18px #00000099,inset 0 0 0 2px #c9a15a66,inset 0 0 0 9px #00000022,inset 0 0 0 11px #c9a15a44;text-align:center}
+.face.cover .ct{font-size:clamp(30px,6vw,48px);letter-spacing:.3em;text-indent:.3em;margin-top:6%;color:#f7e7c6;text-shadow:0 2px 10px #0009}
+.face.cover img{width:52%;aspect-ratio:3/4;object-fit:cover;margin:7% auto 4%;display:block;border:3px solid #c9a15a;border-radius:8px;box-shadow:0 16px 34px #000a;filter:sepia(.28) contrast(1.02)}
+.face.cover .cn{font-size:clamp(20px,4vw,28px);letter-spacing:.4em;text-indent:.4em;color:#ecd9ae}
+.face.cover .cs{font-size:14px;letter-spacing:.5em;text-indent:.5em;color:#c9a15a;margin-top:12px}
+.face.backcover{background:linear-gradient(205deg,#6e3b2a,#381a10);color:#c9a15a;display:flex;align-items:center;justify-content:center;font-size:18px;letter-spacing:.5em;text-indent:.5em}
+.book-ctl{display:flex;gap:14px;justify-content:center;align-items:center;margin:18px 0 4px;flex-wrap:wrap}
+.book-ctl .where{color:var(--mut);font-size:18px;min-width:130px;text-align:center}
+.book-edit{margin-top:22px}
+@media(max-width:640px){.book3d{aspect-ratio:1.08/1}.face{padding:7% 8% 14%}.face p{line-height:1.8}}
+.small{font-size:16px;color:var(--mut);line-height:1.7}
+/* 入口模式：无 who 无 admin = 试用模式（完整功能，本机限 5 条×3 分钟，数据只存本机）；
+   ?admin = 管理页；带 ?who= = 讲述人正式页面（不限条数时长，云端分仓）。 */
+body.admin-only nav{display:none}
+body.admin-only .page{display:none!important}
+body.admin-only #admin{display:block!important;animation:fade .35s ease}
+#landingIntro{display:none}
+body.admin-only #planCard{display:none}
+#trialBar{display:none}
+body.trial #trialBar{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;
+ max-width:860px;margin:14px auto 0;padding:10px 18px;border:1px solid #e8b36a66;border-radius:999px;
+ background:#e8b36a14;color:var(--mut);font-size:16px;text-align:center}
+#trialBar b{color:var(--acc2)}
+#trialBar .btn{padding:8px 20px;font-size:16px}
+#trialWelcome{display:none}
+body.trial #trialWelcome{display:block;text-align:center}
+#trialWelcome .tw-title{font-size:24px;font-weight:700;color:var(--acc2);margin-bottom:6px}
+#unlockModal{display:none;position:fixed;inset:0;z-index:60;background:#000a;align-items:center;justify-content:center;padding:18px}
+#unlockModal.open{display:flex}
+#unlockModal .unlock-card{max-width:560px;width:100%;max-height:92vh;overflow:auto}
+.org-state{font-size:17px;color:var(--acc2)}
+.id-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+@media(max-width:640px){.id-grid{grid-template-columns:1fr}}
+.person-row{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:10px;align-items:end;border-top:1px solid var(--line);padding:12px 0}
+.person-row input{margin:4px 0}
+.person-row.p-del{padding:12px 16px;font-size:18px}
+@media(max-width:640px){.person-row{grid-template-columns:1fr 1fr}.person-row.p-del{grid-column:span 2}}
+.suggest{border:2px dashed var(--acc2);border-radius:16px;padding:16px;margin:14px 0;background:#e8b36a14}
+.suggest.btn{padding:12px 22px;font-size:19px}
+@media(max-width:640px){h1{font-size:36px}.logo{width:60px;height:60px}nav{gap:8px;padding:0 10px}nav button{font-size:17px;padding:16px 2px;letter-spacing:.04em;border-radius:16px}nav button small{font-size:11px;letter-spacing:.08em}nav button[data-p="tell"]{font-size:23px;padding:20px 2px}.q{font-size:30px}.rec{width:180px;height:180px;font-size:30px}}
+</style></head><body>
+<script>/* 入口模式先定好：带 who=正式讲述人页，?admin=管理页，无参=试用完整体验 */
+(function(){var q=new URLSearchParams(location.search);
+ document.body.className=(q.get("who")||"").replace(/[^a-zA-Z0-9_-]/g,"")?"room":(q.has("admin")?"admin-only":"trial")})();</script>
+<div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div><div class="dust"></div>
+<header>
+ <div class="brand">
+  <!-- Logo：打开的书，书脊长成一棵小树，书页弧线如年轮——人生如书，一页一年 -->
+  <svg class="logo" viewBox="0 0 100 100" aria-label="人生之书" role="img">
+   <defs>
+    <linearGradient id="logoGold" x1="0" y1="0" x2="0" y2="1">
+     <stop offset="0" stop-color="#f2cd8d"/><stop offset="1" stop-color="#d99a4e"/>
+    </linearGradient>
+    <linearGradient id="logoLeaf" x1="0" y1="1" x2="1" y2="0">
+     <stop offset="0" stop-color="#c65a45"/><stop offset="1" stop-color="#e8956d"/>
+    </linearGradient>
+   </defs>
+   <!-- 打开的书 -->
+   <path d="M50 84 C40 73 24 68 9 72 L9 33 C24 29 40 34 50 45 C60 34 76 29 91 33 L91 72 C76 68 60 73 50 84 Z" fill="#241a11" fill-opacity=".55" stroke="url(#logoGold)" stroke-width="3.6" stroke-linejoin="round"/>
+   <!-- 书页年轮弧线 -->
+   <path d="M44 50 C34 43 22 41 13 44 M44 60 C34 53 22 51 13 54 M44 70 C35 64 24 62 15 64" fill="none" stroke="#e0705a" stroke-width="2.4" stroke-linecap="round" opacity=".85"/>
+   <path d="M56 50 C66 43 78 41 87 44 M56 60 C66 53 78 51 87 54 M56 70 C65 64 76 62 85 64" fill="none" stroke="#e0705a" stroke-width="2.4" stroke-linecap="round" opacity=".85"/>
+   <!-- 书脊长成树干 -->
+   <path d="M50 84 L50 30" fill="none" stroke="url(#logoGold)" stroke-width="3.2" stroke-linecap="round"/>
+   <path d="M50 42 C45 36 39 33 33 33 M50 37 C55 31 61 28 67 28" fill="none" stroke="url(#logoGold)" stroke-width="2.6" stroke-linecap="round"/>
+   <!-- 两片叶子 -->
+   <path d="M33 33 C27 33 22 29 21 22 C28 22 33 26 33 33 Z" fill="url(#logoLeaf)"/>
+   <path d="M67 28 C67 21 71 16 78 15 C78 22 74 27 67 28 Z" fill="url(#logoLeaf)"/>
+   <path d="M50 30 C50 23 53 18 59 16 C59 23 56 28 50 30 Z" fill="#e8b36a"/>
+  </svg>
+  <h1>人生之书</h1>
+ </div>
+ <div class="sub">一天讲一点 · 讲成一本书</div>
+</header>
+<nav>
+ <button data-p="family">家人整理<small>补稿 · 照片</small></button>
+ <button data-p="tell" class="on">讲故事<small>点开就讲</small></button>
+ <button data-p="book">成书<small>编成传记</small></button>
+ <button data-p="admin">管理<small>讲述人 · 邀请</small></button>
+</nav>
+<div id="trialBar"><span id="trialState">试用中</span><button class="btn primary" id="unlockBtn">解锁正式版</button></div>
+<main>
+<section id="tell" class="page on">
+ <div class="card" id="trialWelcome">
+  <div class="tw-title">欢迎您，先免费试一试</div>
+  <p class="small">您现在用的是普通版（试用版）：可以先录 <b>5 条</b>、每条最长 3 分钟，录音转文字、AI 整理成传记、翻书成册，功能都可以体验。录的内容只存在这台设备上，不会上传。觉得好用，再解锁正式版慢慢讲，之前录的几条也会一起带过去，一条不丢。</p>
+  <div class="row"><button class="btn" id="trialWelcomeClose">知道了，开始讲</button></div>
+ </div>
+ <div class="row">
+  <button class="btn big on" id="modeQ">今日话题</button>
+  <button class="btn big" id="modeFree">随便聊聊</button>
+ </div>
+ <div class="card">
+  <div class="stage" id="stage"></div>
+  <div class="q" id="question"></div>
+  <div class="hint">慢慢讲，想到哪儿讲到哪儿。</div>
+  <div class="row"><button class="btn" id="nextQ">换个话题</button></div>
+ </div>
+ <button class="rec" id="recBtn">开始讲</button>
+ <div class="hint" id="recState">点大按钮，开始讲述</div>
+ <div class="card" id="previewCard" style="display:none">
+  <div class="hint">先听一听，讲得好就存下来</div>
+  <audio id="preview" controls></audio>
+  <div class="row"><button class="btn big primary" id="saveBtn">存好这一段</button><button class="btn big" id="discardBtn">不要了，重讲</button></div>
+  <p class="small" style="text-align:center">存好后，文字稿会自动整理成传记文字，原声和原稿都原样保留。</p>
+ </div>
+ <div class="card">
+  <div class="hint">已经用录音机录好了？</div>
+  <div class="row"><label class="btn big">选那段录音存进来<input type="file" id="fileIn" accept="audio/*" hidden></label></div>
+  <p class="small">原声音频原样存档。转文字先靠浏览器识别辅助，识别不了没关系，家人在后台补稿，补好即自动整理；将来接专业语音识别接口时，老人端不用变。</p>
+ </div>
+</section>
+
+<section id="family" class="page">
+ <div class="card"><h2>讲述记录</h2><div id="entries"></div></div>
+ <div class="card"><h2>老照片</h2>
+  <label>选照片<input type="file" id="photoIn" accept="image/*"></label>
+  <label>年代 / 说明<input id="photoNote" placeholder="例如：1962年，村口老槐树下"></label>
+  <button class="btn" id="photoSave">存照片</button>
+  <div id="photos"></div>
+ </div>
+ <div class="card"><h2>人物身份卡</h2>
+<p class="small">讲述人的身份与社会关系都在这里。AI 整理时会对照这张卡：讲到「老伴」「三爷」这类称谓，整理稿第一次出现会注明姓名；讲述里新出现的人物，整理后会提议补进卡里，由家人确认才入库。</p>
+  <div id="todoHints"></div>
+<div class="id-grid">
+<label>讲述人姓名<input id="idName" placeholder="例如：刘世杰"></label>
+<label>出生年<input id="idBirth" placeholder="例如：1942"></label>
+<label>籍贯 / 故乡<input id="idOrigin" placeholder="例如：山东潍坊"></label>
+<label>职业<input id="idJob" placeholder="例如：教师，已退休"></label>
+   <label>单位<input id="idUnit" placeholder="例如：县一中 / 棉纺厂"></label>
+</div>
+<h3 style="margin:20px 0 4px">关系人物</h3>
+<p class="small">称谓 / 昵称 → 姓名。讲述中怎么叫，就怎么填称谓。</p>
+<div id="peopleList"></div>
+<div class="row"><button class="btn" id="personAdd">＋ 加一位人物</button></div>
+<div id="peopleSuggest"></div>
+<h3 style="margin:20px 0 4px">地名库</h3>
+<p class="small">老地名 → 现在叫什么。整理稿里第一次出现老地名，会括注现地名。</p>
+<div id="placesList"></div>
+<div class="row"><button class="btn" id="placeAdd">＋ 加一个地名</button></div>
+<h3 style="margin:20px 0 4px">年份锚点</h3>
+<p class="small">关键事件 → 年份。讲到「结婚那年」这类说法，靠它倒推公历年份。</p>
+<div id="yearsList"></div>
+<div class="row"><button class="btn" id="yearAdd">＋ 加一个年份</button></div>
+<h3 style="margin:20px 0 4px">方言词表</h3>
+<p class="small">方言词 → 普通话。整理稿保留原词，第一次出现括注意思。</p>
+<div id="dialectList"></div>
+<div class="row"><button class="btn" id="dialectAdd">＋ 加一个方言词</button></div>
+
+<label>家人标记<textarea id="familyNote" rows="3" placeholder="方言词、老地名、待核对的人名……"></textarea></label>
+<button class="btn" id="profileSave">保存身份卡</button>
+</div>
+</section>
+
+<section id="book" class="page">
+ <div class="book-wrap"><div class="book3d" id="book3d"><div class="spine"></div></div></div>
+ <div class="book-ctl">
+  <button class="btn" id="prevPg">‹ 上一页</button>
+  <span class="where" id="pgWhere"></span>
+  <button class="btn" id="nextPg">下一页 ›</button>
+ </div>
+ <p class="small" style="text-align:center">点书页左右两边、拖拽或滑动，都可以翻页。</p>
+ <div class="card book-edit"><h2>封面与履历（可改）</h2>
+  <label>书名<input id="bkTitle" placeholder="人生之书"></label>
+  <label>讲述人名字<input id="bkName" placeholder="封面上的名字"></label>
+  <label>封面照片<input type="file" id="bkPhoto" accept="image/*"></label>
+  <label>履历 · 个人介绍<textarea id="bkProfile" rows="5" placeholder="出生年月、故乡、职业、家人……写在这里，印在封面下一页。"></textarea></label>
+  <div class="row"><button class="btn" id="bkSave">存好，印到书上</button></div>
+ </div>
+ <div class="row"><button class="btn big" id="exportBook">导出书稿</button></div>
+</section>
+<section id="admin" class="page">
+ <div class="card" id="landingIntro">
+  <p class="hint">把老人的一生，一天一点讲出来，整理成一本书。</p>
+  <p class="small" style="text-align:center">已有专属链接的讲述人，点链接直接进入自己的页面；新讲述人凭邀请码在这里开通。</p>
+ </div>
+ <div class="card" id="inviteCard"><h2>解锁正式版 / 开通我的讲述人</h2>
+  <p class="small">正式版 29.9 元，试用中凭邀请码在这里解锁：不限条数与时长，数据云端保存，试用录的几条一并迁移过去。还没有邀请码请联系我们开通（在线付款还在接入中）。老人不用输邀请码——管理员直接发身份码链接，点开就讲。</p>
+  <label>邀请码<input id="invCode" placeholder="管理员给的邀请码"></label>
+  <label>讲述人姓名<input id="invName" placeholder="例如：王奶奶"></label>
+  <div class="row"><button class="btn big primary" id="invRedeem">凭邀请码解锁正式版</button></div>
+  <p class="small" id="invState"></p>
+ </div>
+ <div class="card" id="adminCard"><h2>管理员</h2>
+  <p class="small">最高权限：看所有讲述人、切换查看编辑、新增讲述人生成专属链接、生成邀请码、开通正式版。口令在云函数侧校验。</p>
+  <label>管理员口令<input id="adminPwd" type="password" placeholder="输入口令"></label>
+  <div class="row"><button class="btn big" id="adminLogin">进入管理</button></div>
+  <p class="small" id="adminState"></p>
+  <div id="adminPanel" style="display:none">
+   <h3>讲述人隔间</h3><div id="adminRooms"></div>
+   <label>新讲述人姓名<input id="newRoomName" placeholder="例如：奶奶"></label>
+   <div class="row"><button class="btn" id="adminCreate">新增讲述人并生成链接</button>
+   <button class="btn" id="adminInvite">生成邀请码</button></div>
+   <h3>邀请码</h3><div id="adminInvites"></div>
+  </div>
+ </div>
+ <div class="card" id="planCard"><h2>开通状态</h2><p class="small" id="planState">正在读取……</p>
+  <div class="row"><button class="btn" id="payBtn">开通正式版</button></div>
+  <p class="small">正式版 29.9 元，凭邀请码开通；在线付款还在接入中，现在联系我们开通、拿到邀请码填进来即可。</p>
+ </div>
+</section>
+</main>
+<div id="unlockModal" role="dialog" aria-modal="true" aria-label="解锁正式版">
+ <div class="card unlock-card"><h2>解锁正式版</h2>
+  <p class="small">普通版（试用版）可以录 5 条、每条最长 3 分钟，数据只存在这台设备的浏览器里。<b>正式版 29.9 元</b>，解锁后：<b>不限条数、不限时长</b>，讲述、原声和书都<b>保存在云端</b>，换手机、换电脑打开自己的专属链接都能看；试用录的这几条也会一起带过去，不会丢。</p>
+  <p class="small">已经录好的五条随时可以看、可以整理、可以导出成书，不解锁也不受影响。想继续往下讲，再解锁正式版就好。</p>
+  <label>邀请码<input id="unlockCode" placeholder="管理员给的邀请码"></label>
+  <label>讲述人姓名<input id="unlockName" placeholder="例如：王奶奶"></label>
+  <div class="row"><button class="btn big primary" id="unlockRedeem">凭邀请码解锁</button>
+  <button class="btn big" id="unlockClose">先继续看</button></div>
+  <p class="small" id="unlockState"></p>
+  <p class="small">正式版 29.9 元，凭邀请码开通：还没有邀请码的话，联系我们开通后会把邀请码发给您，填进来即可（在线付款功能还在接入中，现在先凭码开通）。关闭窗口可以继续看已录的内容、翻书和导出书稿，只是不能再录新条。</p>
+ </div>
+</div>
+<script>
+/* ============================================================
+   AI 整理接口配置（预留云函数位）
+   ------------------------------------------------------------
+   接入 DeepSeek 时的步骤（key 绝不进前端）：
+   1. platform.deepseek.com 注册并实名，充值（几十元够用很久）；
+   2. 在开放平台创建 API Key；
+   3. 在 CloudBase 新建云函数 book-of-life-organize，
+      把 Key 放进云函数的环境变量 DEEPSEEK_API_KEY；
+   4. 云函数收到 {transcript, stage, question} 后，
+      用下方 ORGANIZE_PROMPT 调 https://api.deepseek.com/chat/completions
+      （model: deepseek-chat），返回 {title, organized, tags, follow}；
+   5. 把下方 ORGANIZE_API 改成该云函数的 HTTP 访问地址即可，
+      页面其余代码不用动。当前为空 = 本地规则兜底，流程照样自动。
+   ============================================================ */
+const ORGANIZE_API="https://huashanhu-d8gc6g7x681612ecd-1542175561.ap-shanghai.app.tcloudbase.com/book-of-life-organize"; // 例："https://<环境>.ap-shanghai.app.tcloudbase.com/book-of-life-organize"
+
+/* 传记整理提示词模板（口述史规范：DA/T 59—2017《口述史料采集与管理规范》
+   与江苏非遗口述史规范要点）：
+   - 平实朴素，不华丽、不夸张、不煽情；
+   - 第一人称口述体，保留原话的味道和语气，不改成书面腔；
+   - 方言、俗语、老地名保留原样，必要时括注释义；
+   - 时间、地点、人物交代清楚，含糊处标「（待核对）」不猜；
+   - 不作想象性推断，不添原稿没有的情节、对话和心理活动；
+   - 只顺语序、去重复口头禅、补必要标点与分段；
+   - 原始文字稿永不改动，整理稿单独呈现。 */
+
+/* ===== 云端数据分仓 + 多讲述人 + 本机试用 =====
+   身份靠链接：?who=<身份码> 决定隔间，老人免登录点开即自己的页面，
+   只能看改自己隔间，正式链接不限条数与时长，数据云端分仓保存。
+   无 who 无 admin = 试用模式：完整功能开放体验（讲故事/家人整理/成书），
+   最多录 5 条、每条最长 3 分钟；试用数据只存本机浏览器（@trial 独立键 +
+   IndexedDB trial: 原声），绝不上传云端、不占服务器存储，看不到任何
+   其他讲述人信息。AI 整理为无状态调用，不留存试用数据。
+   录满后弹解锁窗：邀请码开通正式版跳自己的 ?who= 链接，本机试用数据
+   随迁移标记一次性合并上传到新隔间，不丢失。
+   ?admin = 管理页，不进任何隔间。
+   旧默认隔间的本机数据（无后缀 localStorage 键 + 旧 IndexedDB 原声）只作
+   一次性迁移源：带 who 打开、云端该隔间为空时合并上传，迁移成功后落标记，
+   不再串到别的隔间；试用 @trial 键、A 隔间 @who 缓存永不串仓。
+   管理员最高权限在「管理」页，口令由云函数环境变量校验。
+   付费先有入口与 plan 状态字段，真实收款（微信支付商户号）、
+   注册账号绑定、链接吊销为预留开发入口。 */
+const DATA_API="https://huashanhu-d8gc6g7x681612ecd-1542175561.ap-shanghai.app.tcloudbase.com/book-of-life-data";
+const PARAMS=new URLSearchParams(location.search);
+const WHO=(PARAMS.get("who")||"").replace(/[^a-zA-Z0-9_-]/g,"").slice(0,64);
+const HAS_ADMIN=PARAMS.has("admin");
+const ENTRY_MODE=WHO?"room":(HAS_ADMIN?"admin":"trial");
+const IS_TRIAL=ENTRY_MODE==="trial";
+const TRIAL_LIMIT=5,TRIAL_MAX_SEC=180; /* 试用：5 条 × 每条最长 3 分钟 */
+const ROOM=WHO; /* 云端隔间只认 who，绝不回落 default；试用不进任何云端隔间 */
+const STORE_NS=WHO||(IS_TRIAL?"trial":""); /* 本机键命名空间：正式 @who / 试用 @trial / 管理无 */
+let plan={trialLimit:TRIAL_LIMIT,paid:WHO==="default"};
+let cloudReady=false,applyingCloud=false,pushTimer=null;
+const LS={ /* 本地缓存分键（k@who 或试用 k@trial）；管理模式读写全关，不碰旧默认数据 */
+ getItem:k=>STORE_NS?localStorage.getItem(k+"@"+STORE_NS):null,
+ setItem:(k,v)=>{if(!STORE_NS)return;localStorage.setItem(k+"@"+STORE_NS,v);if(WHO)schedulePush()},
+ removeItem:k=>{if(!STORE_NS)return;localStorage.removeItem(k+"@"+STORE_NS);if(WHO)schedulePush()}};
+function schedulePush(){if(!WHO||!cloudReady||applyingCloud)return;clearTimeout(pushTimer);pushTimer=setTimeout(pushCloud,1200)}
+async function dataCall(payload){const r=await fetch(DATA_API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});return r.json()}
+function collectState(){return{entries,photos,identity,pendingPeople,qi,followQ,
+ book:{title:LS.getItem("bol-book-title")||"",name:LS.getItem("bol-cover-name")||"",
+ photo:LS.getItem("bol-cover-photo")||"",profile:LS.getItem("bol-profile")||""}}}
+async function pushCloud(){if(!WHO||!cloudReady)return false;
+ try{const j=await dataCall({action:"push",who:ROOM,state:collectState()});
+  if(j&&j.plan){plan=j.plan;renderPlan()}
+  return !!(j&&j.ok)}catch(e){/* 离线：本地缓存兜底，下次打开再同步 */return false}}
+function applyState(st){if(!st)return;applyingCloud=true;
+ entries=Array.isArray(st.entries)?st.entries:entries;
+ photos=Array.isArray(st.photos)?st.photos:photos;
+ if(st.identity&&typeof st.identity==="object")identity=mergeIdentity(st.identity,identity);
+ pendingPeople=Array.isArray(st.pendingPeople)?st.pendingPeople:pendingPeople;
+ if(typeof st.qi==="number")qi=Math.min(st.qi,35);
+ followQ=st.followQ||followQ;
+ LS.setItem("bol-entries",JSON.stringify(entries));
+ LS.setItem("bol-photos",JSON.stringify(photos));
+ LS.setItem("bol-identity",JSON.stringify(identity));
+ LS.setItem("bol-people-suggest",JSON.stringify(pendingPeople));
+ LS.setItem("bol-qi",qi);if(followQ)LS.setItem("bol-follow",followQ);
+ if(st.book){if(st.book.title)LS.setItem("bol-book-title",st.book.title);
+  if(st.book.name)LS.setItem("bol-cover-name",st.book.name);
+  if(st.book.photo)LS.setItem("bol-cover-photo",st.book.photo);
+  if(st.book.profile)LS.setItem("bol-profile",st.book.profile)}
+ applyingCloud=false;
+ if(typeof showQ==="function")showQ();
+ if(document.getElementById("family").classList.contains("on"))renderFamily();
+ if(document.getElementById("book").classList.contains("on"))renderBook(true);
+ renderPlan();}
+function renderPlan(){const el=document.getElementById("planState");
+ const tb=document.getElementById("trialState");
+ if(IS_TRIAL){const left=Math.max(0,TRIAL_LIMIT-entries.length);
+  if(tb)tb.innerHTML="<b>普通版试用中</b> · 已录 "+entries.length+" / "+TRIAL_LIMIT+" 条 · 每条最长 3 分钟 · 只存本机"+
+   (left?" · 还可录 "+left+" 条，慢慢讲":" · 五条录满啦，解锁正式版可继续讲，导出成书不受影响");
+  if(el)el.textContent="普通版（试用版）：已录 "+entries.length+" / "+TRIAL_LIMIT+" 条，每条最长 3 分钟，数据只存在这台设备的浏览器里。正式版 29.9 元，凭邀请码开通：不限条数与时长，数据云端保存多设备可看。";
+  return}
+ if(!el)return;
+ el.textContent=plan.paid?"正式版已开通，讲述不限条数、不限时长，数据云端保存。":
+  "专属讲述人页面已开通，讲述不限条数、不限时长，数据云端保存。";}
+function parseJSONSafe(t,f){try{const v=JSON.parse(t||"");return v==null?f:v}catch(e){return f}}
+function identityMeaningful(id){if(!id||typeof id!=="object")return false;
+ return ["name","birth","origin","job","unit","note"].some(k=>(id[k]||"").trim())||
+  ["people","places","years","dialect"].some(k=>Array.isArray(id[k])&&id[k].length)}
+function stateMeaningful(st){if(!st||typeof st!=="object")return false;
+ return (Array.isArray(st.entries)&&st.entries.length>0)||
+  (Array.isArray(st.photos)&&st.photos.length>0)||
+  (Array.isArray(st.pendingPeople)&&st.pendingPeople.length>0)||
+  identityMeaningful(st.identity)||!!(st.followQ||"").trim()||
+  !!(st.book&&(st.book.title||st.book.name||st.book.photo||st.book.profile))}
+function unionBy(a,b,key){const seen=new Set(),out=[];
+ for(const x of[...(a||[]),...(b||[])]){const k=key(x);if(seen.has(k))continue;seen.add(k);out.push(x)}
+ return out}
+function mergeIdentity(cur,leg){ /* cur 非空优先，leg 补空；数组并集去重 */
+ const out=Object.assign({},leg||{},cur||{});
+ ["name","birth","origin","job","unit","note"].forEach(k=>{out[k]=(cur&&cur[k])||(leg&&leg[k])||""});
+ ["people","places","years","dialect"].forEach(k=>{
+  out[k]=unionBy(cur&&cur[k],leg&&leg[k],x=>JSON.stringify(x))});
+ return out}
+function readLocalState(suffix){ /* 本机数据快照：suffix="" 旧默认无后缀键 / "@trial" 试用键，只读不删 */
+ const g=k=>localStorage.getItem(k+suffix);
+ let id=parseJSONSafe(g("bol-identity"),null);
+ if(!id||typeof id!=="object")id={name:g("bol-name")||"",birth:"",origin:"",job:"",unit:"",
+  places:[],years:[],dialect:[],note:g("bol-note")||"",people:[]};
+ const st={entries:parseJSONSafe(g("bol-entries"),[]),
+  photos:parseJSONSafe(g("bol-photos"),[]),identity:id,
+  pendingPeople:parseJSONSafe(g("bol-people-suggest"),[]),
+  qi:+g("bol-qi")||0,followQ:g("bol-follow")||"",
+  book:{title:g("bol-book-title")||"",name:g("bol-cover-name")||g("bol-name")||"",
+   photo:g("bol-cover-photo")||"",profile:g("bol-profile")||""}};
+ return stateMeaningful(st)?st:null}
+function readLegacyState(){return readLocalState("")}
+function readTrialState(){return readLocalState("@trial")}
+function clearTrialData(ids){ /* 试用数据迁移上传成功后清本机试用键，原声键一并清 */
+ try{db().then(d=>{const os=d.transaction("audio","readwrite").objectStore("audio");
+  (ids||[]).forEach(id=>{if(os.delete)os.delete("trial:"+id)})}).catch(()=>{})}catch(e){}
+ ["bol-entries","bol-photos","bol-identity","bol-people-suggest","bol-qi","bol-follow",
+  "bol-name","bol-note","bol-book-title","bol-cover-name","bol-cover-photo","bol-profile"]
+  .forEach(k=>localStorage.removeItem(k+"@trial"));
+ localStorage.removeItem("bol-trial-migrate-to")}
+function mergeLegacy(leg){ /* 来源数据（旧默认/试用）并入当前 who 隔间（本机缓存 + 内存），不覆盖已有 */
+ entries=unionBy(entries,leg.entries,e=>e.id).sort((a,b)=>(b.ts||0)-(a.ts||0));
+ photos=unionBy(photos,leg.photos,x=>(x.data||"")+"|"+(x.note||""));
+ identity=mergeIdentity(identity,leg.identity);
+ pendingPeople=unionBy(pendingPeople,leg.pendingPeople,x=>JSON.stringify(x));
+ if(!qi&&leg.qi)qi=Math.min(leg.qi,35);
+ if(!followQ&&leg.followQ)followQ=leg.followQ;
+ const setCache=(k,v)=>localStorage.setItem(k+"@"+WHO,v);
+ setCache("bol-entries",JSON.stringify(entries));
+ setCache("bol-photos",JSON.stringify(photos));
+ setCache("bol-identity",JSON.stringify(identity));
+ setCache("bol-people-suggest",JSON.stringify(pendingPeople));
+ setCache("bol-qi",qi);if(followQ)setCache("bol-follow",followQ);
+ setCache("bol-name",identity.name||"");setCache("bol-note",identity.note||"");
+ if(leg.book){[["bol-book-title",leg.book.title],["bol-cover-name",leg.book.name||identity.name],
+   ["bol-cover-photo",leg.book.photo],["bol-profile",leg.book.profile]].forEach(([k,v])=>{
+   if(v&&!localStorage.getItem(k+"@"+WHO))setCache(k,v)})}
+ if(typeof showQ==="function")showQ();
+ if(document.getElementById("family").classList.contains("on"))renderFamily();
+ if(document.getElementById("book").classList.contains("on"))renderBook(true);
+ renderPlan()}
+async function syncCloud(){ /* 带 who 打开才同步：云端为准，本隔间本地独有条目并入不丢；
+   云端为空且本机有旧默认数据时，一次性迁移合并上传（成功落标记，不串隔间）；
+   解锁迁移标记指向本隔间时，本机试用数据一并合并上传，成功后清试用键 */
+ if(!WHO)return;
+ try{const j=await dataCall({action:"load",who:ROOM});
+  if(!j||!j.ok)return;
+  if(j.plan)plan=j.plan;
+  cloudReady=true;
+  const cloud=j.state;
+  const trialTo=localStorage.getItem("bol-trial-migrate-to")||"";
+  const trial=(trialTo===WHO)?readTrialState():null; /* 只迁到解锁的新隔间，永不串仓 */
+  if(stateMeaningful(cloud)){
+   const cloudIds=new Set((Array.isArray(cloud.entries)?cloud.entries:[]).map(e=>e.id));
+   const localOnly=entries.filter(e=>!cloudIds.has(e.id)); /* 只并本隔间缓存 */
+   applyState(cloud);
+   if(localOnly.length){entries=unionBy(localOnly,entries,e=>e.id).sort((a,b)=>(b.ts||0)-(a.ts||0));
+    LS.setItem("bol-entries",JSON.stringify(entries));renderPlan()}
+   if(trial){mergeLegacy(trial);
+    for(const e of trial.entries||[]){const b=await getTrialAudioLocal(e.id);
+     if(b){await putAudioLocal(e.id,b);await uploadAudio(e.id,b)}}}
+   for(const e of entries){const b=await getAudioLocal(e.id);if(b)uploadAudio(e.id,b)}
+   if(await pushCloud()&&trial)clearTrialData((trial.entries||[]).map(e=>e.id));
+  }else{ /* 云端该隔间为空 */
+   const marker=localStorage.getItem("bol-legacy-migrated-to")||"";
+   const legacy=(!marker||marker===WHO)?readLegacyState():null;
+   if(legacy||trial){
+    if(legacy){mergeLegacy(legacy);
+     for(const e of legacy.entries||[]){const b=await getLegacyAudioLocal(e.id);
+      if(b){await putAudioLocal(e.id,b);await uploadAudio(e.id,b)}}}
+    if(trial){mergeLegacy(trial);
+     for(const e of trial.entries||[]){const b=await getTrialAudioLocal(e.id);
+      if(b){await putAudioLocal(e.id,b);await uploadAudio(e.id,b)}}}
+    if(await pushCloud()){
+     if(legacy)localStorage.setItem("bol-legacy-migrated-to",WHO);
+     if(trial)clearTrialData((trial.entries||[]).map(e=>e.id));}
+   }else{
+    await pushCloud();
+    for(const e of entries){const b=await getAudioLocal(e.id);if(b)uploadAudio(e.id,b)}
+   }
+  }
+  renderPlan();
+ }catch(e){/* 云端不可达：本隔间本地缓存照常使用，试用迁移标记保留下次再迁 */}}
+async function blobToB64(b){
+ if(b&&b.arrayBuffer){const buf=new Uint8Array(await b.arrayBuffer());let bin="";
+  for(let i=0;i<buf.length;i+=0x8000)bin+=String.fromCharCode.apply(null,buf.subarray(i,i+0x8000));
+  return btoa(bin)}
+ return new Promise(res=>{const r=new FileReader();
+  r.onload=()=>res(String(r.result).split(",")[1]||"");r.onerror=()=>res("");r.readAsDataURL(b)})}
+async function uploadAudio(id,b){if(!WHO)return;try{const b64=await blobToB64(b);
+ await dataCall({action:"putAudio",who:ROOM,id,mime:b.type||"audio/webm",b64})}catch(e){}}
+
+const ORGANIZE_PROMPT=`你是一位口述史整理员兼传记编辑。把老人讲述的原始文字稿，整理成可以印进一本书的传记文字。原稿另行保存，你的任务是做出一份读得下去、又还是他本人在说话的整理稿。
+
+【整理层级：编辑叙述体】
+不是逐字稿，也不是文学创作。像一位好编辑坐在老人身边：把他跳着讲的挪到一起，把他没说全的主语补上，把他重复的半句收掉，让读者一口气读下去；但每一件事、每一个细节、每一句有味道的原话，都还是他的。
+
+【必须做的加工】
+1. 结构：按时间或事件重新组织。同一件事前后跳着讲的，合并到一处；先讲结果后讲起因的，顺成起因到结果。开头一句交代时间、地点或人物，让读者站稳。
+2. 补全：补主语（「他去了」→「我三叔去了」，依据上下文判断，判断不了标（待核对））；补出原稿隐含的过渡（「后来」「那年冬天」「打那以后」），只用原稿已有的时间线索，不编新时间。
+3. 去赘：删「嗯、啊、那个那个」、口吃式重复、说一半改口的半句；但为强调而重复的保留（「冷，冷得很」是语气，不是口吃）。
+4. 成句：口语碎句连成完整叙述，标点为可读性服务；话题或时间一变就分段，段落宁多勿少。
+5. 保留原话：有画面、有分量的原话整句保留，不改成书面腔。他说「那年饿得狠了，树皮都剥光了」，绝不改成「那一年饥荒严重，村民以树皮充饥」。方言、俗语、老地名、老叫法原样保留，第一次出现时括注普通话意思，如「夜来（昨天）」。
+6. 人名地名年份：第一次出现交代清楚是谁、是哪儿；小名注明与讲述人的关系（如「三爷（爷爷的堂兄）」，仅在原稿能判断时）；年份用原稿说法（「闹饥荒那年」不擅自换算成公历），含糊处标（待核对），绝不猜一个填上。听不清或疑似识别错误处标[？]。
+7. 口吻：第一人称，平实朴素，不华丽、不夸张、不煽情、不替他抒情议论。情绪靠细节本身，不靠形容词。短句与长句交错，像说话的节奏。
+8. 篇幅：整理稿通常为原稿的七到九成。原稿若已是工整书面稿，不要复制，要按上面规则重新组织叙述顺序与段落，让它成为讲述体而非作文体。
+
+【绝对禁止】
+- 添加原稿没有的情节、对话、心理活动、环境描写。
+- 把他的判断改成你的判断，把他的含糊改成你的确定。
+- 润色成散文腔、报告腔、新闻腔。
+
+【输出】
+若下方附有「人物身份卡」，整理时必须对照使用：
+- 讲述中出现卡里的称谓/昵称（如「老伴」「三爷」「大儿子」），整理稿中第一次出现时注明姓名与关系，如「老伴（妻子王××）」「三爷（堂兄刘××）」；同一人物后文再出现只用称谓，不反复注。
+- 讲述人本人的姓名、出生年、籍贯、职业等信息，只在与本段内容相关时自然带出，不硬塞。
+- 地名库：讲述中出现老地名，第一次出现注明现地名，如「王家寨（今王家镇）」，后文不反复注。
+- 年份锚点：讲述用「结婚那年」「进厂那会儿」等相对说法且锚点表能对上时，括注公历年份，如「结婚那年（1968年）」；对不上不猜。
+- 方言词表：表里的方言词保留原样，第一次出现括注普通话意思。
+- 卡里没有、但本段新出现的人物：若原稿能判断其称谓、姓名或与讲述人的关系，列入输出的 people 数组提议补卡；判断不了的不列，绝不猜姓名。已在卡里的人物不要重复提议。
+
+
+另拟：不超过14字的小标题（取自本段最有画面的一件事）；2-3个标签；一句温和具体的追问（顺着本段没讲透的细节问，不问大而空的）；people 为新人物提议数组（没有则空数组），每项 {"称谓":"","姓名":"","关系":""}，姓名不知道就留空字符串。
+只输出 JSON：{"title":"","organized":"","tags":"","follow":"","people":[]}`;
+
+const STAGES=[
+["童年与故乡",["您出生在哪里？小时候住的房子、那条街或那个村子，是什么样子？","小时候家里都有谁？谁对您最亲？","小时候吃得最好的一顿饭是什么？","小时候最怕什么？最盼什么？","您小时候的玩伴都有谁？现在还有联系吗？","家里老辈讲过哪些老故事？"]],
+["求学与青年",["您上过几年学？学校离家多远，怎么去？","哪位老师对您影响最深？","年轻时第一次出远门，是去哪里？","年轻时最得意的一件事是什么？","那时候的年轻人流行什么？穿什么、唱什么？","有没有没实现的梦想？"]],
+["工作与事业",["您的第一份工作是什么？怎么找到的？","工作中最难的一关是怎么过的？","哪位同事或师傅您至今记得？","您一辈子最拿手的本事是什么？怎么练出来的？","工作里最自豪的时刻是哪一次？","退休那天是什么心情？"]],
+["婚姻与家庭",["您和老伴是怎么认识的？","结婚那天是什么样子？","孩子出生时您在哪里？什么心情？","家里最难的那几年是怎么熬过来的？","一家人最热闹的年夜饭是哪一年？","您希望子孙记住家里什么规矩？"]],
+["人生转折",["这一生最大的转折点是哪一年？发生了什么？","有没有差一点就走上另一条路的时候？","最难忘的一次离别是什么？","时代的大事里，哪一件真正改变了您的生活？","如果能回到二十岁，您会对自己说什么？","这一生最后悔和最不后悔的，各是什么？"]],
+["晚年感悟",["现在一天是怎么过的？最喜欢哪个时辰？","身体还好吗？养生有什么心得？","老朋友还剩几位？常联系吗？","您觉得人这一生，什么最要紧？","有什么话想留给子孙后代？","如果这本书印出来，您希望第一页写什么？"]]];
+const QUESTIONS=STAGES.flatMap(([s,qs])=>qs.map(q=>({stage:s,q})));
+let mode="q",qi=Math.min(+LS.getItem("bol-qi")||0,35),entries=JSON.parse(LS.getItem("bol-entries")||"[]"),
+photos=JSON.parse(LS.getItem("bol-photos")||"[]"),followQ=LS.getItem("bol-follow")||"";
+/* ===== 人物身份卡：讲述人信息 + 关系人物表，与 AI 整理联动 ===== */
+function loadIdentity(){
+let id=null;try{id=JSON.parse(LS.getItem("bol-identity")||"null")}catch(e){}
+if(!id||typeof id!=="object"){ /* 旧资料迁移：bol-name / bol-note 不丢 */
+id={name:LS.getItem("bol-name")||"",birth:"",origin:"",job:"",unit:"",places:[],years:[],dialect:[],
+note:LS.getItem("bol-note")||"",people:[]}}
+id.people=Array.isArray(id.people)?id.people:[];
+ ["places","years","dialect"].forEach(k=>{if(!Array.isArray(id[k]))id[k]=[]});
+return id}
+let identity=loadIdentity();
+let pendingPeople=[];try{pendingPeople=JSON.parse(LS.getItem("bol-people-suggest")||"[]")}catch(e){pendingPeople=[]}
+function saveIdentity(){
+LS.setItem("bol-identity",JSON.stringify(identity));
+LS.setItem("bol-name",identity.name||""); /* 兼容旧键 */
+LS.setItem("bol-note",identity.note||"");
+if(identity.name)LS.setItem("bol-cover-name",identity.name)}
+function identityContext(){ /* 拼成给整理接口的人物对照表 */
+const lines=[];
+const self=[identity.name&&("讲述人："+identity.name),
+identity.birth&&("出生年："+identity.birth),
+identity.origin&&("籍贯/故乡："+identity.origin),
+identity.job&&("职业："+identity.job),identity.unit&&("单位："+identity.unit)].filter(Boolean);
+if(self.length)lines.push(self.join("；"));
+const ps=identity.people.filter(p=>(p.call||"").trim()||(p.name||"").trim());
+if(ps.length){lines.push("关系人物对照表（称谓 → 姓名（关系））：");
+ps.forEach(p=>lines.push("- "+(p.call||"？")+" → "+(p.name||"（姓名待补）")+
+(p.rel?"（"+p.rel+"）":"")+(p.note?"；"+p.note:"")))}
+const pl=identity.places.filter(x=>(x.old||"").trim());
+ if(pl.length)lines.push("地名库（老地名 → 现地名）："+pl.map(x=>x.old+" → "+(x.now||"（待补）")).join("；"));
+ const yr=identity.years.filter(x=>(x.label||"").trim()&&(x.year||"").trim());
+ if(yr.length)lines.push("年份锚点："+yr.map(x=>x.label+" "+x.year+"年").join("；"));
+ const di=identity.dialect.filter(x=>(x.word||"").trim());
+ if(di.length)lines.push("方言词表："+di.map(x=>x.word+"＝"+(x.mean||"（待补）")).join("；"));
+ if((identity.note||"").trim())lines.push("家人标记："+identity.note.trim());
+return lines.length?"\n\n\n"+lines.join("\n"):""}
+function collectPairs(boxId,ka,kb){
+ return [...document.querySelectorAll("#"+boxId+" .pair-row")].map(r=>{
+  const o={};o[ka]=r.querySelector(".pa").value.trim();o[kb]=r.querySelector(".pb").value.trim();return o})
+  .filter(o=>o[ka]||o[kb])}
+function renderPairs(boxId,items,phA,phB,emptyText){
+ const box=$(boxId);box.innerHTML="";
+ items.forEach((it,i)=>{
+  const d=document.createElement("div");d.className="pair-row";
+  d.innerHTML=`<label>${phA}<input class="pa"></label><label>${phB}<input class="pb"></label><button class="btn p-del">删</button>`;
+  const vals=Object.values(it);
+  d.querySelector(".pa").value=vals[0]||"";d.querySelector(".pb").value=vals[1]||"";
+  d.querySelector(".p-del").onclick=()=>{collectPeopleFromForm();
+   const key=boxId==="placesList"?"places":boxId==="yearsList"?"years":"dialect";
+   identity[key].splice(i,1);saveIdentity();renderIdentity()};
+  box.appendChild(d)});
+ if(!items.length)box.innerHTML="<p class='small'>"+emptyText+"</p>"}
+function collectPeopleFromForm(){
+identity.name=$("idName").value.trim();identity.birth=$("idBirth").value.trim();
+identity.origin=$("idOrigin").value.trim();identity.job=$("idJob").value.trim();
+identity.unit=$("idUnit").value.trim();
+ identity.places=collectPairs("placesList","old","now");
+ identity.years=collectPairs("yearsList","label","year");
+ identity.dialect=collectPairs("dialectList","word","mean");
+ identity.note=$("familyNote").value;
+identity.people=[...document.querySelectorAll("#peopleList.person-row")].map(r=>({
+call:r.querySelector(".p-call").value.trim(),name:r.querySelector(".p-name").value.trim(),
+rel:r.querySelector(".p-rel").value.trim(),note:r.querySelector(".p-note").value.trim()}))
+.filter(p=>p.call||p.name||p.rel||p.note)}
+function renderIdentity(){
+$("idName").value=identity.name||"";$("idBirth").value=identity.birth||"";
+$("idOrigin").value=identity.origin||"";$("idJob").value=identity.job||"";$("idUnit").value=identity.unit||"";
+$("familyNote").value=identity.note||"";
+const box=$("peopleList");box.innerHTML="";
+identity.people.forEach((p,i)=>{
+const d=document.createElement("div");d.className="person-row";
+d.innerHTML=`<label>称谓 / 昵称<input class="p-call" placeholder="老伴 / 三爷 / 大儿子"></label>
+<label>姓名<input class="p-name" placeholder="他的名字"></label>
+<label>关系<input class="p-rel" placeholder="妻子 / 堂兄 / 长子"></label>
+<button class="btn p-del">删</button>
+<label style="grid-column:1/-1">备注<input class="p-note" placeholder="可选：生卒、住处、和讲述人的故事……"></label>`;
+d.querySelector(".p-call").value=p.call||"";d.querySelector(".p-name").value=p.name||"";
+d.querySelector(".p-rel").value=p.rel||"";d.querySelector(".p-note").value=p.note||"";
+d.querySelector(".p-del").onclick=()=>{collectPeopleFromForm();identity.people.splice(i,1);saveIdentity();renderIdentity()};
+box.appendChild(d)});
+if(!identity.people.length)box.innerHTML="<p class='small'>还没有关系人物。点下面「加一位人物」，把妻子、儿女、老友先填上，整理时就能自动注明。</p>";
+renderSuggest()}
+function renderSuggest(){
+const box=$("peopleSuggest");if(!box)return;
+if(!pendingPeople.length){box.innerHTML="";return}
+box.innerHTML=`<div class="suggest"><b style="font-size:20px">AI 在讲述里发现了新人物</b>
+<p class="small">确认无误再写入身份卡；不确认就不入库。</p>`+
+pendingPeople.map((p,i)=>`<div class="row" style="justify-content:flex-start">
+<span style="font-size:20px">${esc(p.call||"？")}${p.name?" → "+esc(p.name):""}${p.rel?"（"+esc(p.rel)+"）":""}</span>
+<button class="btn sug-yes" data-i="${i}">写入身份卡</button>
+<button class="btn sug-no" data-i="${i}">不用</button></div>`).join("")+"</div>";
+box.querySelectorAll(".sug-yes").forEach(b=>b.onclick=()=>{
+collectPeopleFromForm();const p=pendingPeople[+b.dataset.i];
+const ex=identity.people.find(x=>x.call===p.call);
+if(ex){if(p.name&&!ex.name)ex.name=p.name;if(p.rel&&!ex.rel)ex.rel=p.rel}
+else identity.people.push({call:p.call||"",name:p.name||"",rel:p.rel||"",note:""});
+pendingPeople.splice(+b.dataset.i,1);
+LS.setItem("bol-people-suggest",JSON.stringify(pendingPeople));
+saveIdentity();renderIdentity()});
+box.querySelectorAll(".sug-no").forEach(b=>b.onclick=()=>{
+pendingPeople.splice(+b.dataset.i,1);
+LS.setItem("bol-people-suggest",JSON.stringify(pendingPeople));
+renderSuggest()})}
+function buildTodos(){
+ const t=[],P=identity.people;
+ if(!identity.name)t.push({text:"讲述人姓名还没填，封面和履历页要用。",act:"focus:idName",btn:"去填"});
+ if(!identity.birth)t.push({text:"出生年还没填，讲述里的时间都靠它对齐。",act:"focus:idBirth",btn:"去填"});
+ if(!identity.origin)t.push({text:"籍贯 / 故乡还没填。",act:"focus:idOrigin",btn:"去填"});
+ if(!identity.job&&!identity.unit)t.push({text:"职业与单位还没填，工作那一章整理时会用到。",act:"focus:idJob",btn:"去填"});
+ const has=re=>P.some(p=>re.test((p.call||"")+(p.rel||"")));
+ if(!has(/妻|老伴|爱人|夫人/))t.push({text:"妻子还没进关系人物表，讲到「老伴」时整理稿注不上姓名。",act:"addPerson:老伴|妻子",btn:"补妻子"});
+ if(!has(/儿子|女儿|长子|次子|长女|次女|大儿子|小儿子/))t.push({text:"子女还没进表，讲到儿女时注不上姓名。",act:"addPerson:大儿子|长子",btn:"补子女"});
+ if(!has(/孙|外孙/))t.push({text:"孙辈还没进表。",act:"addPerson:孙子|孙子",btn:"补孙辈"});
+ P.filter(p=>p.call&&!p.name).forEach(p=>t.push({text:"「"+p.call+"」只有称谓，姓名还没补。",act:"scroll:peopleList",btn:"去补姓名"}));
+ if(!identity.places.length)t.push({text:"地名库是空的，老地名补上现地名，整理稿会自动注明。",act:"addPlace",btn:"补地名"});
+ const yhas=re=>identity.years.some(y=>re.test(y.label||""));
+ [["结婚",/结婚|成家/],["孩子出生",/出生|生子|生女/],["进厂 / 参加工作",/进厂|工作|入职|上班/],["退休",/退休/]]
+  .forEach(([label,re])=>{if(!yhas(re))t.push({text:"年份锚点缺「"+label+"」，讲述里说相对年份时对不上公历。",act:"addYear:"+label,btn:"补年份"})});
+ if(!identity.dialect.length)t.push({text:"方言词表是空的，老人常说的土话记下来，整理稿会括注意思。",act:"addDialect",btn:"补方言词"});
+ const pending=entries.filter(e=>(e.organized||"").includes("（待核对）")).length;
+ if(pending)t.push({text:"有 "+pending+" 段整理稿里标了（待核对），多半是人名、年份或地名没对上，补进身份卡后重新 AI整理即可消除。",act:"scroll:entries",btn:"去看看"});
+ if(pendingPeople.length)t.push({text:"AI 发现了 "+pendingPeople.length+" 位新人物，等家人确认写入身份卡。",act:"scroll:peopleSuggest",btn:"去确认"});
+ return t}
+function renderTodos(){
+ const box=$("todoHints");if(!box)return;
+ const t=buildTodos();
+ if(!t.length){box.innerHTML="<div class='todo'><b>身份卡已补齐</b><div class='small'>人物、地名、年份、方言都齐了，AI 整理会全程对照。</div></div>";return}
+ box.innerHTML="<div class='todo'><b>待补充 · 补齐后 AI 整理更准</b>"+
+  t.map((x,i)=>`<div class="todo-item"><span>${esc(x.text)}</span><button class="btn" data-todo="${i}">${esc(x.btn)}</button></div>`).join("")+"</div>";
+ box.querySelectorAll("[data-todo]").forEach(b=>b.onclick=()=>{
+  const act=t[+b.dataset.todo].act;
+  const go=el=>{if(el){el.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>el.focus&&el.focus(),350)}};
+  if(act.startsWith("focus:"))go($(act.slice(6)));
+  else if(act.startsWith("scroll:"))go($(act.slice(7)));
+  else if(act.startsWith("addPerson:")){const[call,rel]=act.slice(10).split("|");
+   collectPeopleFromForm();identity.people.push({call,name:"",rel,note:""});renderIdentity();
+   const rows=document.querySelectorAll("#peopleList .p-name");go(rows[rows.length-1])}
+  else if(act.startsWith("addYear:")){collectPeopleFromForm();
+   identity.years.push({label:act.slice(8),year:""});renderIdentity();
+   const rows=document.querySelectorAll("#yearsList .pb");go(rows[rows.length-1])}
+  else if(act==="addPlace")$("placeAdd").click();
+  else if(act==="addDialect")$("dialectAdd").click()})}
+function absorbPeople(list){ /* 整理返回的新人物提议：去重后待确认，不自动入库 */
+if(!Array.isArray(list))return;
+let changed=false;
+for(const raw of list){if(!raw||typeof raw!=="object")continue;
+const p={call:String(raw["称谓"]||raw.call||"").trim(),
+name:String(raw["姓名"]||raw.name||"").trim(),
+rel:String(raw["关系"]||raw.rel||"").trim()};
+if(!p.call&&!p.name)continue;
+if(identity.people.some(x=>(p.call&&x.call===p.call)||(p.name&&x.name===p.name)))continue;
+if(pendingPeople.some(x=>x.call===p.call&&x.name===p.name))continue;
+pendingPeople.push(p);changed=true}
+if(changed){LS.setItem("bol-people-suggest",JSON.stringify(pendingPeople));
+if($("family").classList.contains("on"))renderSuggest()}}
+let stream,rec,chunks=[],blob=null,transcript="",recog=null;
+const $=id=>document.getElementById(id);
+/* 触动反馈：涟漪 + 轻震（设备支持时） */
+document.addEventListener("pointerdown",e=>{
+ const b=e.target.closest("button,.btn");if(!b)return;
+ if(navigator.vibrate)navigator.vibrate(12);
+ const r=b.getBoundingClientRect(),s=document.createElement("span");s.className="ripple";
+ const d=Math.max(r.width,r.height);s.style.width=s.style.height=d+"px";
+ s.style.left=(e.clientX-r.left-d/2)+"px";s.style.top=(e.clientY-r.top-d/2)+"px";
+ b.appendChild(s);setTimeout(()=>s.remove(),600);});
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));
+ document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on",p.id===b.dataset.p));
+ if(b.dataset.p==="family")renderFamily(); if(b.dataset.p==="book")renderBook();
+ window.scrollTo({top:0,behavior:"smooth"});});
+function showQ(){
+ $("modeQ").classList.toggle("on",mode==="q");$("modeFree").classList.toggle("on",mode==="free");
+ if(mode==="free"){$("stage").textContent="随便聊聊";$("question").textContent="想讲什么就讲什么，想讲哪个年纪，就讲哪个年纪。";}
+ else if(followQ){$("stage").textContent="家人追问";$("question").textContent=followQ;}
+ else{const it=QUESTIONS[qi];$("stage").textContent=it.stage+" · 第"+(qi+1)+"题 / 共36题";$("question").textContent=it.q;}
+}
+$("modeQ").onclick=()=>{mode="q";showQ()};$("modeFree").onclick=()=>{mode="free";showQ()};
+$("nextQ").onclick=()=>{followQ="";LS.removeItem("bol-follow");qi=(qi+1)%36;LS.setItem("bol-qi",qi);showQ()};
+showQ();
+function db(){return new Promise((res,rej)=>{const r=indexedDB.open("book-of-life",1);
+ r.onupgradeneeded=()=>r.result.createObjectStore("audio");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function putAudio(id,b){await putAudioLocal(id,b);if(WHO)uploadAudio(id,b) /* 试用原声只存本机，绝不上传 */}
+async function putAudioLocal(id,b){const d=await db();return new Promise((res,rej)=>{const t=d.transaction("audio","readwrite");t.objectStore("audio").put(b,STORE_NS+":"+id);t.oncomplete=res;t.onerror=()=>rej(t.error)})}
+async function getAudioLocal(id){if(!STORE_NS)return null;const d=await db();return new Promise(res=>{const q=d.transaction("audio").objectStore("audio").get(STORE_NS+":"+id);q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null)})}
+async function getTrialAudioLocal(id){ /* 试用原声：trial: 前缀，仅解锁迁移时读 */
+ const d=await db();return new Promise(res=>{const q=d.transaction("audio").objectStore("audio").get("trial:"+id);
+  q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null)})}
+async function getLegacyAudioLocal(id){ /* 旧默认隔间原声：无前缀键或 default: 前缀，仅迁移时读 */
+ const d=await db();return new Promise(res=>{
+  const q=d.transaction("audio").objectStore("audio").get("default:"+id);
+  q.onsuccess=()=>{if(q.result)return res(q.result);
+   const q2=d.transaction("audio").objectStore("audio").get(id);
+   q2.onsuccess=()=>res(q2.result||null);q2.onerror=()=>res(null)};
+  q.onerror=()=>res(null)})}
+async function getAudio(id){const local=await getAudioLocal(id);if(local)return local;
+ if(!WHO)return null; /* 试用只读本机原声，绝不向云端取 */
+ try{const j=await dataCall({action:"getAudio",who:ROOM,id});
+  if(j&&j.url){const r=await fetch(j.url);const b=await r.blob();putAudioLocal(id,b);return b}
+  if(j&&j.b64){const bin=atob(j.b64);const arr=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);const b=new Blob([arr],{type:j.mime||"audio/webm"});putAudioLocal(id,b);return b}}catch(e){}
+ return null}
+function startRecog(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;
+ recog=new SR();recog.lang="zh-CN";recog.continuous=true;recog.interimResults=false;
+ recog.onresult=e=>{for(const r of e.results)if(r.isFinal)transcript+=r[0].transcript};
+ recog.onerror=()=>{};try{recog.start()}catch(e){}}
+let recTimer=null,recTick=null,recAutoStopped=false;
+function trialFull(){return IS_TRIAL&&entries.length>=TRIAL_LIMIT}
+$("recBtn").onclick=async()=>{
+ if(rec&&rec.state==="recording"){rec.stop();return}
+ if(trialFull()){openUnlock();return} /* 试用录满 5 条：弹解锁窗，不再录新条 */
+ transcript="";chunks=[];recAutoStopped=false;
+ try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}
+ catch(e){$("recState").textContent="没能打开麦克风。请在浏览器地址栏旁允许麦克风，再点一次；也可以用录音机录好后在下面选进来。";return}
+ rec=new MediaRecorder(stream);rec.ondataavailable=e=>chunks.push(e.data);
+ rec.onstop=()=>{clearTimeout(recTimer);clearInterval(recTick);
+  stream.getTracks().forEach(t=>t.stop());if(recog)try{recog.stop()}catch(e){}
+  blob=new Blob(chunks,{type:rec.mimeType||"audio/webm"});
+  $("preview").src=URL.createObjectURL(blob);$("previewCard").style.display="block";
+  $("previewCard").scrollIntoView({behavior:"smooth"});
+  $("recBtn").textContent="开始讲";$("recBtn").classList.remove("ing");
+  $("recState").textContent=recAutoStopped?"试用每条最长 3 分钟，已自动停下。听一听，存好这一段；解锁正式版后不限时长。":"讲完了，听一听再存";};
+ rec.start();startRecog();
+ $("recBtn").textContent="讲完了";$("recBtn").classList.add("ing");
+ if(IS_TRIAL){let left=TRIAL_MAX_SEC;
+  const fmt=()=>Math.floor(left/60)+":"+String(left%60).padStart(2,"0");
+  $("recState").textContent="正在听您讲……试用每条最长 3 分钟，还剩 "+fmt();
+  recTick=setInterval(()=>{left--;if(left>=0)$("recState").textContent="正在听您讲……试用每条最长 3 分钟，还剩 "+fmt()},1000);
+  recTimer=setTimeout(()=>{if(rec&&rec.state==="recording"){recAutoStopped=true;rec.stop()}},TRIAL_MAX_SEC*1000);
+ }else $("recState").textContent="正在听您讲……讲完点大按钮";};
+$("fileIn").onchange=e=>{const f=e.target.files[0];if(!f)return;
+ if(trialFull()){openUnlock();e.target.value="";return}
+ blob=f;transcript="";
+ const pv=$("preview");pv.src=URL.createObjectURL(f);
+ if(IS_TRIAL){pv.onloadedmetadata=()=>{if(pv.duration&&isFinite(pv.duration)&&pv.duration>TRIAL_MAX_SEC+2){
+   blob=null;$("previewCard").style.display="none";
+   alert("试用每条最长 3 分钟，这段录音太长了。解锁正式版后不限时长。");openUnlock()}}}
+ $("previewCard").style.display="block";
+ $("previewCard").scrollIntoView({behavior:"smooth"});};
+$("discardBtn").onclick=()=>{blob=null;$("previewCard").style.display="none"};
+$("saveBtn").onclick=async()=>{if(!blob)return;
+ if(trialFull()){openUnlock();return} /* 试用限 5 条；正式专属链接不限条数时长 */
+ const id="e"+Date.now();
+ await putAudio(id,blob);
+ const cur=mode==="free"?{stage:"自由讲述",q:"随便聊聊"}:(followQ?{stage:"家人追问",q:followQ}:QUESTIONS[qi]);
+ const entry={id,ts:Date.now(),stage:cur.stage,question:cur.q,transcript,organized:"",title:"",tags:"",follow:"",orgState:""};
+ entries.unshift(entry);persist();
+ if(mode==="q"&&!followQ){qi=Math.min(qi+1,35);LS.setItem("bol-qi",qi)}
+ followQ="";LS.removeItem("bol-follow");blob=null;$("previewCard").style.display="none";
+ $("recState").textContent=transcript?"存好了，正在自动整理成传记文字……":"存好了。这一段已经进书里了，文字稿家人补好后会自动整理。";
+ showQ();
+ /* 自动整理：有文字稿即触发，原稿不动，整理稿单独存 */
+ if(transcript)autoOrganize(entry).then(()=>{$("recState").textContent="存好了，也整理好了。这一段已经进书里了。"});};
+/* —— 自动整理：云函数接口优先，无接口本地规则兜底 —— */
+async function autoOrganize(e){
+ if(!(e.transcript||"").trim())return;
+ e.orgState="整理中…";persist();
+ try{
+  let r=null;
+  if(ORGANIZE_API){
+   const resp=await fetch(ORGANIZE_API,{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({transcript:e.transcript,stage:e.stage,question:e.question,prompt:ORGANIZE_PROMPT+identityContext()})});
+   if(resp.ok)r=await resp.json();
+  }
+  if(!r)r=localOrganize(e);
+  if(r){e.title=r.title||e.title;e.organized=r.organized||e.organized;e.tags=r.tags||e.tags;e.follow=r.follow||e.follow;absorbPeople(r.people)}
+  e.orgState="已自动整理";
+ }catch(err){const r=localOrganize(e);if(r)Object.assign(e,r);e.orgState="已自动整理（本地）"}
+ persist();
+ if($("family").classList.contains("on"))renderFamily();
+ if($("book").classList.contains("on"))renderBook(true);
+}
+function localOrganize(e){ /* 本地兜底：去口头禅、顺标点，不改原意 */
+ const t=(e.transcript||"").trim();if(!t)return null;
+ let clean=t.replace(/\s+/g,"").replace(/(嗯|啊|呃|这个那个|那个那个)/g,"")
+  .replace(/([。！？])\1+/g,"$1");
+ if(!/[。！？]$/.test(clean))clean+="。";
+ return{title:clean.replace(/[。！？，、]/g,"").slice(0,14),organized:clean,tags:e.stage,
+  follow:"您刚才提到的这件事，后来怎么样了？能再多讲一点吗？"};}
+async function renderFamily(){
+ renderIdentity();
+ const box=$("entries");box.innerHTML=entries.length?"":"<p class='small'>还没有讲述。先到「讲故事」录第一段。</p>";
+ for(const e of entries){const d=document.createElement("div");d.className="entry";
+  d.innerHTML=`<b style="font-size:20px">${e.stage}</b> <span class="small">${new Date(e.ts).toLocaleString()}</span>
+  <div style="font-size:19px;margin:6px 0">${e.question}</div><audio controls></audio>
+  <label>原始文字稿（原样保留，可补改）<textarea rows="4" class="ta-raw"></textarea></label>
+  <label>整理稿 · 传记文字 <span class="org-state">${e.orgState||""}</span><textarea rows="4" class="ta-org"></textarea></label>
+  <div class="small">${e.title?"小标题："+e.title+"　":""}${e.tags?"标签："+e.tags:""}</div>
+  <div class="small">${e.follow?"追问："+e.follow:""}</div>
+  <div class="row"><button class="btn act-org">AI整理</button><button class="btn act-save">保存修改</button>
+  <button class="btn act-follow">追问设为今日话题</button><button class="btn act-del">删除</button></div>`;
+  d.querySelector(".ta-raw").value=e.transcript||"";
+  d.querySelector(".ta-org").value=e.organized||"";
+  const b=await getAudio(e.id);if(b)d.querySelector("audio").src=URL.createObjectURL(b);
+  const raw=d.querySelector(".ta-raw"),org=d.querySelector(".ta-org");
+  d.querySelector(".act-save").onclick=async()=>{const changed=raw.value!==e.transcript;
+   e.transcript=raw.value;e.organized=org.value;persist();
+   if(changed&&raw.value.trim()){await autoOrganize(e)} /* 补稿即自动整理 */
+   renderFamily()};
+  d.querySelector(".act-org").onclick=async()=>{e.transcript=raw.value;persist();await autoOrganize(e);renderFamily()};
+  d.querySelector(".act-follow").onclick=()=>{if(e.follow){LS.setItem("bol-follow",e.follow);followQ=e.follow;mode="q";showQ();alert("已设为今日话题，去「讲故事」就能讲。")}};
+  d.querySelector(".act-del").onclick=()=>{if(confirm("删除这一段讲述？")){entries=entries.filter(x=>x.id!==e.id);persist();renderFamily()}};
+  box.appendChild(d);}
+ $("photos").innerHTML=photos.map(p=>`<div class="entry"><img class="ph" src="${p.data}"><div>${p.note||""}</div></div>`).join("");
+}
+function persist(){LS.setItem("bol-entries",JSON.stringify(entries));renderPlan()}
+$("photoSave").onclick=()=>{const f=$("photoIn").files[0];if(!f)return alert("先选照片");
+ const r=new FileReader();r.onload=()=>{photos.unshift({data:r.result,note:$("photoNote").value});
+  try{LS.setItem("bol-photos",JSON.stringify(photos))}catch(e){alert("照片太大，本机存不下；部署版走云存储。")}
+  renderFamily()};r.readAsDataURL(f)};
+[["placeAdd","places",{old:"",now:""},"placesList"],
+ ["yearAdd","years",{label:"",year:""},"yearsList"],
+ ["dialectAdd","dialect",{word:"",mean:""},"dialectList"]].forEach(([btn,key,item,boxId])=>{
+ $(btn).onclick=()=>{collectPeopleFromForm();identity[key].push({...item});renderIdentity();
+  const rows=document.querySelectorAll("#"+boxId+" .pa");
+  if(rows.length){rows[rows.length-1].scrollIntoView({behavior:"smooth",block:"center"});
+   setTimeout(()=>rows[rows.length-1].focus(),350)}}});
+$("personAdd").onclick=()=>{collectPeopleFromForm();identity.people.push({call:"",name:"",rel:"",note:""});renderIdentity();const rows=document.querySelectorAll("#peopleList .p-call");if(rows.length){rows[rows.length-1].scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>rows[rows.length-1].focus(),350)}};
+$("profileSave").onclick=()=>{collectPeopleFromForm();saveIdentity();renderIdentity();alert("身份卡存好了。之后的 AI 整理会对照这张卡注明人物。")};
+
+/* ===== 3D 电子书：封面→履历→目录→正文分页→老照片→封底 ===== */
+const esc=t=>String(t||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let flipIdx=0,sheetEls=[],pageCount=0;
+function bookMeta(){return{title:LS.getItem("bol-book-title")||"人生之书",
+ name:identity.name||LS.getItem("bol-cover-name")||LS.getItem("bol-name")||"",
+ photo:LS.getItem("bol-cover-photo")||"",profile:LS.getItem("bol-profile")||""}}
+function paginate(text,cap){ /* 按容量切页，尽量断在句末 */
+ const paras=String(text||"").split(/\n+/).filter(x=>x.trim());const pages=[];let cur=[];
+ let len=0;
+ for(const para of paras){let rest=para.trim();
+  while(rest){const room=cap-len;
+   if(rest.length<=room){cur.push(rest);len+=rest.length;rest=""}
+   else{let cut=rest.lastIndexOf("。",room);if(cut<room*0.45)cut=room;else cut+=1;
+    cur.push(rest.slice(0,cut));pages.push(cur);cur=[];len=0;rest=rest.slice(cut)}}}
+ if(cur.length)pages.push(cur);return pages.length?pages:[[]]}
+function buildPages(){
+ const m=bookMeta(),done=entries.filter(e=>e.organized),pages=[],toc=[];
+ pages.push({cls:"cover",html:`<div class="ct">${esc(m.title)}</div>`+
+  (m.photo?`<img src="${m.photo}">`:`<div style="height:38%"></div>`)+
+  `<div class="cn">${esc(m.name||"讲述人")}</div><div class="cs">口述 · 传记</div>`});
+ const idLines=[identity.birth&&("生于 "+identity.birth+" 年"),
+identity.origin&&("籍贯 "+identity.origin),identity.job&&("职业 "+identity.job)].filter(Boolean);
+const fam=identity.people.filter(p=>p.name||p.call)
+.map(p=>(p.rel?p.rel+" ":"")+(p.name||p.call)).join("、");
+pages.push({html:`<div class="hd">履 历</div><h2>${esc(m.name||"讲述人")}</h2>`+
+(idLines.length?`<p style="text-align:center;text-indent:0">${esc(idLines.join(" · "))}</p>`:"")+
+(fam?`<p>家人：${esc(fam)}。</p>`:"")+
+(m.profile?m.profile.split(/\n+/).filter(x=>x.trim()).map(x=>`<p>${esc(x)}</p>`).join("")
+:(idLines.length||fam?"":`<p>这一页是讲述人的履历：在「家人整理」的人物身份卡里填好姓名、出生年、故乡、职业与家人，就会印在这里。</p>`))});
+ const tocPageIdx=pages.length;pages.push({html:""}); /* 目录占位，页码算完回填 */
+ const cap=innerWidth<640?200:260;
+ const chapters=[];
+ for(const[s]of STAGES){const es=done.filter(e=>e.stage===s);if(es.length)chapters.push([s,es])}
+ const rest=done.filter(e=>!STAGES.some(([s])=>s===e.stage));
+ if(rest.length)chapters.push(["随讲随记",rest]);
+ if(!chapters.length)pages.push({html:`<div class="hd">${esc(m.title)}</div><h2>还没有成章的讲述</h2><p>录几段故事，AI 会自动整理，这里就会一页页长出来。</p>`});
+ for(const[stage,es]of chapters){
+  toc.push({label:stage,page:pages.length});
+  let first=true;
+  for(const e of es){
+   const chunks=paginate(e.organized,cap-(first?60:0)-(e.title?30:0));
+   chunks.forEach((paras,i)=>{
+    let h=`<div class="hd">${esc(m.title)} · ${esc(stage)}</div>`;
+    if(first&&i===0)h+=`<h2>${esc(stage)}</h2>`;
+    if(i===0&&e.title)h+=`<h3>${esc(e.title)}</h3>`;
+    h+=paras.map(x=>`<p>${esc(x)}</p>`).join("");
+    pages.push({html:h})});
+   first=false}}
+ if(photos.length){toc.push({label:"老照片",page:pages.length});
+  photos.forEach((p,i)=>{pages.push({html:`<div class="hd">${esc(m.title)} · 老照片</div>`+
+   (i===0?`<h2>老照片</h2>`:"")+`<img class="ph2" src="${p.data}"><p class="cap">${esc(p.note||"")}</p>`})})}
+ pages[tocPageIdx]={html:`<div class="hd">目 录</div><h2>目录</h2>`+
+  toc.map(t=>`<div class="toc-item" data-go="${t.page}"><span>${esc(t.label)}</span><span>${t.page+1}</span></div>`).join("")+
+  (toc.length?"":`<p>还没有章节。讲完第一段，目录会自动生成。</p>`)};
+ if(pages.length%2)pages.push({html:`<div class="hd">${esc(m.title)}</div><p style="text-align:center;text-indent:0;margin-top:38%">（未完待续）</p>`});
+ pages.push({cls:"backcover",html:`<div>${esc(m.title)}</div>`});
+ if(pages.length%2)pages.push({cls:"backcover",html:""});
+ return pages}
+function renderBook(keep){
+ const pages=buildPages();pageCount=pages.length;
+ const box=$("book3d");box.querySelectorAll(".sheet").forEach(x=>x.remove());sheetEls=[];
+ const nSheet=pages.length/2;
+ if(!keep||flipIdx>nSheet)flipIdx=Math.min(flipIdx,nSheet);
+ for(let i=0;i<nSheet;i++){
+  const sh=document.createElement("div");sh.className="sheet";
+  sh.innerHTML=[0,1].map(k=>{const pg=pages[i*2+k],n=i*2+k;
+   const vary=`--pa:${92+(n*37)%26}deg;--lx:${k?22+(n*29)%18:62+(n*29)%18}%;--hx:${k?64+(n*23)%16:16+(n*23)%16}%`;
+   return `<div class="face ${k?"back":"front"} ${pg.cls||""}" style="${vary}">${pg.html}`+
+    (pg.cls?"":`<div class="pn">— ${i*2+k+1} —</div>`)+`</div>`}).join("");
+  box.appendChild(sh);sheetEls.push(sh)}
+ applyFlip(false);
+ box.querySelectorAll(".toc-item").forEach(el=>el.onclick=ev=>{ev.stopPropagation();
+  flipIdx=Math.min(Math.floor(+el.dataset.go/2),sheetEls.length);applyFlip(true)});
+ const m=bookMeta();
+ $("bkTitle").value=m.title;$("bkName").value=m.name;$("bkProfile").value=m.profile;
+}
+function applyFlip(anim){
+ const box=$("book3d");box.style.transform="";
+ box.classList.toggle("closed-front",flipIdx===0);
+ box.classList.toggle("closed-back",flipIdx>=sheetEls.length&&sheetEls.length>0);
+ sheetEls.forEach((sh,i)=>{
+  sh.classList.toggle("flipping",!!anim);
+  sh.style.transform=`rotateY(${i<flipIdx?-180:0}deg)`;
+  sh.style.zIndex=i<flipIdx?i+1:sheetEls.length-i+2});
+ $("pgWhere").textContent=flipIdx===0?"封面":(flipIdx>=sheetEls.length?"封底":
+  `第 ${flipIdx*2} – ${flipIdx*2+1} 页 / 共 ${pageCount} 页`)}
+function flip(dir){const t=Math.max(0,Math.min(sheetEls.length,flipIdx+dir));
+ if(t!==flipIdx){flipIdx=t;applyFlip(true);if(navigator.vibrate)navigator.vibrate(8)}}
+$("nextPg").onclick=()=>flip(1);$("prevPg").onclick=()=>flip(-1);
+/* 拖拽 / 滑动 / 点击翻页：拖动时页随手指弯，松手过半则翻过去 */
+(function(){const box=$("book3d");let sx=null,dx=0,dragSheet=null,dragDir=0,moved=false;
+ box.addEventListener("pointerdown",e=>{if(e.target.closest(".toc-item"))return;sx=e.clientX;dx=0;moved=false;
+  const r=box.getBoundingClientRect(),right=e.clientX>r.left+r.width/2;
+  dragDir=right?1:-1;
+  dragSheet=dragDir>0?sheetEls[flipIdx]:sheetEls[flipIdx-1];
+  if(dragSheet){dragSheet.classList.remove("flipping");dragSheet.classList.add("dragging");
+   dragSheet.style.zIndex=sheetEls.length+5}
+  box.setPointerCapture(e.pointerId)});
+ box.addEventListener("pointermove",e=>{if(sx===null||!dragSheet)return;
+  dx=e.clientX-sx;if(Math.abs(dx)>6)moved=true;
+  const w=box.getBoundingClientRect().width/2;
+  let p=Math.max(0,Math.min(1,Math.abs(dx)/w));
+  if((dragDir>0&&dx>0)||(dragDir<0&&dx<0))p=0;
+  const ang=dragDir>0?-180*p:-180+180*p;
+  dragSheet.style.transform=`rotateY(${ang}deg) skewY(${Math.sin(p*Math.PI)*(dragDir>0?-1.6:1.6)}deg)`;
+  dragSheet.querySelectorAll(".face").forEach(f=>f.style.setProperty("--shade",(Math.sin(p*Math.PI)*.9).toFixed(2)));
+  if(flipIdx===0&&dragDir>0)box.style.transform=`translateX(${-25*(1-p)}%)`;
+  if(flipIdx>=sheetEls.length&&dragDir<0)box.style.transform=`translateX(${25*(1-p)}%)`});
+ const end=e=>{if(sx===null)return;const wasDrag=moved,dir=dragDir,dist=Math.abs(dx);
+  if(dragSheet){dragSheet.classList.remove("dragging");
+   dragSheet.querySelectorAll(".face").forEach(f=>f.style.removeProperty("--shade"))}
+  sx=null;dragSheet=null;
+  if(!wasDrag){flip(dir);return}
+  if(dist>box.getBoundingClientRect().width/7)flip(dir);else applyFlip(true)};
+ box.addEventListener("pointerup",end);box.addEventListener("pointercancel",end)})();
+$("bkSave").onclick=()=>{LS.setItem("bol-book-title",$("bkTitle").value.trim()||"人生之书");
+ LS.setItem("bol-cover-name",$("bkName").value.trim());
+ if($("bkName").value.trim()){identity.name=$("bkName").value.trim();saveIdentity()}
+ LS.setItem("bol-profile",$("bkProfile").value);
+ const f=$("bkPhoto").files[0];
+ if(f){const r=new FileReader();r.onload=()=>{try{LS.setItem("bol-cover-photo",r.result)}
+   catch(e){alert("照片太大，本机存不下；部署版走云存储。")}renderBook(true)};r.readAsDataURL(f)}
+ else renderBook(true);
+ alert("印好了，翻到封面看看。")};
+function bookHTML(){const done=entries.filter(e=>e.organized);
+ let h="<h2>人生之书</h2><p>这本书，是一天一点讲出来的。</p>";
+ for(const[s]of STAGES){const es=done.filter(e=>e.stage===s);if(!es.length)continue;
+  h+=`<h2>${s}</h2>`+es.map(e=>(e.title?`<p style="text-indent:0"><b>${e.title}</b></p>`:"")+`<p>${e.organized}</p>`).join("")}
+ const rest=done.filter(e=>!STAGES.some(([s])=>s===e.stage));
+ if(rest.length)h+="<h2>随讲随记</h2>"+rest.map(e=>`<p>${e.organized}</p>`).join("");
+ if(photos.length)h+="<h2>老照片</h2>"+photos.map(p=>`<img class="ph" src="${p.data}"><p>${p.note||""}</p>`).join("");
+ if(!done.length)h+="<p>还没有整理好的讲述。录几段，整理会自动完成，这里就会成章。</p>";
+ return h}
+$("exportBook").onclick=()=>{const blob=new Blob(["<!DOCTYPE html><html lang=zh-CN><head><meta charset=utf-8><title>人生之书</title></head><body>"+bookHTML()+"</body></html>"],{type:"text/html"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="人生之书-书稿.html";a.click()};
+
+/* ===== 管理员 / 邀请码 / 付费入口 ===== */
+function roomLink(who){return location.origin+location.pathname+"?who="+who}
+function openUnlock(){$("unlockModal").classList.add("open");
+ const n=$("unlockName");if(n&&!n.value&&identity.name)n.value=identity.name}
+function closeUnlock(){$("unlockModal").classList.remove("open")}
+$("unlockBtn").onclick=openUnlock;
+$("trialWelcomeClose").onclick=()=>{$("trialWelcome").style.display="none";
+ try{sessionStorage.setItem("bol-trial-welcome-seen","1")}catch(e){}};
+if(IS_TRIAL){try{if(sessionStorage.getItem("bol-trial-welcome-seen"))$("trialWelcome").style.display="none"}catch(e){}}
+$("unlockClose").onclick=closeUnlock;
+$("unlockModal").addEventListener("click",e=>{if(e.target===$("unlockModal"))closeUnlock()});
+async function redeemInvite(code,name,stateEl){
+ if(!code){stateEl.textContent="先填邀请码。";return}
+ stateEl.textContent="正在解锁……";
+ try{const j=await dataCall({action:"redeem",code,name});
+  if(j&&j.ok){ /* 试用数据迁移标记：新隔间打开时一次性合并上传，不丢失、不串仓 */
+   if(!WHO&&readTrialState())localStorage.setItem("bol-trial-migrate-to",j.who);
+   stateEl.textContent="解锁好了，正在进入你的正式页面，试用录的几条会一起带过去……";
+   location.href=roomLink(j.who)}
+  else stateEl.textContent=(j&&j.error)||"解锁失败，检查邀请码。";
+ }catch(e){stateEl.textContent="网络不通，稍后再试。"}}
+$("invRedeem").onclick=()=>redeemInvite($("invCode").value.trim(),$("invName").value.trim(),$("invState"));
+$("unlockRedeem").onclick=()=>redeemInvite($("unlockCode").value.trim(),$("unlockName").value.trim(),$("unlockState"));
+$("payBtn").onclick=()=>{if(IS_TRIAL)openUnlock();
+ else alert("正式版已经开通，讲述不限条数、不限时长。")};
+let adminPwd=sessionStorage.getItem("bol-admin-pwd")||"";
+async function adminCall(payload){return dataCall(Object.assign({pwd:adminPwd},payload))}
+async function renderAdmin(){const j=await adminCall({action:"adminList"});
+ if(!j||!j.ok){$("adminState").textContent=(j&&j.error)||"口令不对。";$("adminPanel").style.display="none";return}
+ sessionStorage.setItem("bol-admin-pwd",adminPwd);document.body.classList.add("admin-entered");
+ $("adminState").textContent="已进入管理。共 "+j.rooms.length+" 位讲述人。";
+ $("adminPanel").style.display="block";
+ $("adminRooms").innerHTML=j.rooms.map(r=>`<div class="entry"><b>${r.name||"未命名"}</b>
+  <span class="small">${r.who==="default"?"旧默认隔间（历史数据，不再作为入口）":"身份码 "+r.who} · ${r.entries} 条讲述 · ${r.plan&&r.plan.paid?"正式版":"试用 "+(r.plan?r.plan.trialLimit:5)+" 条"}</span>
+  <div class="small" style="word-break:break-all">${roomLink(r.who)}</div>
+  <div class="row"><button class="btn" data-open="${r.who}">切换查看 / 编辑</button>
+  <button class="btn" data-plan="${r.who}" data-paid="${r.plan&&r.plan.paid?0:1}">${r.plan&&r.plan.paid?"改回试用":"开通正式版"}</button></div></div>`).join("");
+ $("adminRooms").querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{
+  location.href=roomLink(b.dataset.open)});
+ $("adminRooms").querySelectorAll("[data-plan]").forEach(b=>b.onclick=async()=>{
+  await adminCall({action:"adminSetPlan",who:b.dataset.plan,paid:b.dataset.paid==="1"});renderAdmin()});
+ $("adminInvites").innerHTML=(j.invites||[]).map(i=>`<div class="entry"><b>${i.code}</b>
+  <span class="small">${i.usedBy?"已使用":"未使用"}</span></div>`).join("")||"<p class='small'>还没有邀请码。</p>";}
+$("adminLogin").onclick=()=>{adminPwd=$("adminPwd").value;renderAdmin()};
+$("adminCreate").onclick=async()=>{const j=await adminCall({action:"adminCreate",name:$("newRoomName").value.trim()});
+ if(j&&j.ok){alert("新讲述人链接（发给本人，点开就讲）：\n"+roomLink(j.who));renderAdmin()}};
+$("adminInvite").onclick=async()=>{const j=await adminCall({action:"adminInvite"});
+ if(j&&j.ok){alert("邀请码："+j.code+"\n新用户打开网站先试用（本机 5 条），凭码解锁正式版开通自己的讲述人。");renderAdmin()}};
+if(HAS_ADMIN&&WHO){ /* 专属链接 + admin：完整页面打开管理栏目 */
+ document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x.dataset.p==="admin"));
+ document.querySelectorAll(".page").forEach(pg=>pg.classList.toggle("on",pg.id==="admin"));}
+if(adminPwd&&ENTRY_MODE!=="trial")renderAdmin(); /* 试用不自动调云端，管理员手动登录才调 */
+renderPlan();
+if(ENTRY_MODE==="room")syncCloud(); /* 试用零隔间云端调用；管理模式不进任何隔间 */
+</script></body></html>
