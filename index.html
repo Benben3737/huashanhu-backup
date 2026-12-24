@@ -14,7 +14,77 @@
 /* 星光粒子层与指针形态（首页） */
 #star-field { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
 body a, body button, body summary, body [role="button"] { cursor: default !important; }
+
+/* ===== A湖光流光（2026-12-24 用户选定）：深湖底+流光边框+水波，HIG数字 ===== */
+/* Design Tokens（规范78/100）：字号收敛HIG档 34/28/22/20/17/16/15/13/12/11，标题大字品牌例外；
+   --muted/--banner-ink 为深底小字对比度修复色（辉光+雾层叠加最坏底色下仍≥4.5:1，见修复报告） */
+:root{--fs-title1:28px;--fs-title2:22px;--fs-title3:20px;--fs-body:17px;--fs-callout:16px;--fs-sub:15px;--fs-footnote:13px;--fs-caption1:12px;--fs-caption2:11px;--fs-display:clamp(44px,6.4vw,76px);--muted:#a8bcae;--banner-ink:#b7d2ca;--lake:#8ecfc8;--touch:44px;--radius-card:24px}
+body{background:#0a1210;background-image:radial-gradient(900px 480px at 18% -6%,rgba(142,207,200,.14),transparent 60%),radial-gradient(760px 420px at 88% 8%,rgba(216,178,110,.08),transparent 60%)}
+.site-header{position:sticky;top:0;z-index:20;width:100%;max-width:none;margin:0;padding:8px clamp(16px,5vw,64px);background:rgba(10,18,16,.72);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border-bottom:1px solid rgba(142,207,200,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.brand strong{font-size:var(--fs-title3);letter-spacing:.14em}.brand small{font-size:var(--fs-caption2);letter-spacing:.32em}
+.site-nav a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;border-bottom:none;color:#cfd8cf;font-size:var(--fs-sub);transition:background .3s,color .3s}
+.site-nav a:hover{background:rgba(142,207,200,.1);color:#fff}
+.site-nav a[aria-current="page"]{background:rgba(142,207,200,.14);color:#fff;border-bottom:none}
+.header-actions .text-btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 20px;border:1px solid rgba(142,207,200,.4);color:#bfe3dd;font-size:var(--fs-sub)}
+.proto-banner{width:100%;max-width:none;margin:0;padding:8px 16px;text-align:center;font-size:var(--fs-footnote);background:rgba(142,207,200,.07);color:var(--banner-ink);border-bottom:1px solid rgba(142,207,200,.1)}
+.hero{grid-template-columns:1.25fr .85fr;gap:clamp(28px,5vw,72px);align-items:center;padding:clamp(48px,8vh,92px) 0 56px}
+.kicker{color:var(--lake);letter-spacing:.42em;font-size:var(--fs-caption1);margin-bottom:14px}
+.hero h1{font-size:var(--fs-display);line-height:1.16;letter-spacing:.04em;margin-bottom:22px;background:linear-gradient(100deg,#f2eee1 30%,#bfe3dd 48%,#f2eee1 62%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:homeShine 7s ease-in-out infinite}
+@keyframes homeShine{0%,100%{background-position:110% 0}50%{background-position:-10% 0}}
+.lede{font-size:var(--fs-body);line-height:1.65;color:#c3cdc2;max-width:36em}
+.actions{gap:12px;margin-top:30px}
+.primary-btn,.ghost-btn{display:inline-flex;align-items:center;min-height:48px;padding:12px 24px;font-size:var(--fs-callout);position:relative;overflow:hidden;transition:transform .3s cubic-bezier(.25,.1,.25,1),box-shadow .3s,background .3s,color .3s,border-color .3s}
+.primary-btn{background:#8ecfc8;color:#0a1714;font-weight:600;box-shadow:0 8px 30px rgba(142,207,200,.22)}
+.primary-btn:hover{background:#a8ddd4;color:#0a1714}
+.ghost-btn{border-color:rgba(232,228,216,.28);color:#e8e4d8}
+.ghost-btn:after{content:"";position:absolute;left:0;right:0;bottom:0;height:0;background:rgba(142,207,200,.18);transition:height .45s cubic-bezier(.2,1,.3,1)}
+.ghost-btn:hover{border-color:rgba(142,207,200,.5);color:#fff}.ghost-btn:hover:after{height:100%}
+.primary-btn:active,.ghost-btn:active{transform:scale(.96)}
+.motto{margin-top:34px;font-family:var(--serif);font-size:var(--fs-sub);letter-spacing:.08em;color:var(--muted)}
+.hero-card{position:relative;border-radius:24px;padding:32px;background:linear-gradient(160deg,rgba(255,255,255,.045),rgba(255,255,255,.015));border:1px solid rgba(142,207,200,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+.hero-card.beam:before{content:"";position:absolute;inset:-1px;border-radius:23px;padding:1px;background:conic-gradient(from var(--homeAng,0deg),transparent 0 72%,rgba(191,227,221,.95) 84%,transparent 96%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:homeBeam 6s linear infinite;pointer-events:none}
+@property --homeAng{syntax:'<angle>';initial-value:0deg;inherits:false}
+@keyframes homeBeam{to{--homeAng:360deg}}
+.horizon{width:100%;margin-bottom:14px}
+.horizon .ridge{stroke-dasharray:420;stroke-dashoffset:420;animation:homeInk 2.6s .3s ease forwards}
+@keyframes homeInk{to{stroke-dashoffset:0}}
+.horizon .ripple{stroke-dasharray:none;animation:homeRip 5s ease-in-out infinite}
+.horizon .ripple.r2{opacity:.45;animation-delay:1.2s}
+@keyframes homeRip{0%,100%{transform:translateX(0)}50%{transform:translateX(7px)}}
+.hero-card h2{font-size:var(--fs-title1);letter-spacing:.06em}.hero-card ol{color:#c3cdc2}.hero-card li{margin:7px 0}
+.section{padding:38px 0}
+.section>h2{font-size:var(--fs-title1);letter-spacing:.06em}
+.domain-grid{gap:20px;margin-top:26px}
+.domain-card{position:relative;overflow:hidden;border-radius:24px;padding:32px;background:rgba(255,255,255,.03);border:1px solid rgba(142,207,200,.16);border-top:1px solid rgba(142,207,200,.16);box-shadow:none;transition:transform .45s cubic-bezier(.2,1.4,.35,1),box-shadow .35s,border-color .35s;will-change:transform}
+.domain-card:before{content:"";position:absolute;inset:0;background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),rgba(142,207,200,.16),transparent 65%);opacity:0;transition:opacity .35s;pointer-events:none}
+.domain-card:hover:before{opacity:1}
+.domain-card:hover{border-color:rgba(142,207,200,.4)}
+.domain-card h2{font-size:var(--fs-title2);letter-spacing:.05em}.domain-card p{color:#c3cdc2;font-size:var(--fs-sub)}
+.domain-card .go{display:inline-block;margin-top:20px;font-size:var(--fs-sub);letter-spacing:.14em;color:var(--lake)}
+.boundary{gap:20px}
+.boundary article{border:1px solid rgba(232,228,216,.1);border-radius:20px;padding:24px;background:rgba(255,255,255,.02)}
+.boundary h3{font-size:var(--fs-body);font-family:var(--sans);letter-spacing:.02em}
+.boundary p{color:#b7c2b6;font-size:var(--fs-sub);margin:0}
+.site-footer{border-top:1px solid rgba(142,207,200,.12);color:var(--muted);font-size:var(--fs-footnote)}
+.hero{min-height:480px}.hero-card{min-height:340px}.domain-card{min-height:220px}.boundary article{min-height:152px}
+.horizon{aspect-ratio:320/96;height:auto}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .6s cubic-bezier(.25,.1,.25,1),transform .6s cubic-bezier(.25,.1,.25,1)}
+.reveal.in{opacity:1;transform:none}
+:focus-visible{outline:2px solid var(--lake);outline-offset:3px}
+.domain-card:focus-visible,.brand:focus-visible{outline:2px solid var(--lake);outline-offset:3px}
+.brand{min-height:var(--touch)}.brand img{aspect-ratio:1/1}
+.menu-btn{min-height:var(--touch);min-width:var(--touch)}
+.site-nav{gap:8px}
+.skip{min-height:var(--touch);display:inline-flex;align-items:center}
+.site-footer .text-btn{display:inline-flex;align-items:center;min-height:var(--touch);padding:8px 16px;font-size:var(--fs-footnote);color:#e8e4d8}
+.device-note{font-size:var(--fs-footnote)}
+.copy-bar button{min-height:var(--touch)}
+/* 规范68/69：hover只改颜色/背景，选中只改背景/颜色，均不改尺寸与字重，避免跳版 */
+.site-nav a:hover,.site-nav a[aria-current="page"]{font-weight:400}
+@media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:40px;min-height:0}.hero-card{min-height:0}.boundary article{min-height:0}.site-header{padding:8px 14px}.site-nav{background:rgba(10,18,16,.96);border-color:rgba(142,207,200,.2)}.site-nav a{min-height:48px}}
+@media(prefers-reduced-motion:reduce){.hero h1,.hero-card.beam:before,.horizon .ridge,.horizon .ripple{animation:none!important}.horizon .ridge{stroke-dashoffset:0}.reveal{opacity:1;transform:none;transition:none}.domain-card,.primary-btn,.ghost-btn,.ghost-btn:after,.domain-card:before,.site-nav a{transition:none}}
 </style>
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
   <a class="skip" href="#content" data-copy="site.skip">跳到主要内容</a>
@@ -34,7 +104,7 @@ body a, body button, body summary, body [role="button"] { cursor: default !impor
   <div data-inert-root>
     <header class="site-header">
       <a class="brand" href="index.html" aria-label="化山湖，技能学习空间">
-        <img src="assets/img/mark.svg" alt="" width="42" height="42">
+        <img src="assets/img/mark.svg" alt="" aria-hidden="true" width="42" height="42">
         <span><strong data-copy="site.brand">化山湖</strong><small data-copy="site.tagline">技能学习空间</small></span>
       </a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="打开菜单"><span data-menu-label>菜单</span></button>
@@ -51,18 +121,19 @@ body a, body button, body summary, body [role="button"] { cursor: default !impor
           <h1 data-copy="index.02">技能学习空间</h1>
           <p class="lede" data-copy="index.03">每个人都可以在这里分享自己的技能与心得，也可以学习别人的分享——把自己会的东西发出来，被更多人看见；看到感兴趣的内容，就去交流、去学习。在这里，人人既是分享者，也是学习者，互相交流，一起进步。</p>
           <div class="actions">
-            <a class="primary-btn" href="community.html" data-copy="index.04">去社区课程作品</a>
+            <a class="primary-btn magnet" href="community.html" data-copy="index.04">去社区课程作品</a>
             <a class="ghost-btn" href="notes.html" data-copy="index.05">写学习笔记</a>
             <a class="ghost-btn" href="invite.html" data-copy="index.06">邀请登录</a>
           </div>
+        <p class="motto">山以峰谷砺行路，湖以幽深蓄本心，化在人进退之间。</p>
         </div>
-        <aside class="hero-card">
+        <aside class="hero-card beam" aria-labelledby="hero-card-title">
           <svg class="horizon" viewBox="0 0 320 96" aria-hidden="true">
-            <path d="M8 70 L70 42 L112 62 L176 24 L230 58 L312 36" fill="none" stroke="#e6e2d8" stroke-width="1.4"/>
-            <path class="ripple" d="M8 80c28 6 48-6 78 0s52 6 80 0 40-6 70 0 48 6 76 0" fill="none" stroke="#8ecfc8" stroke-width="1.2"/>
+            <path class="ridge" d="M8 70 L70 42 L112 62 L176 24 L230 58 L312 36" fill="none" stroke="#e6e2d8" stroke-width="1.4"/>
+            <path class="ripple" d="M8 80c28 6 48-6 78 0s52 6 80 0 40-6 70 0 48 6 76 0" fill="none" stroke="#8ecfc8" stroke-width="1.2"/><path class="ripple r2" d="M8 88c28 6 48-6 78 0s52 6 80 0 40-6 70 0 48 6 76 0" fill="none" stroke="#8ecfc8" stroke-width="1.1"/>
           </svg>
           <p class="kicker" data-copy="index.07">在这里</p>
-          <h2 data-copy="index.08">分享，也学习。</h2>
+          <h2 id="hero-card-title" data-copy="index.08">分享，也学习。</h2>
           <ol>
             <li data-copy="index.09">把自己会的整理出来</li>
             <li data-copy="index.10">看见别人的分享</li>
@@ -71,15 +142,15 @@ body a, body button, body summary, body [role="button"] { cursor: default !impor
           </ol>
         </aside>
       </section>
-      <section class="section" aria-labelledby="domains-title">
+      <section class="section reveal" aria-labelledby="domains-title">
         <h2 id="domains-title" data-copy="index.tax.heading">从两侧进入项目</h2>
         <p class="lede" data-copy="index.tax.lede">社区目录按技术侧和经验侧分项目。点进去是项目条目，不是正在发生的课堂。还没有内容的项目保持空白。</p>
         <div class="domain-grid">
-          <a class="domain-card ink" href="community.html?side=tech#side-tech"><p class="kicker" data-copy="index.tax.tech.kicker">技术侧</p><h2 data-copy="index.tax.tech.title">进入技术侧</h2><p data-copy="index.tax.tech.body">音乐、美术、身体修习、心灵修习、医、玄术。</p></a>
-          <a class="domain-card moss" href="community.html?side=experience#side-experience"><p class="kicker" data-copy="index.tax.experience.kicker">经验侧</p><h2 data-copy="index.tax.experience.title">进入经验侧</h2><p data-copy="index.tax.experience.body">哲学、旅行、烹饪饮食，以及这一侧其余项目。</p></a>
+          <a class="domain-card ink tilt spot" href="community.html?side=tech#side-tech"><p class="kicker" data-copy="index.tax.tech.kicker">技术侧</p><h2 data-copy="index.tax.tech.title">进入技术侧</h2><p data-copy="index.tax.tech.body">音乐、美术、身体修习、心灵修习、医、玄术。</p><span class="go">进入技术侧 →</span></a>
+          <a class="domain-card moss tilt spot" href="community.html?side=experience#side-experience"><p class="kicker" data-copy="index.tax.experience.kicker">经验侧</p><h2 data-copy="index.tax.experience.title">进入经验侧</h2><p data-copy="index.tax.experience.body">哲学、旅行、烹饪饮食，以及这一侧其余项目。</p><span class="go">进入经验侧 →</span></a>
         </div>
       </section>
-      <section class="section boundary" aria-label="现在能做什么">
+      <section class="section boundary reveal" aria-label="现在能做什么">
         <article><h3 data-copy="index.27">整理在本机</h3><p data-copy="index.28">课程、心得和作品可以先写在这台浏览器里。保存不等于已经分享给别人。</p></article>
         <article><h3 data-copy="index.29">笔记默认私有</h3><p data-copy="index.30">学习进度不会公开。只有你主动勾选，一段课程感受才会进入本机评价预览。</p></article>
         <article><h3 data-copy="index.31">打开课程需要邀请</h3><p data-copy="index.32">首页、关于和社区课程的目录可以先看。打开目录里的一门课程或一节章节，才需要完成邀请登录。站主在 Authing 添加邮箱后才能登录，不能自行注册。</p></article>
@@ -182,6 +253,22 @@ body a, body button, body summary, body [role="button"] { cursor: default !impor
     if (document.hidden) { if (raf) cancelAnimationFrame(raf); raf = null; }
     else if (!raf) raf = requestAnimationFrame(frame);
   });
+})();
+</script>
+
+<script>
+/* A湖光流光交互：聚光+倾斜+磁吸+滚动浮现（原生，无框架；reduced-motion 时不启用倾斜/磁吸） */
+(function(){
+ var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ document.querySelectorAll('.spot').forEach(function(c){c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')})});
+ if(!reduced){
+  document.querySelectorAll('.tilt').forEach(function(c){c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(900px) rotateX('+(-y*7)+'deg) rotateY('+(x*9)+'deg) translateY(-3px)'});c.addEventListener('pointerleave',function(){c.style.transform=''})});
+  document.querySelectorAll('.magnet').forEach(function(b){b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.18)+'px,'+((e.clientY-r.top-r.height/2)*.28)+'px)'});b.addEventListener('pointerleave',function(){b.style.transform=''})});
+ }
+ var els=document.querySelectorAll('.reveal');
+ if(reduced||!('IntersectionObserver' in window)){els.forEach(function(el){el.classList.add('in')});return}
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+ els.forEach(function(el){io.observe(el)});
 })();
 </script>
 </body>
