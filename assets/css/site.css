@@ -86,7 +86,7 @@ button, a, .chip, input { transition: color 180ms ease, background-color 180ms e
   text-decoration: none;
   margin-right: auto;
 }
-.brand img { width: 42px; height: 42px; display: block; }
+.brand img { width: 56px; height: 56px; display: block; }
 .brand strong {
   display: block;
   font-family: var(--serif);
@@ -351,7 +351,7 @@ details.fold .fold-body, .faq details p { padding: 0 14px 14px; margin: 0; color
   }
   .brand { margin-right: 0; min-width: 0; }
   .brand strong { font-size: 18px; white-space: nowrap; }
-  .brand img { width: 36px; height: 36px; }
+  .brand img { width: 46px; height: 46px; }
   .menu-btn, .student-toggle { white-space: nowrap; }
   .menu-btn { display: inline-flex; padding: 8px 10px; }
   .student-toggle { padding: 8px 10px; font-size: 14px; }
