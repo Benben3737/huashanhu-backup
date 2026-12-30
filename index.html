@@ -69,6 +69,12 @@ body{background:#0a1210;background-image:radial-gradient(900px 480px at 18% -6%,
 .site-footer{border-top:1px solid rgba(142,207,200,.12);color:var(--muted);font-size:var(--fs-footnote)}
 .hero{min-height:480px}.hero-card{min-height:340px}.domain-card{min-height:220px}.boundary article{min-height:152px}
 .horizon{aspect-ratio:320/96;height:auto}
+/* hero 星光层 B上叠修订：叠在原山湖动画之上，无圆框无纵轴，星点贴合山脊与湖面 */
+.horizon-wrap{position:relative}
+.horizon-wrap .horizon{display:block}
+.hero-starlight{position:absolute;left:-14px;right:-14px;top:-46px;bottom:-4px;width:calc(100% + 28px);height:calc(100% + 50px);z-index:2;cursor:grab;touch-action:none}
+.hero-starlight:active{cursor:grabbing}
+
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .6s cubic-bezier(.25,.1,.25,1),transform .6s cubic-bezier(.25,.1,.25,1)}
 .reveal.in{opacity:1;transform:none}
 :focus-visible{outline:2px solid var(--lake);outline-offset:3px}
@@ -105,7 +111,7 @@ body{background:#0a1210;background-image:radial-gradient(900px 480px at 18% -6%,
   <div data-inert-root>
     <header class="site-header">
       <a class="brand" href="index.html" aria-label="化山湖，技能学习空间">
-        <img src="assets/img/mark.svg?v=n3-20261225" alt="" aria-hidden="true" width="42" height="42">
+        <img src="assets/img/mark.svg?v=n3t-20261228" alt="" aria-hidden="true" width="56" height="56">
         <span><strong data-copy="site.brand">化山湖</strong><small data-copy="site.tagline">技能学习空间</small></span>
       </a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="打开菜单"><span data-menu-label>菜单</span></button>
@@ -129,10 +135,13 @@ body{background:#0a1210;background-image:radial-gradient(900px 480px at 18% -6%,
         <p class="motto">山以峰谷砺行路，湖以幽深蓄本心，化在人进退之间。</p>
         </div>
         <aside class="hero-card beam" aria-labelledby="hero-card-title">
+          <div class="horizon-wrap">
           <svg class="horizon" viewBox="0 0 320 96" aria-hidden="true">
             <path class="ridge" d="M8 70 L70 42 L112 62 L176 24 L230 58 L312 36" fill="none" stroke="#e6e2d8" stroke-width="1.4"/>
             <path class="ripple" d="M8 80c28 6 48-6 78 0s52 6 80 0 40-6 70 0 48 6 76 0" fill="none" stroke="#8ecfc8" stroke-width="1.2"/><path class="ripple r2" d="M8 88c28 6 48-6 78 0s52 6 80 0 40-6 70 0 48 6 76 0" fill="none" stroke="#8ecfc8" stroke-width="1.1"/>
           </svg>
+          <canvas class="hero-starlight" aria-label="可拖动的技能星光，拖动查看社区技能模块"></canvas>
+          </div>
           <p class="kicker" data-copy="index.07">在这里</p>
           <h2 id="hero-card-title" data-copy="index.08">分享，也学习。</h2>
           <ol>
@@ -270,6 +279,174 @@ body{background:#0a1210;background-image:radial-gradient(900px 480px at 18% -6%,
  if(reduced||!('IntersectionObserver' in window)){els.forEach(function(el){el.classList.add('in')});return}
  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
  els.forEach(function(el){io.observe(el)});
+})();
+</script>
+<script>
+/* hero 星光层（静默星图版，2026-12-28 用户选定三版样稿之二）：
+   原山湖动画不变，星光叠在其上；默认只有星点、无标签，画面安静，
+   手指或鼠标拖动/停留时附近 105px 内的社区技能模块标签连续浮现，松开慢慢隐去。
+   2026-12-28 微调：锚点分层拉开、星点网格均布、标签字号缩小一档、浮现时防重叠错开。
+   默认静默中每约 3 秒随机 2-3 个星点柔和闪烁并淡入名字再淡出，不重复上一批；拖动/停留浮现优先，reduced-motion 不闪烁。
+   星点锚点固定在自己位置、相位黄金角连续推进、rAF 时间差驱动、透明度连续过渡，
+   无跳跃卡顿；无拖动时斜轴顺时针缓慢自转，上下左右拖动跟手，松手惯性平滑衔接自转；
+   reduced-motion 不自转只可拖，离屏暂停。无圆形外框、无纵轴、无辅助线。 */
+(function(){
+"use strict";
+var cv=document.querySelector(".hero-starlight");
+if(!cv||!cv.getContext)return;
+var ctx=cv.getContext("2d");
+var MODULES=["音乐","美术","身体修习","心灵修习","医","玄术","哲学","旅行","烹饪饮食","数码技术","影像传媒","手工造物","语言学习","商务办公","生活养护","传统文化","理财规划","法务常识","农林园艺"];
+var COLORS=["#8ecfc8","#eebe58","#60cd8a","#ede6d6"];
+var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var RIDGE=[[8,70],[70,42],[112,62],[176,24],[230,58],[312,36]];
+function ridgeY(u){var x=8+u*304;for(var i=1;i<RIDGE.length;i++){if(x<=RIDGE[i][0]){var a=RIDGE[i-1],b=RIDGE[i],t=(x-a[0])/(b[0]-a[0]);return a[1]+(b[1]-a[1])*t;}}return 36;}
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function clamp(v,a,b){return v<a?a:v>b?b:v;}
+function smooth(a,b,x){var t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t);}
+var GOLDEN=2.399963229728653;
+var labels=[],stars=[],W=0,H=0,horizonH=0;
+function build(){
+  var rand=rng(20261228);
+  var order=MODULES.map(function(_,i){return i;});
+  for(var i=order.length-1;i>0;i--){var j=(rand()*(i+1))|0,t=order[i];order[i]=order[j];order[j]=t;}
+  labels=order.map(function(mi,i){
+    var layer=i%3,k=(i/3)|0; /* 同层内按序纵向拉开，避免挤成一团 */
+    var frac=layer===0?0.02+(k/6)*0.20+(rand()-0.5)*0.03
+      :layer===1?0.50+(k/5)*0.30+(rand()-0.5)*0.03
+      :((k%2)?0.92:0.08)+(rand()-0.5)*0.04;
+    return{label:MODULES[mi],c:COLORS[mi%4],layer:layer,idx:i,
+      u:(i+0.5)/19+(rand()-0.5)*0.006,
+      frac:frac,
+      th:i*GOLDEN+0.9,ph:rand()*6.283,ax:0,ay:0,z:0,near:0,dy:0,tw0:-1e9};
+  });
+  stars=[];
+  for(var s=0;s<105;s++)stars.push({lake:false,u:((s%21)+0.15+rand()*0.7)/21,frac:(((s/21)|0)+0.15+rand()*0.7)/5,th:rand()*6.283,ph:rand()*6.283,r:0.6+rand()*1.0,ax:0,ay:0});
+  for(var s2=0;s2<45;s2++)stars.push({lake:true,u:((s2%15)+0.15+rand()*0.7)/15,frac:(((s2/15)|0)+0.15+rand()*0.7)/3,th:rand()*6.283,ph:rand()*6.283,r:0.6+rand()*0.9,ax:0,ay:0});
+  resize();
+}
+function anchorOf(o){
+  var top=H-horizonH,ry=top+ridgeY(o.u)/96*horizonH;
+  o.ax=9+o.u*(W-18);
+  if(o.layer===2){var ripple=top+84/96*horizonH+Math.sin(o.u*19)*2.2;o.ay=ripple+(o.frac-0.5)*Math.max(10,horizonH*0.22);}
+  else{o.ay=30+o.frac*Math.max(10,ry-48);}
+}
+function starAnchor(o){
+  var top=H-horizonH,ry=top+ridgeY(o.u)/96*horizonH;
+  o.ax=9+o.u*(W-18);
+  if(o.lake){var ripple=top+84/96*horizonH+Math.sin(o.u*19)*2.2;o.ay=ripple+(o.frac-0.5)*Math.max(10,horizonH*0.22);}
+  else{o.ay=24+o.frac*Math.max(10,ry-42);}
+}
+function resize(){
+  var r=cv.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);
+  if(!r.width)return;W=r.width;H=r.height;
+  horizonH=cv.parentElement.getBoundingClientRect().height;
+  cv.width=Math.round(W*d);cv.height=Math.round(H*d);
+  ctx.setTransform(d,0,0,d,0,0);
+  stars.forEach(starAnchor);labels.forEach(anchorOf);
+}
+window.addEventListener("resize",resize);
+var visible=true;
+if("IntersectionObserver" in window)new IntersectionObserver(function(e){visible=e[0].isIntersecting;}).observe(cv);
+var phi=0,vel=0,ty=0,vy=0,dragging=false,lx=0,ly=0,lastMove=0,lastT=0;
+var px=-999,py=-999,pointerActive=0,twNext=0,twPrev=[];
+function autoSpeed(){return reduced?0:-0.07;} /* phi 递减 = 斜轴顺时针缓慢自转 */
+vel=autoSpeed();
+function setPointer(e){var r=cv.getBoundingClientRect();px=e.clientX-r.left;py=e.clientY-r.top;pointerActive=1;}
+cv.addEventListener("pointerdown",function(e){dragging=true;lx=e.clientX;ly=e.clientY;lastMove=e.timeStamp;setPointer(e);try{cv.setPointerCapture(e.pointerId);}catch(_){}});
+cv.addEventListener("pointermove",function(e){
+  setPointer(e);
+  if(!dragging)return;
+  var dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;
+  var dt=Math.max(1,e.timeStamp-lastMove)/1000;lastMove=e.timeStamp;
+  phi+=dx*0.011; /* 左右跟手 */
+  vel=vel*0.6+clamp(dx*0.011/dt,-6,6)*0.4;
+  ty=clamp(ty+dy*0.45,-30,30); /* 上下跟手：上滑星光上移、下滑下移 */
+  vy=vy*0.6+clamp(dy*0.45/dt,-400,400)*0.4;
+});
+function endDrag(e){
+  if(!dragging)return;dragging=false;
+  if(e.timeStamp-lastMove>90){vel*=0.25;vy*=0.25;}
+  if(e.pointerType!=="mouse")pointerActive=0; /* 触摸松开，标签慢慢隐去；鼠标停留仍浮现，移出隐去 */
+}
+cv.addEventListener("pointerup",endDrag);cv.addEventListener("pointercancel",endDrag);
+cv.addEventListener("pointerleave",function(){pointerActive=0;});
+build();
+var drawOrder=[];
+function frame(t){
+  requestAnimationFrame(frame);
+  if(!W)return;
+  if(!lastT){lastT=t;return;}
+  var dt=Math.min(0.05,(t-lastT)/1000);lastT=t;if(dt<=0)return;
+  if(!visible)return; /* 离屏暂停，lastT 已更新，回屏不跳 */
+  if(!dragging){
+    vel+=(autoSpeed()-vel)*(1-Math.exp(-dt/0.9));phi+=vel*dt;
+    var acc=-90*ty-19*vy;vy+=acc*dt;ty+=vy*dt;
+    if(Math.abs(ty)<0.02&&Math.abs(vy)<0.5){ty=0;vy=0;}
+  }
+  ctx.clearRect(0,0,W,H);
+  var i,o,a,z,fade,alpha;
+  ctx.fillStyle="#bee3dd";
+  for(i=0;i<stars.length;i++){
+    o=stars[i];a=o.th+phi;z=Math.sin(a);
+    fade=smooth(-0.62,0.18,z);if(fade<=0.003)continue;
+    var tw=reduced?1:0.72+0.28*Math.sin(t*0.0016+o.ph);
+    alpha=((o.lake?0.10:0.13)+0.42*Math.max(0,z))*fade*tw;
+    ctx.globalAlpha=alpha;ctx.beginPath();
+    ctx.ellipse(o.ax+Math.cos(a)*7,o.ay+Math.cos(a)*2.6+ty,o.r*(o.lake?1.9:1),o.r,0,0,6.2832);ctx.fill();
+  }
+  labels.forEach(function(o){o.z=Math.sin(o.th+phi);});
+  if(!twNext)twNext=t+900;
+  if(reduced||pointerActive||dragging){twNext=Math.max(twNext,t+1200);} /* 拖动/停留浮现优先，闪烁让路 */
+  else if(t>=twNext){
+    var cand=labels.filter(function(o){return o.z>0.05&&twPrev.indexOf(o.idx)<0;});
+    for(var ci=cand.length-1;ci>0;ci--){var cj=(Math.random()*(ci+1))|0,ct=cand[ci];cand[ci]=cand[cj];cand[cj]=ct;}
+    var pick=cand.slice(0,Math.random()<0.5?2:3);
+    pick.forEach(function(o){o.tw0=t;});
+    twPrev=pick.map(function(o){return o.idx;});
+    twNext=t+3000; /* 约每 3 秒一批，随机不重复上一批 */
+  }
+  drawOrder=labels.slice().sort(function(m,n){return m.z-n.z;});
+  ctx.textAlign="center";var lastFont="",placed=[];
+  for(i=0;i<drawOrder.length;i++){
+    o=drawOrder[i];a=o.th+phi;z=o.z;
+    var x=clamp(o.ax+Math.cos(a)*9,26,W-26);
+    var y=Math.max(20,o.ay+Math.cos(a)*3.2+ty);
+    var dist=Math.hypot(x-px,y-py);
+    var target=(pointerActive||dragging)?smooth(105,35,dist):0;
+    o.near+=(target-o.near)*(1-Math.exp(-dt/0.25)); /* 浮现/隐去连续过渡，无跳跃 */
+    var twAge=(t-o.tw0)/2400,tw=(twAge>0&&twAge<1&&!reduced)?Math.sin(Math.PI*twAge):0;
+    tw=tw*tw*(3-2*tw); /* 闪烁包络连续淡入淡出，无跳跃 */
+    fade=Math.max(o.near,tw*0.9)*smooth(-0.48,0.32,z);
+    if(fade<=0.004)continue;
+    var sc=0.84+0.18*z,fs=Math.min(10,8+W/240)*sc;
+    var breathe=reduced?1:0.86+0.14*Math.sin(t*0.002+o.ph);
+    alpha=(0.30+0.70*smooth(-0.25,0.95,z))*fade*breathe*0.95;
+    var r=(2.2*sc+0.6)*(1+0.55*tw);
+    ctx.globalAlpha=alpha*0.16;ctx.fillStyle=o.c;
+    ctx.beginPath();ctx.arc(x,y,r*2.6,0,6.2832);ctx.fill();
+    ctx.globalAlpha=alpha;ctx.beginPath();ctx.arc(x,y,r,0,6.2832);ctx.fill();
+    var font=(Math.round(fs*2)/2)+"px 'Noto Sans SC',sans-serif";
+    if(font!==lastFont){ctx.font=font;lastFont=font;}
+    ctx.fillStyle="#f3f1ea";
+    ctx.globalAlpha=alpha*(0.45+0.55*smooth(-0.25,0.95,z));
+    var tw=o.label.length*fs,tyy=y-7*sc,want=0;
+    if(fade>0.06){ /* 浮现标签防重叠：与已放标签相撞时纵向错开，偏移平滑过渡不跳 */
+      for(var q=0;q<3;q++){
+        var hit=false;
+        for(var m=0;m<placed.length;m++){var b=placed[m];
+          if(Math.abs(x-b.x)<(tw+b.w)/2+4&&Math.abs(tyy+want-b.y)<fs+3){hit=true;break;}}
+        if(!hit)break;
+        want+=((o.idx%2)?1:-1)*(fs+4);
+        if(tyy+want<12)want=12-tyy;
+      }
+      placed.push({x:x,y:tyy+want,w:tw});
+    }
+    o.dy+=(want-o.dy)*(1-Math.exp(-dt/0.18));
+    ctx.fillText(o.label,x,tyy+o.dy);
+  }
+  ctx.globalAlpha=1;
+}
+requestAnimationFrame(frame);
 })();
 </script>
 </body>

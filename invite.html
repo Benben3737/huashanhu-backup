@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="邀请登录。站主先在 Authing 添加邮箱，受邀的人再到 Authing 登录。">
+  <meta name="description" content="邀请登录。站主先在 Authing 添加受邀邮箱，受邀的人用邮箱验证码或邮箱密码到 Authing 登录。">
   <title>邀请登录 · 化山湖</title>
   <link rel="icon" href="favicon.svg?v=n3-20261225" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/img/logo-square.png?v=n3-20261225">
@@ -28,7 +28,7 @@
   <div data-inert-root>
     <header class="site-header">
       <a class="brand" href="index.html" aria-label="化山湖，技能学习空间">
-        <img src="assets/img/mark.svg?v=n3-20261225" alt="" width="42" height="42">
+        <img src="assets/img/mark.svg?v=n3t-20261228" alt="" width="56" height="56">
         <span><strong data-copy="site.brand">化山湖</strong><small data-copy="site.tagline">技能学习空间</small></span>
       </a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="打开菜单"><span data-menu-label>菜单</span></button>
@@ -42,7 +42,7 @@
       <header class="page-head">
         <p class="kicker" data-copy="invite.01">账号</p>
         <h1 data-copy="invite.02">邀请登录</h1>
-        <p class="lede" data-copy="invite.03">这是邀请制。站主先在 Authing 的用户管理里添加你的邮箱，并关闭自行注册。能完成 Authing 登录，就表示这个邮箱已被邀请；不能完成，就还没有被邀请。邮箱和验证码只在 Authing 页面填写，密码不经过化山湖。</p>
+        <p class="lede" data-copy="invite.03">这是邀请制。站主先在 Authing 的用户管理里添加你的邮箱，并关闭自行注册。能完成 Authing 登录，就表示这个邮箱已被邀请；不能完成，就还没有被邀请。登录时优先用受邀邮箱收验证码，也可以用邮箱加密码。验证码框里虽然也能填手机号，但没有被站主预先添加的手机号可能无法完成登录。邮箱、验证码和密码只在 Authing 页面填写，密码不经过化山湖。</p>
       </header>
       <section class="quiet-card" data-account>
         <p data-account-session class="status-line" aria-live="polite">正在查看本次标签的登录状态。</p>
@@ -53,8 +53,8 @@
         <p data-account-status class="status-line" role="status" aria-live="polite">还没有跳转。连不上 Authing 时，不会显示登录成功。</p>
       </section>
       <section class="section">
-        <h2 data-copy="invite.06">验证邮件额度</h2>
-        <p data-copy="invite.07">Authing 免费用户池的每日验证邮件额度，要等账号完成实名认证后才会放开。实名认证还没有做，所以受邀的人现在也可能收不到验证码。本站不会假装邮件已经发出。</p>
+        <h2 data-copy="invite.06">收不到验证码怎么办</h2>
+        <p data-copy="invite.07">站主账号已完成实名认证，邮箱验证码可以正常发送。没收到时先看垃圾邮件箱，稍等一会儿再试；还是收不到，请联系站主确认受邀邮箱有没有填对。</p>
         <p data-copy="invite.08">登录不会上传本机草稿，也不会接通积分发放或课程公开发布。页面文件仍在公开仓库里。</p>
       </section>
     </main>
