@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>曲谱库 · 化山湖</title>
+<meta name="description" content="无版权曲谱文件夹：按室内乐、中提琴、小提琴、交响乐、奏鸣曲等分类，搜索、下载、上传，供个人学习交流。">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5f2;color:#1d2733;font:16px/1.7 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+a{color:#0b6e6e}.top{position:sticky;top:0;background:#f5f5f2;border-bottom:1px solid #e6ebef;padding:12px 18px;z-index:5}
+.wrap{max-width:1060px;margin:auto;padding:22px 18px 70px}h1{font-size:clamp(30px,6vw,44px);margin:.3em 0}
+.lead{color:#465664;font-size:18px}.small{color:#637381;font-size:14px}
+.folders{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin:22px 0}
+.folder{background:#fff;border:1px solid #e1e8ec;border-radius:16px;padding:18px;cursor:pointer;text-align:left;font:inherit;min-height:104px;transition:.15s}
+.folder:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(11,94,85,.12)}.folder.on{border-color:#0f766e;background:#eef7f4}
+.folder .ico{font-size:30px}.folder b{display:block;font-size:18px}.folder span{color:#637381;font-size:13px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}.bar input,.bar select{font:inherit;padding:11px 14px;border:1px solid #cfdadd;border-radius:999px;background:#fff;min-height:48px}
+.bar input{flex:1;min-width:220px}
+button.btn{background:linear-gradient(135deg,#0b5e55,#14a08e);color:#fff;border:0;border-radius:999px;padding:12px 22px;font:inherit;font-weight:700;cursor:pointer;min-height:48px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #e1e8ec;border-radius:18px;padding:18px}.card h3{margin:.2em 0;font-size:19px}
+.tag{display:inline-block;background:#e7f3f1;border-radius:999px;padding:2px 10px;font-size:13px;margin-right:6px}
+.dl{display:inline-block;margin-top:10px;background:#0b6e6e;color:#fff;text-decoration:none;border-radius:999px;padding:10px 20px;font-weight:700}
+.rank{background:#fff;border:1px solid #e1e8ec;border-radius:18px;padding:18px;margin:26px 0}.rank ol{margin:8px 0;padding-left:24px}
+.up{background:#fff;border:1px dashed #9fc6bd;border-radius:18px;padding:20px;margin:26px 0}.up label{display:block;margin:12px 0 4px;font-weight:600}
+.up input,.up select{width:100%;font:inherit;padding:11px;border:1px solid #cfdadd;border-radius:10px}
+footer{margin-top:50px;color:#637381;font-size:14px;border-top:1px solid #e6ebef;padding-top:16px}
+</style><link rel="stylesheet" href="assets/css/mobile.css?v=mobiledensity20270101">
+</head><body>
+<div class="top"><a href="community.html">← 返回社区技能模块</a> · <a href="course-music-theory.html">基础音乐理论</a></div>
+<main class="wrap">
+<p class="tag">音乐</p><p class="tag">个人学习交流</p>
+<h1>曲谱库</h1>
+<p class="lead">像桌面文件夹一样找谱：点分类文件夹，或搜作曲家、曲名、乐器。谱子供个人学习交流下载；你有无版权的谱，登录后也能传上来，下载次数会记在这里。</p>
+<div class="folders" id="folders"></div>
+<div class="bar">
+<input id="q" type="search" placeholder="搜索：维厄当、草原之歌、中提琴、奏鸣曲…">
+<select id="sort"><option value="name">按命名排序</option><option value="new">最新在前</option><option value="hot">下载最多</option><option value="title">按曲名</option></select>
+</div>
+<p class="small" id="count"></p>
+<div class="grid" id="grid"></div>
+<section class="rank"><h2>下载排行</h2><ol id="rank"></ol></section>
+<section class="up"><h2>上传一份谱</h2>
+<p class="small">请只上传无版权或你有权分享的谱子，注明作曲家与分类。PDF 不超过 50MB，登录后直传云存储。</p>
+<label>曲名<input id="u-title" placeholder="例：悲歌 Op.30"></label>
+<label>作曲家<input id="u-composer" placeholder="例：维厄当 Vieuxtemps"></label>
+<label>分类<select id="u-cat"></select></label>
+<label>关键词<input id="u-tags" placeholder="中提琴 钢琴伴奏 浪漫派"></label>
+<label>PDF 文件<input id="u-file" type="file" accept="application/pdf,.pdf"></label>
+<p><button class="btn" id="u-btn">上传到曲谱库</button></p>
+<p class="small" id="u-msg"></p></section>
+<footer>曲谱仅供个人学习交流，请尊重版权；如有权利人提出异议，站主会下架处理。</footer>
+</main>
+<script src="assets/js/auth-config.js"></script><script src="assets/js/authing.js"></script>
+<script src="assets/js/cloudbase-config.js"></script><script src="assets/js/cloudbase-api.js?v=scores20261231"></script>
+<script>
+var CATS=["全部","室内乐","中提琴","小提琴","大提琴","交响乐","奏鸣曲","协奏曲","练习曲","钢琴","声乐","其他"];
+var SEED=[
+{id:"seed-bruch-op85",name:"布鲁赫-浪漫曲-F大调-Op85-中提琴",title:"浪漫曲 Romanze",composer:"布鲁赫 Max Bruch",category:"中提琴",tags:"中提琴 钢琴 F大调 Op85",url:"scores/布鲁赫-浪漫曲-F大调-Op85-中提琴.pdf",size:1220000,pages:8,uploader:"站主",createdAt:1767225600000,downloads:0},
+{id:"seed-debussy-l137",name:"德彪西-长笛中提琴竖琴奏鸣曲-L137-室内乐",title:"长笛、中提琴与竖琴奏鸣曲",composer:"德彪西 Claude Debussy",category:"室内乐",tags:"长笛 中提琴 竖琴 L137 总谱",url:"scores/德彪西-长笛中提琴竖琴奏鸣曲-L137-室内乐.pdf",size:3315000,pages:40,uploader:"站主",createdAt:1767225600000,downloads:0},
+{id:"seed-debussy-l137-fl",name:"德彪西-长笛中提琴竖琴奏鸣曲-L137-室内乐-长笛分谱",title:"长笛、中提琴与竖琴奏鸣曲（长笛分谱）",composer:"德彪西 Claude Debussy",category:"室内乐",tags:"长笛 分谱 L137",url:"scores/德彪西-长笛中提琴竖琴奏鸣曲-L137-室内乐-长笛分谱.pdf",size:829000,pages:8,uploader:"站主",createdAt:1767225600000,downloads:0},
+{id:"seed-gardel",name:"加德尔-一步之遥-中提琴",title:"一步之遥 Por una Cabeza",composer:"加德尔 Carlos Gardel",category:"中提琴",tags:"中提琴 钢琴 探戈",url:"scores/加德尔-一步之遥-中提琴.pdf",size:121000,pages:5,uploader:"站主",createdAt:1767225600000,downloads:0},
+{id:"seed-martin",name:"马丁-拉丁组曲-室内乐",title:"拉丁组曲 Suite Latinesque",composer:"马丁 P. Martin",category:"室内乐",tags:"双中提琴 二重奏",url:"scores/马丁-拉丁组曲-室内乐.pdf",size:466000,pages:11,uploader:"站主",createdAt:1767225600000,downloads:0},
+{id:"seed-sevcik",name:"舍夫契克-实用弓法练习-Op3-练习曲",title:"为音乐表达而作的实用弓法练习 Op.3",composer:"舍夫契克 Otakar Ševčík",category:"练习曲",tags:"中提琴 弓法 基本功 Op3",url:"scores/舍夫契克-实用弓法练习-Op3-练习曲.pdf",size:8811000,pages:33,uploader:"站主",createdAt:1767225600000,downloads:0},
+{id:"seed-vivaldi-spring",name:"维瓦尔第-春-E大调-Op8No1-协奏曲-中提琴分谱",title:"春 La Primavera（中提琴分谱）",composer:"维瓦尔第 Antonio Vivaldi",category:"协奏曲",tags:"小提琴 弦乐 E大调 Op8 四季 中提琴分谱",url:"scores/维瓦尔第-春-E大调-Op8No1-协奏曲-中提琴分谱.pdf",size:559000,pages:17,uploader:"站主",createdAt:1767225600000,downloads:0},
+{id:"seed-vieuxtemps",name:"维厄当-悲歌-F大调-Op30-室内乐",title:"悲歌 Élégie Op.30",composer:"维厄当 H. Vieuxtemps",category:"室内乐",tags:"中提琴 大提琴 钢琴 F大调 Op30",url:"scores/vieuxtemps-elegie-f-op30-chamber.pdf",size:3220000,pages:13,uploader:"站主",createdAt:1767225600000,downloads:0},
+{id:"seed-hindemith",name:"欣德米特-中提琴奏鸣曲-Op11No4-奏鸣曲",title:"中提琴与钢琴奏鸣曲 Op.11 No.4",composer:"欣德米特 Paul Hindemith",category:"奏鸣曲",tags:"中提琴 钢琴 Op11",url:"scores/hindemith-viola-sonata-op11no4.pdf",size:3370000,pages:26,uploader:"站主",createdAt:1767225600000,downloads:0},
+{id:"seed-caoyuan",name:"佚名-草原之歌-中提琴",title:"草原之歌",composer:"佚名",category:"中提琴",tags:"中提琴 独奏 中国作品",url:"scores/佚名-草原之歌-中提琴.pdf",size:1460000,pages:3,uploader:"站主",createdAt:1767225600000,downloads:0}];
+var all=SEED.slice(),cat="全部";
+function esc(s){return String(s||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function fmt(n){return n>1048576?(n/1048576).toFixed(1)+" MB":Math.round(n/1024)+" KB"}
+function folders(){document.getElementById("folders").innerHTML=CATS.map(function(c){var n=c==="全部"?all.length:all.filter(function(s){return s.category===c}).length;
+return '<button class="folder'+(cat===c?" on":"")+'" data-cat="'+c+'"><span class="ico">📁</span><b>'+c+'</b><span>'+n+' 份谱</span></button>'}).join("");
+document.querySelectorAll(".folder").forEach(function(b){b.onclick=function(){cat=b.dataset.cat;render()}})}
+function render(){folders();var q=document.getElementById("q").value.trim().toLowerCase(),sort=document.getElementById("sort").value;
+var list=all.filter(function(s){return(cat==="全部"||s.category===cat)&&(!q||((s.name||"")+" "+s.title+" "+s.composer+" "+s.category+" "+s.tags).toLowerCase().includes(q))});
+if(sort==="hot")list.sort(function(a,b){return b.downloads-a.downloads});else if(sort==="title")list.sort(function(a,b){return a.title.localeCompare(b.title,"zh")});else if(sort==="new")list.sort(function(a,b){return b.createdAt-a.createdAt});else list.sort(function(a,b){return (a.name||a.title).localeCompare(b.name||b.title,"zh")});
+document.getElementById("count").textContent="当前显示 "+list.length+" 份谱"+(cat!=="全部"?" · 文件夹「"+cat+"」":"");
+document.getElementById("grid").innerHTML=list.length?list.map(function(s){
+return '<article class="card"><span class="tag">'+esc(s.category)+'</span><span class="tag">下载 '+s.downloads+' 次</span><h3>'+esc(s.title)+'</h3><p class="small">'+esc(s.name||s.composer)+'<br>'+esc(s.tags)+'<br>'+(s.pages?s.pages+" 页 · ":"")+fmt(s.size)+' · '+esc(s.uploader)+' 上传</p><a class="dl" href="'+esc(s.url)+'" download data-id="'+esc(s.id)+'">下载 PDF</a></article>'}).join(""):'<p>这个文件夹还没有谱，换个关键词，或上传第一份。</p>';
+document.querySelectorAll(".dl").forEach(function(a){a.onclick=function(){var s=all.find(function(x){return x.id===a.dataset.id});if(s){s.downloads++;setTimeout(render,300)}
+if(window.HuashanhuCloud)HuashanhuCloud.scoreDownload(a.dataset.id)}});
+var top=all.slice().sort(function(a,b){return b.downloads-a.downloads}).slice(0,10);
+document.getElementById("rank").innerHTML=top.map(function(s){return "<li>"+esc(s.title)+" — "+esc(s.composer)+"（下载 "+s.downloads+" 次）</li>"}).join("")}
+document.getElementById("q").oninput=render;document.getElementById("sort").onchange=render;
+document.getElementById("u-cat").innerHTML=CATS.slice(1).map(function(c){return "<option>"+c+"</option>"}).join("");
+if(window.HuashanhuCloud&&HuashanhuCloud.listScores)HuashanhuCloud.listScores().then(function(r){
+if(r.ok){var d=r.data;(d.scores||[]).forEach(function(s){if(!all.some(function(x){return x.id===s.id}))all.push(s)});
+SEED.forEach(function(s){if(d.counts&&d.counts[s.id]!=null)s.downloads=d.counts[s.id]})}render()}).catch(render);else render();
+document.getElementById("u-btn").onclick=async function(){var msg=document.getElementById("u-msg"),f=document.getElementById("u-file").files[0];
+var title=document.getElementById("u-title").value.trim();
+if(!title||!f){msg.textContent="曲名和 PDF 文件都要有。";return}
+if(f.size>50*1024*1024){msg.textContent="PDF 超过 50MB，没有上传。";return}
+msg.textContent="正在上传…";
+try{var signed=await HuashanhuCloud.signUpload({name:f.name,mime:"application/pdf",size:f.size});
+if(!signed.ok){msg.textContent=signed.message+"（未登录请先从右上角邀请登录）";return}
+var put=await fetch(signed.data.uploadUrl,{method:"PUT",headers:{"Content-Type":"application/pdf"},body:f});
+if(!put.ok){msg.textContent="文件直传失败（"+put.status+"），再试一次。";return}
+var r=await HuashanhuCloud.addScore({title:title,composer:document.getElementById("u-composer").value.trim(),
+category:document.getElementById("u-cat").value,tags:document.getElementById("u-tags").value.trim(),
+url:signed.data.mediaFile.url,size:f.size});
+if(r.ok){msg.textContent="上传成功，已进曲谱库。";all.unshift({id:r.data.id,title:title,composer:document.getElementById("u-composer").value,category:document.getElementById("u-cat").value,tags:document.getElementById("u-tags").value,url:signed.data.mediaFile.url,size:f.size,pages:0,uploader:"我",createdAt:Date.now(),downloads:0});render()}
+else msg.textContent=r.message}catch(e){msg.textContent="上传没完成："+e.message}};
+</script></body></html>
