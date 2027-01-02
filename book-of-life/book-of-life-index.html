@@ -412,6 +412,67 @@ h1,h2,h3,.q,#ivQ{text-wrap:balance;line-break:strict}
 
 h1{font-family:"GuiluKai","GuiluSerif","Songti SC",serif}
 .lang-opts{display:flex;flex-wrap:wrap;gap:8px 14px;margin:6px 0 2px}.lang-opt{display:inline-flex;align-items:center;gap:6px;font-size:15px;cursor:pointer}.lang-opt input{width:18px;height:18px;accent-color:#c8a24a}
+/* 管理员图表与实时监控（2026-12-30）：功能页纯色克制，HIG间距/触控，动画只过渡真实值 */
+#adminStats .stats-table{width:100%;border-collapse:collapse}
+#adminStats .chart-card{background:rgba(240,232,218,.04);border:1px solid rgba(240,232,218,.10);border-radius:16px;padding:14px 16px;margin:12px 0}
+#adminStats .chart-card h4{margin:0 0 8px}
+#adminStats .seg{display:inline-flex;background:rgba(240,232,218,.08);border-radius:999px;padding:3px;gap:2px}
+#adminStats .seg button{border:none;background:transparent;color:inherit;min-height:36px;padding:6px 16px;border-radius:999px;cursor:pointer;font:inherit}
+#adminStats .seg button[aria-pressed="true"]{background:#c9a86a;color:#241c10;font-weight:700}
+#adminStats .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0}
+#adminStats .kpi{background:rgba(240,232,218,.04);border:1px solid rgba(240,232,218,.10);border-radius:16px;padding:14px 16px}
+#adminStats .kpi .num{font-size:28px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
+#adminStats .prop-track{transition:none}
+#adminStats .prop-fill{transition:width .65s cubic-bezier(.25,.1,.25,1)}
+#adminStats svg .draw{stroke-dasharray:1200;stroke-dashoffset:1200;animation:bolDraw 1s cubic-bezier(.25,.1,.25,1) forwards}
+#adminStats svg .area{opacity:0;animation:bolFade .8s ease .25s forwards}
+@keyframes bolDraw{to{stroke-dashoffset:0}}@keyframes bolFade{to{opacity:.16}}
+.recharge-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:12px 0}.recharge-card{display:block;text-decoration:none;color:inherit;background:rgba(240,232,218,.04);border:1px solid rgba(240,232,218,.12);border-radius:16px;padding:14px 16px;min-height:44px;transition:border-color .25s,transform .25s}.recharge-card:active{transform:scale(.98)}.recharge-card b{display:block;margin-bottom:4px}.recharge-card .go{color:#e8b36a;font-weight:700}@media(max-width:640px){.recharge-grid{grid-template-columns:1fr}}
+.mon-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:12px 0}
+.mon-card{background:rgba(240,232,218,.04);border:1px solid rgba(240,232,218,.10);border-radius:16px;padding:14px 16px}
+.mon-big{font-size:24px;font-weight:700;line-height:1.3;font-variant-numeric:tabular-nums}
+.mon-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;background:#8fb996}
+.mon-dot.bad{background:#d96a5a}
+.mon-bar{height:10px;border-radius:5px;background:rgba(240,232,218,.10);overflow:hidden;margin:8px 0}
+.mon-bar span{display:block;height:100%;border-radius:5px;background:#8fb996;transition:width .65s cubic-bezier(.25,.1,.25,1)}
+.mon-bar span.warn{background:#d9a84e}.mon-bar span.bad{background:#d96a5a}
+.mon-alert{border-radius:12px;padding:10px 14px;margin:8px 0}
+.mon-alert.ok{background:rgba(143,185,150,.14)}.mon-alert.yellow{background:rgba(217,168,78,.20)}.mon-alert.red{background:rgba(217,106,90,.24)}
+@media(max-width:640px){.mon-grid{grid-template-columns:1fr}#adminStats .kpi-grid{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){#adminStats svg .draw,#adminStats svg .area{animation:none;stroke-dashoffset:0;opacity:.16}
+#adminStats .prop-fill,.mon-bar span{transition:none}}
+
+.tech-fold{border:1px solid rgba(240,232,218,.12);border-radius:16px;background:rgba(240,232,218,.03);padding:6px 16px 14px;margin:14px 0}
+.tech-fold>summary{min-height:48px;display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:700;font-size:18px;list-style:none}
+.tech-fold>summary::-webkit-details-marker{display:none}
+.tech-fold>summary::after{content:"展开";margin-left:auto;font-size:14px;font-weight:600;color:#c9a86a;border:1px solid rgba(201,168,106,.45);border-radius:999px;padding:6px 14px;white-space:nowrap}
+.tech-fold[open]>summary::after{content:"折叠"}
+.tech-fold .fold-sub{font-weight:400;font-size:14px;color:#b0a492}
+.tech-fold.inner{margin:10px 0;padding:2px 14px 12px}.tech-fold.inner>summary{font-size:16px;min-height:44px}
+@media(max-width:640px){.tech-fold{padding:4px 12px 12px}.tech-fold .fold-sub{display:none}}
+.rooms-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0 4px}
+.rooms-head h3{margin:0}
+.rooms-toggle{margin-left:auto;min-height:44px}
+.rooms-tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:8px 0 12px}
+.rooms-tools input{flex:1 1 220px;min-height:44px}
+.rooms-count{font-variant-numeric:tabular-nums}
+.rooms-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(152px,1fr));gap:12px;margin:0 0 16px}
+.room-tile{background:rgba(240,232,218,.04);border:1px solid rgba(240,232,218,.12);border-radius:16px;padding:14px;cursor:pointer;transition:border-color .25s,transform .25s,background .25s;text-align:left;color:inherit;font:inherit;width:100%}
+.room-tile:hover{border-color:rgba(232,179,106,.65);transform:translateY(-2px);background:rgba(240,232,218,.07)}
+.room-tile:active{transform:scale(.98)}
+.room-tile:focus-visible{outline:2px solid #e8b36a;outline-offset:2px}
+.room-tile[aria-expanded="true"]{border-color:#e8b36a;background:rgba(232,179,106,.08)}
+.room-avatar{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:700;background:rgba(143,185,150,.18);color:#cfe3d2;margin-bottom:10px}
+.room-name{font-weight:700;font-size:17px;line-height:1.35;overflow-wrap:anywhere}
+.room-meta{margin-top:4px;line-height:1.5}
+.room-badge{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;border:1px solid rgba(240,232,218,.25)}
+.room-badge.paid{border-color:rgba(143,185,150,.7);color:#b7d8bc}
+.room-bar{height:6px;border-radius:3px;background:rgba(240,232,218,.12);overflow:hidden;margin:10px 0 4px}
+.room-bar span{display:block;height:100%;background:#c9a86a;border-radius:3px}
+.room-detail{grid-column:1/-1;background:rgba(240,232,218,.05);border:1px solid rgba(232,179,106,.45);border-radius:16px;padding:16px 18px}
+.room-detail h4{margin:0 0 8px;font-size:19px}
+@media(max-width:640px){.rooms-grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}.room-tile{padding:12px}.room-avatar{width:34px;height:34px;font-size:16px}}
+@media(prefers-reduced-motion:reduce){.room-tile{transition:none}.room-tile:hover{transform:none}}
 </style></head><body data-page="tell" translate="no" class="notranslate">
 <script>/* 入口模式先定好：带 who=正式讲述人页，?admin=管理页，无参=试用完整体验 */
 (function(){try{history.scrollRestoration='manual'}catch(e){}var q=new URLSearchParams(location.search);
@@ -555,6 +616,7 @@ h1{font-family:"GuiluKai","GuiluSerif","Songti SC",serif}
 <section id="account" class="page">
  <div class="card" id="acctCard"><h2>账号与充值</h2>
   <p class="small" id="acctQuota" aria-live="polite">正在读取额度……</p>
+  <p class="small" id="acctExpiry" aria-live="polite" style="display:none"></p>
   <div class="quota-row" id="baseQuotaRow">
    <div class="quota-head"><b>基础功能额度</b><span class="quota-pct" id="baseQuotaPct">100%</span></div>
    <div class="quota-bar" role="progressbar" aria-label="基础功能额度剩余，含共有额度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" id="baseQuotaWrap"><i class="q-excl-base" id="baseExclBar" style="width:70%"></i><i class="q-shared" id="baseSharedBar" style="width:30%"></i></div>
@@ -587,8 +649,8 @@ h1{font-family:"GuiluKai","GuiluSerif","Songti SC",serif}
    <span class="small" id="shareCardState" aria-live="polite"></span></div>
   <div class="tier-cols">
   <div class="entry"><b>一档 · 基础版</b><span class="small"><span class="sem">限时开放</span> · <span class="sem">录音访谈、AI整理初稿、传记生成、书籍导出</span><span class="sem">（不包含AI访谈助手与精准转写校对）</span></span><span class="small"><span class="sem">基础功能 1.5 小时/周</span> · <span class="sem">限创建 1 个身份卡，为一人写传记，</span><span class="sem">原稿文字永久保留，原声保存三个月，</span><span class="sem">家人可在此期间导出。</span></span><span class="small"><a class="special-link" href="#specialFamily" onclick="event.preventDefault();var e=document.getElementById('specialFamily');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})"><em>特殊家庭*</em></a><span class="sem">可私信创始人</span></span></div>
-  <div class="entry"><b>二档 · 家庭畅谈版</b><span class="small"><span class="sem">89 元/月，限时优惠 63 元/月</span> · <span class="sem">录音访谈、AI整理、传记生成、书籍导出、AI访谈助手全支持，</span><span class="sem">家人整理含精准转写校对。</span></span><span class="small"><span class="sem">基础功能 7 小时/周</span> · <span class="sem">AI访谈助手额度 400 万 token</span> · <span class="sem">支持 3 个身份卡，三本传记。</span><span class="sem">原稿文字永久保留，原声循环保存1年，</span><span class="sem">家人可在此期间任意导出。</span></span><span class="small"><span class="sem">包年额外含编辑部真人校对修订传记 ×1（经知情同意）、AI人生短片 ×1</span></span></div>
-  <div class="entry"><b>三档 · 归麓藏书版</b><span class="small"><span class="sem">299 元/月，限时特惠 279 元/月</span> · <span class="sem">录音访谈、AI整理、传记生成、书籍导出、AI访谈助手全支持且不限额度，</span><span class="sem">家人整理含精准转写校对。</span></span><span class="small"><span class="sem">基础功能不限额度</span> · <span class="sem">AI访谈助手额度 2000 万 token</span> · <span class="sem">身份卡不限制数量，传记不限数量</span> · <span class="sem">方言识别额度不限。</span><span class="sem">原稿文字永久保留，原声永久保存。</span></span><span class="small"><span class="sem">包年额外含编辑部真人校对修订传记 ×1（经知情同意）、AI人生短片 ×2、</span><span class="sem">归麓实体传记 ×1、归麓实体相册 ×1</span></span></div>
+  <div class="entry"><b>二档 · 家庭畅谈版</b><span class="small"><span class="sem">89 元/月，限时优惠 63 元/月</span> · <span class="sem">录音访谈、AI整理、传记生成、书籍导出、AI访谈助手全支持，</span><span class="sem">家人整理含精准转写校对。</span></span><span class="small"><span class="sem">基础功能 7 小时/周</span> · <span class="sem">AI访谈助手额度 400 万 token</span> · <span class="sem">支持 3 个身份卡，三本传记。</span><span class="sem">原稿文字永久保留，原声循环保存1年，</span><span class="sem">家人可在此期间任意导出。</span></span><span class="small"><span class="sem">包年 756 元/年（限时月价 63 元 × 12），额外含编辑部真人校对修订传记 ×1（经知情同意）、AI人生短片 ×1</span></span></div>
+  <div class="entry"><b>三档 · 归麓藏书版</b><span class="small"><span class="sem">299 元/月，限时特惠 279 元/月</span> · <span class="sem">录音访谈、AI整理、传记生成、书籍导出、AI访谈助手全支持且不限额度，</span><span class="sem">家人整理含精准转写校对。</span></span><span class="small"><span class="sem">基础功能不限额度</span> · <span class="sem">AI访谈助手额度 2000 万 token</span> · <span class="sem">身份卡不限制数量，传记不限数量</span> · <span class="sem">方言识别额度不限。</span><span class="sem">原稿文字永久保留，原声永久保存。</span></span><span class="small"><span class="sem">包年 3348 元/年（限时月价 279 元 × 12），额外含编辑部真人校对修订传记 ×1（经知情同意）、AI人生短片 ×2、</span><span class="sem">归麓实体传记 ×1、归麓实体相册 ×1</span></span></div>
   </div>
   <div class="entry"><b>AI助手访谈</b><span class="small"><span class="sem">测试功能</span> · <span class="sem">基础版免费体验 5000 token</span> · <span class="sem">家庭畅谈版和归麓藏书版分别含 400 万 token 额度与 2000 万 token/月，提升访谈体验</span></span></div>
   <div class="entry"><b>方言加购包 10 元/月：</b><span class="small"><span class="sem">为讲述方言的长辈准备。</span><span class="sem">开通后，</span><span class="sem">上海话、天津话、闽南话、粤语、四川话、西北话等方言讲述，</span><span class="sem">可走方言精准转写，</span><span class="sem">家人整理时逐字校对更准确。</span><span class="sem">普通话讲述无需开通，</span><span class="sem">家庭畅谈版已包含普通话识别。</span></span></div>
@@ -601,14 +663,14 @@ h1{font-family:"GuiluKai","GuiluSerif","Songti SC",serif}
   <h3>随便聊聊</h3><p class="small"><span class="sem">点「开始讲」，</span><span class="sem">AI助手访谈会打招呼、聆听并顺着您的话追问。</span><span class="sem">不想用AI聊天时，</span><span class="sem">勾掉开始讲上方的「使用AI助手访谈」小方块，</span><span class="sem">就只纯录音讲述，</span><span class="sem">之后照常转文字、整理。</span></p>
   <h3>访谈模式</h3><p class="small"><span class="sem">每天一个话题，</span><span class="sem">默认纯录音打卡，</span><span class="sem">没有AI打扰；</span><span class="sem">也可以勾选「使用AI助手访谈」，</span><span class="sem">让小路围绕今日话题陪您聊。</span><span class="sem">家人可以提前帮着选话题、填身份卡，</span><span class="sem">老人点开只管讲。</span></p>
   <h3>讲完之后</h3><p class="small"><span class="sem">所有录音稿先到「家人整理」整理文字：</span><span class="sem">看整理稿、补身份卡和老照片，</span><span class="sem">确认后再到「成书」翻页、导出。</span></p>
-  <h3>基础版与家庭畅谈版</h3><p class="small"><span class="sem">一档基础版限时开放：</span><span class="sem">录音访谈、AI整理初稿、传记生成、书籍导出，</span><span class="sem">AI访谈语义稿直接AI整理成初稿、录音保留，</span><span class="sem">不提供精准转写校对，</span><span class="sem">基础功能 1.5 小时/周，</span><span class="sem">限创建 1 个身份卡，</span><span class="sem">不包含 AI访谈助手。</span><span class="sem">二档家庭畅谈版 89 元/月、限时优惠 63 元/月：</span><span class="sem">基础功能 7 小时/周，</span><span class="sem">AI访谈助手额度 400 万 token，</span><span class="sem">支持 3 个身份卡、三本传记，</span><span class="sem">家人整理可做精准转写校对；</span><span class="sem">包年额外含编辑部真人校对修订传记 ×1 与 AI人生短片 ×1。</span><span class="sem">讲述中AI额度用尽会自动切回纯录音继续录并弹窗明示，基础功能照常。</span><span class="sem">三档归麓藏书版 299 元/月、限时特惠 279 元/月：</span><span class="sem">基础功能不限额度，</span><span class="sem">AI访谈助手额度 2000 万 token，</span><span class="sem">身份卡与传记不限数量，</span><span class="sem">家人整理可做精准转写校对；</span><span class="sem">包年额外含校对 ×1、AI人生短片 ×2、实体传记 ×1 与实体相册 ×1。</span></p>
+  <h3>基础版与家庭畅谈版</h3><p class="small"><span class="sem">一档基础版限时开放：</span><span class="sem">录音访谈、AI整理初稿、传记生成、书籍导出，</span><span class="sem">AI访谈语义稿直接AI整理成初稿、录音保留，</span><span class="sem">不提供精准转写校对，</span><span class="sem">基础功能 1.5 小时/周，</span><span class="sem">限创建 1 个身份卡，</span><span class="sem">不包含 AI访谈助手。</span><span class="sem">二档家庭畅谈版 89 元/月、限时优惠 63 元/月：</span><span class="sem">基础功能 7 小时/周，</span><span class="sem">AI访谈助手额度 400 万 token，</span><span class="sem">支持 3 个身份卡、三本传记，</span><span class="sem">家人整理可做精准转写校对；</span><span class="sem">包年 756 元/年（限时月价 63 元 × 12），额外含编辑部真人校对修订传记 ×1 与 AI人生短片 ×1。</span><span class="sem">讲述中AI额度用尽会自动切回纯录音继续录并弹窗明示，基础功能照常。</span><span class="sem">三档归麓藏书版 299 元/月、限时特惠 279 元/月：</span><span class="sem">基础功能不限额度，</span><span class="sem">AI访谈助手额度 2000 万 token，</span><span class="sem">身份卡与传记不限数量，</span><span class="sem">家人整理可做精准转写校对；</span><span class="sem">包年 3348 元/年（限时月价 279 元 × 12），额外含校对 ×1、AI人生短片 ×2、实体传记 ×1 与实体相册 ×1。</span></p>
   <h3>AI语音介绍</h3><p class="small"><span class="sem">AI助手访谈使用火山引擎豆包端到端实时语音大模型（与豆包同源，</span><span class="sem">内测中）；</span><span class="sem">转文字普通话走阿里云 Paraformer、</span><span class="sem">方言走火山豆包录音文件识别 2.0，</span><span class="sem">身份卡热词参与识别；</span><span class="sem">整理成稿由 DeepSeek 按口述史规矩完成，</span><span class="sem">方言语序、错别字与段落布局一并处理，</span><span class="sem">文字永久保留，</span><span class="sem">基础版原声保存三个月、</span><span class="sem">家庭畅谈版循环保存一年、</span><span class="sem">归麓藏书版永久保存，</span><span class="sem">家人可在此期间导出。</span></p>
  </div>
- <div class="card" id="inviteCard"><h2>邀请码开通</h2>
-  <p class="small"><span class="sem">填邀请码，</span><span class="sem">开通正式版专属页面和AI助手访谈额度。</span></p>
+ <div class="card" id="inviteCard"><h2>邀请码进入账号</h2>
+   <p class="small"><span class="sem">邀请码就是您的唯一账号。</span><span class="sem">第一次填是开通，</span><span class="sem">以后任意手机填同一个邀请码，</span><span class="sem">都进入同一个账号，</span><span class="sem">录音和文字都在云端，</span><span class="sem">不靠原来那台手机。</span><span class="sem">请把邀请码当密码保管，</span><span class="sem">不要发给外人。</span></p>
   <label for="invCode">邀请码<input id="invCode" placeholder="填邀请码"></label>
-  <label for="invName">讲述人姓名<input id="invName" placeholder="例如：王奶奶"></label>
-  <div class="row"><button class="btn big primary" id="invRedeem">凭邀请码开通</button></div>
+  <label for="invName">讲述人姓名（第一次开通时填，以后进入可不填）<input id="invName" placeholder="例如：王奶奶"></label>
+  <div class="row"><button class="btn big primary" id="invRedeem">凭邀请码进入账号</button></div>
   <p class="small" id="invState" aria-live="polite"></p>
  </div>
  <div class="card" id="customerServiceAccount">
@@ -621,7 +683,9 @@ h1{font-family:"GuiluKai","GuiluSerif","Songti SC",serif}
  <div class="card" id="adminCard" style="display:none"><h2>管理</h2>
   <p class="small" id="adminState" aria-live="polite"></p>
   <div id="adminPanel" style="display:none">
-   <h3>数据量表</h3><div id="adminStats"><p class="small">正在聚合……</p></div>
+   <details class="tech-fold" id="techStatsFold"><summary>技术用量统计 <span class="fold-sub">数据量表 · 实时监控 · 模型成本 · 余额</span></summary>
+   <p class="small">口径分清：到访、开始讲、转写、整理、AI访谈分钟是站内真实用量事件；成本是实际用量乘单价的估算，免费额度先抵扣；火山与阿里余额是只读接口实时数；资源点是估算，真实账单以各控制台为准。</p>
+   <h3>数据量表</h3><div id="adminStats"><p class="small">正在聚合……</p></div><div id="adminMonitor"><h3>实时监控</h3><p class="small">正在拉取真实探针……</p></div></details>
    <h3>给账号续额度</h3>
    <p class="small">填已兑换的邀请码、身份码，或唯一姓名。基础额度、AI访谈额度、方言额度分开增减；正数增加、负数减少。改完账号那边同步显示增减记录。</p>
    <label for="quotaTarget">账号（邀请码 / 身份码 / 姓名）<input id="quotaTarget" placeholder="例如：邀请码，或王奶奶"></label>
@@ -634,13 +698,18 @@ h1{font-family:"GuiluKai","GuiluSerif","Songti SC",serif}
    <label class="ai-toggle" for="quotaDialectOn" style="justify-content:flex-start;margin:8px 0"><input type="checkbox" id="quotaDialectOn">开通方言识别（选方言额度时生效；取消勾选为关闭）</label>
    <div class="row"><button class="btn primary" id="adminQuotaAdjust">确认增减额度</button></div>
    <p class="small" id="quotaState" aria-live="polite"></p>
-   <h3>讲述人隔间</h3><div id="adminRooms"></div>
+   <div class="rooms-head"><h3>讲述人隔间</h3><span class="small rooms-count" id="adminRoomsCount"></span><button class="btn rooms-toggle" id="adminRoomsToggle" type="button" aria-expanded="true" aria-controls="adminRoomsBody">折叠</button></div>
+   <div id="adminRoomsBody">
+    <div class="rooms-tools"><input id="adminRoomsSearch" type="search" placeholder="搜索姓名或身份码" aria-label="搜索讲述人姓名或身份码"><span class="small" id="adminRoomsShown" aria-live="polite"></span></div>
+    <div id="adminRooms"></div>
+   </div>
    <label for="newRoomName">新讲述人姓名<input id="newRoomName" placeholder="例如：奶奶"></label>
    <label for="inviteNote">邀请码备注（发给谁）<input id="inviteNote" placeholder="例如：张三家，2026-12-23 发出"></label>
    <label for="inviteTier">邀请码额度<select id="inviteTier">
     <option value="chat">二档 · 家庭畅谈版 89 元/月（限时 63 元/月）· 基础 7 小时/周 · AI 400 万 token · 3 身份卡</option>
-    <option value="annual">二档 · 家庭畅谈版包年 · 基础 7 小时/周 · AI 400 万 token/月 · 3 身份卡 · 含真人校对×1 · AI人生短片×1</option>
-    <option value="book">三档 · 归麓藏书版 299 元/月（限时 279 元/月）· 基础不限 · AI 2000 万 token · 身份卡传记不限 · 包年校对短片各×5 · 实体传记×1</option></select></label>
+    <option value="annual">二档 · 家庭畅谈版包年 756 元/年 · 基础 7 小时/周 · AI 400 万 token/月 · 3 身份卡 · 含真人校对×1 · AI人生短片×1</option>
+    <option value="book">三档 · 归麓藏书版 299 元/月（限时 279 元/月）· 基础不限 · AI 2000 万 token · 身份卡传记不限 · 包年校对短片各×5 · 实体传记×1</option>
+     <option value="bookAnnual">三档 · 归麓藏书版包年 3348 元/年 · 基础不限 · AI 2000 万 token/月 · 身份卡传记不限 · 校对×1 · AI人生短片×2 · 实体传记×1 · 实体相册×1</option></select></label>
    <div class="row"><button class="btn" id="adminCreate">新增讲述人并生成链接</button>
    <button class="btn" id="adminInvite">生成邀请码</button></div>
    <h3>邀请码</h3><div id="adminInvites"></div>
@@ -671,8 +740,8 @@ h1{font-family:"GuiluKai","GuiluSerif","Songti SC",serif}
   <h3>基础功能与正式版</h3>
   <ul>
    <li><b>一档基础版</b>：限时开放，录音访谈、AI整理初稿、传记生成、书籍导出（不包含AI访谈助手与精准转写校对；AI访谈语义稿直接AI整理成初稿，录音保留），基础功能 1.5 小时/周，限创建 1 个身份卡。</li>
-   <li><b>二档家庭畅谈版</b>：89 元/月、限时优惠 63 元/月，基础功能 7 小时/周、AI访谈助手额度 400 万 token，支持 3 个身份卡与三本传记，家人整理含精准转写校对；包年额外含编辑部真人校对修订传记 ×1 与 AI人生短片 ×1。讲述中AI额度用完会自动切回纯录音继续录，并弹窗明示，基础功能照常。</li>
-   <li><b>三档归麓藏书版</b>：299 元/月、限时特惠 279 元/月，基础功能不限额度、AI访谈助手额度 2000 万 token，身份卡与传记不限数量，家人整理含精准转写校对；包年额外含校对 ×1、AI人生短片 ×2、实体传记 ×1 与实体相册 ×1（详见「账号与充值」）。</li>
+   <li><b>二档家庭畅谈版</b>：89 元/月、限时优惠 63 元/月，基础功能 7 小时/周、AI访谈助手额度 400 万 token，支持 3 个身份卡与三本传记，家人整理含精准转写校对；包年 756 元/年（限时月价 63 元 × 12），额外含编辑部真人校对修订传记 ×1 与 AI人生短片 ×1。讲述中AI额度用完会自动切回纯录音继续录，并弹窗明示，基础功能照常。</li>
+   <li><b>三档归麓藏书版</b>：299 元/月、限时特惠 279 元/月，基础功能不限额度、AI访谈助手额度 2000 万 token，身份卡与传记不限数量，家人整理含精准转写校对；包年 3348 元/年（限时月价 279 元 × 12），额外含校对 ×1、AI人生短片 ×2、实体传记 ×1 与实体相册 ×1（详见「账号与充值」）。</li>
   </ul>
  </div>
  <div class="card">
@@ -859,8 +928,9 @@ function collectState(){return{entries,photos,identity,pendingPeople,qi,followQ,
  book:{title:LS.getItem("bol-book-title")||"",name:LS.getItem("bol-cover-name")||"",
  photo:LS.getItem("bol-cover-photo")||"",profile:LS.getItem("bol-profile")||""}}}
 async function pushCloud(){if(!WHO||!cloudReady)return false;
- try{const j=await dataCall({action:"push",who:ROOM,state:collectState()});
+ try{const j=await dataCall({action:"push",who:ROOM,state:collectState(),adminWho:(typeof adminRtWho!=="undefined"&&adminRtWho)||undefined});
   if(j&&j.plan){plan=j.plan;renderPlan()}
+  if(j&&!j.ok&&j.code==="IDENTITY_CARD_LIMIT")toast(j.error);
   return !!(j&&j.ok)}catch(e){/* 离线：本地缓存兜底，下次打开再同步 */return false}}
 function applyState(st){if(!st)return;applyingCloud=true;
  entries=Array.isArray(st.entries)?st.entries:entries;
@@ -959,48 +1029,71 @@ function mergeLegacy(leg){ /* 来源数据（旧默认/试用）并入当前 who
  if(document.getElementById("family").classList.contains("on"))renderFamily();
  if(document.getElementById("book").classList.contains("on"))renderBook(true);
  renderPlan()}
+function showTrialRecovery(trial){ /* 迁移标记丢失时不自动串仓：本机确认后才合并到当前正式隔间 */
+ if(document.getElementById("trialRecovery"))return;
+ const n=(trial.entries||[]).length;
+ const bar=document.createElement("div");bar.id="trialRecovery";
+ bar.style.cssText="position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#173f35;color:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 12px 36px rgba(0,0,0,.28);font-size:15px;line-height:1.55";
+ bar.innerHTML="这台设备的基础版里还有 "+n+" 段讲述，还没有带进当前正式账号。<div style=\"margin-top:10px;display:flex;gap:10px;flex-wrap:wrap\"><button id=\"trialRecoveryGo\" style=\"border:0;border-radius:999px;padding:10px 16px;background:#f3c969;color:#173f35;font-weight:700\">找回并合并到当前账号</button><button id=\"trialRecoveryLater\" style=\"border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:10px 16px;background:transparent;color:#fff\">暂不</button></div>";
+ document.body.appendChild(bar);
+ document.getElementById("trialRecoveryLater").onclick=()=>bar.remove();
+ document.getElementById("trialRecoveryGo").onclick=async ev=>{ev.currentTarget.disabled=true;ev.currentTarget.textContent="正在找回…";
+  localStorage.setItem("bol-trial-migrate-to",WHO);bar.remove();await syncCloud()};}
+async function copyMigratedAudio(list,getLocal){ /* 条目先落云端，原声随后复制；失败保留来源，下次打开重试 */
+ let ok=true;
+ for(const e of list||[]){try{const b=await getLocal(e.id);
+   if(b){await putAudioLocal(e.id,b);await uploadAudio(e.id,b)}}catch(err){ok=false}}
+ return ok}
 async function syncCloud(){ /* 带 who 打开才同步：云端为准，本隔间本地独有条目并入不丢；
-   云端为空且本机有旧默认数据时，一次性迁移合并上传（成功落标记，不串隔间）；
-   解锁迁移标记指向本隔间时，本机试用数据一并合并上传，成功后清试用键 */
+   基础版迁移先把条目/身份卡推云端，再传长原声，避免传原声期间关页导致云端仍空；
+   解锁标记指向本隔间时自动迁；标记丢失只弹找回确认，绝不静默串仓 */
  if(!WHO)return;
  try{const j=await dataCall({action:"load",who:ROOM});
-  if(!j||!j.ok)return;
+  if(!j||!j.ok){toast("正式账号暂时连不上，基础版内容还留在这台设备，稍后刷新再找回。");return}
   if(j.plan)plan=j.plan;
   cloudReady=true;
   const cloud=j.state;
   const trialTo=localStorage.getItem("bol-trial-migrate-to")||"";
-  const trial=(trialTo===WHO)?readTrialState():null; /* 只迁到解锁的新隔间，永不串仓 */
+  const trialAny=readTrialState();
+  const trial=(trialTo===WHO)?trialAny:null;
+  if(trial)toast("正在把基础版存的内容带进正式账号，先存条目，再传原声…");
   if(stateMeaningful(cloud)){
    const cloudIds=new Set((Array.isArray(cloud.entries)?cloud.entries:[]).map(e=>e.id));
-   const localOnly=entries.filter(e=>!cloudIds.has(e.id)); /* 只并本隔间缓存 */
+   const localOnly=entries.filter(e=>!cloudIds.has(e.id));
    applyState(cloud);
    if(localOnly.length){entries=unionBy(localOnly,entries,e=>e.id).sort((a,b)=>(b.ts||0)-(a.ts||0));
     LS.setItem("bol-entries",JSON.stringify(entries));renderPlan()}
-   if(trial){mergeLegacy(trial);
-    for(const e of trial.entries||[]){const b=await getTrialAudioLocal(e.id);
-     if(b){await putAudioLocal(e.id,b);await uploadAudio(e.id,b)}}}
-   for(const e of entries){const b=await getAudioLocal(e.id);if(b)uploadAudio(e.id,b)}
-   if(await pushCloud()&&trial)clearTrialData((trial.entries||[]).map(e=>e.id));
+   if(trial)mergeLegacy(trial);
+   const pushed=await pushCloud();
+   if(trial&&pushed){
+    const audioOk=await copyMigratedAudio(trial.entries,getTrialAudioLocal);
+    if(audioOk){clearTrialData((trial.entries||[]).map(e=>e.id));toast("基础版内容已找回并合并到正式账号。")}
+    else toast("讲述条目已找回，原声还没传完；不要清浏览器数据，刷新后会继续。");
+   }else if(trial)toast("基础版内容还没存进云端，仍留在这台设备；请保持页面打开后刷新重试。");
+   await uploadMissingAudio(entries);
   }else{ /* 云端该隔间为空 */
    const marker=localStorage.getItem("bol-legacy-migrated-to")||"";
    const legacy=(!marker||marker===WHO)?readLegacyState():null;
    if(legacy||trial){
-    if(legacy){mergeLegacy(legacy);
-     for(const e of legacy.entries||[]){const b=await getLegacyAudioLocal(e.id);
-      if(b){await putAudioLocal(e.id,b);await uploadAudio(e.id,b)}}}
-    if(trial){mergeLegacy(trial);
-     for(const e of trial.entries||[]){const b=await getTrialAudioLocal(e.id);
-      if(b){await putAudioLocal(e.id,b);await uploadAudio(e.id,b)}}}
-    if(await pushCloud()){
+    if(legacy)mergeLegacy(legacy);
+    if(trial)mergeLegacy(trial);
+    const pushed=await pushCloud(); /* 先落条目，关页也不再是空隔间 */
+    if(pushed){
+     let audioOk=true;
+     if(legacy)audioOk=await copyMigratedAudio(legacy.entries,getLegacyAudioLocal)&&audioOk;
+     if(trial)audioOk=await copyMigratedAudio(trial.entries,getTrialAudioLocal)&&audioOk;
      if(legacy)localStorage.setItem("bol-legacy-migrated-to",WHO);
-     if(trial)clearTrialData((trial.entries||[]).map(e=>e.id));}
+     if(trial&&audioOk){clearTrialData((trial.entries||[]).map(e=>e.id));toast("基础版内容已找回并合并到正式账号。")}
+     else if(trial)toast("讲述条目已找回，原声还没传完；不要清浏览器数据，刷新后会继续。");
+    }else if(trial)toast("基础版内容还没存进云端，仍留在这台设备；请保持页面打开后刷新重试。");
    }else{
     await pushCloud();
-    for(const e of entries){const b=await getAudioLocal(e.id);if(b)uploadAudio(e.id,b)}
+    await uploadMissingAudio(entries);
+    if(trialAny)showTrialRecovery(trialAny); /* 已兑换但标记丢失/换入口进入时的找回路 */
    }
   }
   renderPlan();
- }catch(e){/* 云端不可达：本隔间本地缓存照常使用，试用迁移标记保留下次再迁 */}
+ }catch(e){toast("正式账号同步没完成，基础版内容仍留在这台设备；刷新后会重试。")}
  finally{familyLoaded=true;if(document.getElementById("family").classList.contains("on"))renderFamily()}}
 async function blobToB64(b){
  if(b&&b.arrayBuffer){const buf=new Uint8Array(await b.arrayBuffer());let bin="";
@@ -1008,8 +1101,21 @@ async function blobToB64(b){
   return btoa(bin)}
  return new Promise(res=>{const r=new FileReader();
   r.onload=()=>res(String(r.result).split(",")[1]||"");r.onerror=()=>res("");r.readAsDataURL(b)})}
-async function uploadAudio(id,b){if(!WHO)return;try{const b64=await blobToB64(b);
- await dataCall({action:"putAudio",who:ROOM,id,mime:b.type||"audio/webm",b64})}catch(e){}}
+async function uploadAudio(id,b){if(!WHO)return false;const b64=await blobToB64(b);
+ for(let i=0;i<3;i++){try{const j=await dataCall({action:"putAudio",who:ROOM,id,mime:b.type||"audio/webm",b64});
+  if(j&&j.ok){markAudioPending(id,false);return true}}catch(e){}
+  if(i<2)await new Promise(r=>setTimeout(r,1200*(i+1)))}
+ markAudioPending(id,true);return false}
+function audioPendingIds(){try{return JSON.parse(localStorage.getItem("bol-audio-pending@"+WHO)||"[]")}catch(e){return[]}}
+function markAudioPending(id,on){if(!WHO)return;try{const a=new Set(audioPendingIds());if(on)a.add(id);else a.delete(id);
+ localStorage.setItem("bol-audio-pending@"+WHO,JSON.stringify([...a]))}catch(e){}}
+async function uploadMissingAudio(list){ /* 云端为准：先查哪些段已上云，只补传缺的，不重复整本上传 */
+ if(!WHO||!list||!list.length)return true;const ids=[...new Set(list.flatMap(e=>[e.id,...(Array.isArray(e.audioIds)?e.audioIds:[])]).filter(Boolean))];
+ let missing=ids;try{const j=await dataCall({action:"audioStatus",who:ROOM,ids:ids.slice(0,200)});
+  if(j&&j.ok&&j.audio)missing=ids.filter(id=>!(j.audio[id]&&j.audio[id].exists))}catch(e){}
+ let ok=true;for(const id of missing){const b=await getAudioLocal(id);if(b){if(!await uploadAudio(id,b))ok=false}}
+ if(!ok)toast("有原声还没传上云端，已记下待补传；联网后刷新本页会自动补上，先不要清浏览器数据。");
+ return ok}
 
 const ORGANIZE_PROMPT=`你是一位口述史整理员兼传记编辑。把老人讲述的原始文字稿，整理成可以印进一本书的传记文字。原稿另行保存，你的任务是做出一份读得下去、又还是他本人在说话的整理稿。
 
@@ -1306,8 +1412,32 @@ showQ();
 showQ();
 function db(){return new Promise((res,rej)=>{const r=indexedDB.open("book-of-life",1);
  r.onupgradeneeded=()=>r.result.createObjectStore("audio");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
-async function putAudio(id,b){await putAudioLocal(id,b);if(WHO)uploadAudio(id,b) /* 试用原声只存本机，绝不上传 */}
+async function putAudio(id,b){await putAudioLocal(id,b);if(WHO){const ok=await uploadAudio(id,b);if(!ok)toast("这段原声还没传上云端，已记下待补传；联网后刷新会自动补上，先不要清浏览器数据。");return ok}return true /* 无邀请码基础版原声只存本机；凭邀请码账号原声以云端为准 */}
 async function putAudioLocal(id,b){const d=await db();return new Promise((res,rej)=>{const t=d.transaction("audio","readwrite");t.objectStore("audio").put(b,STORE_NS+":"+id);t.oncomplete=res;t.onerror=()=>rej(t.error)})}
+async function deleteAudioLocal(id){ /* 真删除本机原声（IndexedDB），不存在视为已删，失败抛错不假装 */ if(!STORE_NS)return;const d=await db();return new Promise((res,rej)=>{const t=d.transaction("audio","readwrite");t.objectStore("audio").delete(STORE_NS+":"+id);t.oncomplete=()=>res();t.onerror=()=>rej(t.error||new Error("本机原声删除失败"))})}
+async function deleteEntryTrue(e,btn){ /* 真删除一段讲述（2026-12-30）：文字+原声、本机+云端一起删，删后不能恢复 */
+ const ids=[...new Set([e.id,...(Array.isArray(e.audioIds)?e.audioIds:[])])];
+ const where=WHO?"这台设备和云端后台":"这台设备";
+ if(!confirm("删除这一段讲述？\n\n这一段的文字稿和原声录音会从"+where+"一起彻底删除，释放存储空间。\n删完不能恢复，家人也看不到听不到了。\n\n确定要删吗？"))return;
+ if(btn){btn.disabled=true;btn.textContent="正在删除…"}
+ try{
+  /* 先删本机原声：失败则整段保留、可重试，云端副本还在不丢讲述 */
+  for(const aid of ids)await deleteAudioLocal(aid);
+ }catch(err){
+  if(btn){btn.disabled=false;btn.textContent="删除这一段讲述"}
+  toast("本机原声没删成，这一段还保留着，没有删掉。可以再点一次删除重试。");return;
+ }
+ if(WHO){ /* 正式隔间：后端删云端条目+原声文档+云存储文件；试用只删本机 */
+  let j=null;
+  try{j=await dataCall({action:"deleteEntry",who:ROOM,entryId:e.id,audioIds:ids})}catch(err){}
+  if(!j||!j.ok){
+   if(btn){btn.disabled=false;btn.textContent="删除这一段讲述"}
+   toast("云端那份没删成（"+((j&&j.error)||"网络没通")+"），这一段在页面上还保留着。可以再点一次删除重试，删干净了会明确告诉您。");return;
+  }
+ }
+ entries=entries.filter(x=>x.id!==e.id);persist();renderFamily();
+ toast(WHO?"已彻底删除：这一段的文字和原声录音，本机和云端都删干净了，存储已释放。":"已彻底删除：这一段的文字和原声录音已从这台设备删干净，存储已释放。");
+}
 async function getAudioLocal(id){if(!STORE_NS)return null;const d=await db();return new Promise(res=>{const q=d.transaction("audio").objectStore("audio").get(STORE_NS+":"+id);q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null)})}
 async function getTrialAudioLocal(id){ /* 试用原声：trial: 前缀，仅解锁迁移时读 */
  const d=await db();return new Promise(res=>{const q=d.transaction("audio").objectStore("audio").get("trial:"+id);
@@ -1319,12 +1449,11 @@ async function getLegacyAudioLocal(id){ /* 旧默认隔间原声：无前缀键�
    const q2=d.transaction("audio").objectStore("audio").get(id);
    q2.onsuccess=()=>res(q2.result||null);q2.onerror=()=>res(null)};
   q.onerror=()=>res(null)})}
-async function getAudio(id){const local=await getAudioLocal(id);if(local)return local;
- if(!WHO)return null; /* 试用只读本机原声，绝不向云端取 */
- try{const j=await dataCall({action:"getAudio",who:ROOM,id});
-  if(j&&j.url){const r=await fetch(j.url);const b=await r.blob();putAudioLocal(id,b);return b}
-  if(j&&j.b64){const bin=atob(j.b64);const arr=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);const b=new Blob([arr],{type:j.mime||"audio/webm"});putAudioLocal(id,b);return b}}catch(e){}
- return null}
+async function getAudio(id){if(!WHO)return getAudioLocal(id); /* 无邀请码基础版只读本机 */
+ try{const j=await dataCall({action:"getAudio",who:ROOM,id}); /* 邀请码账号云端优先：任意手机调云端原声，本机只是缓存 */
+  if(j&&j.url){const r=await fetch(j.url);if(r.ok){const b=await r.blob();putAudioLocal(id,b).catch(()=>{});return b}}
+  if(j&&j.b64){const bin=atob(j.b64);const arr=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);const b=new Blob([arr],{type:j.mime||"audio/webm"});putAudioLocal(id,b).catch(()=>{});return b}}catch(e){}
+ return getAudioLocal(id)}
 /* ===== 讲述自动保存（2026-12-26）：录音每1秒一片，逐片落 IndexedDB + 元数据落 localStorage。
    切页不中断录音；关页面/刷新/切后台时最多丢最后一片（约1-2秒），下次打开自动恢复成条目。
    此前只有恢复函数、从未写过草稿，意外退出整段丢失——本次补齐写入端。 ===== */
@@ -1362,7 +1491,7 @@ let recTimer=null,recTick=null,recAutoStopped=false;
 function trialFull(){return false} /* 纯录音讲述不限条数 */
 $("recBtn").onclick=async()=>{
  if(rec&&rec.state==="recording"){rec.stop();return}
- if(!(await ensureIdentityCard({type:"start",run:()=>$("recBtn").click()})))return;
+ if(!(await ensureIdentityCard({type:"start",run:()=>$("recBtn").click()})))return;  if(!(await baseQuotaGate())){setRecState("本周期基础功能额度已用完，这次没有开始录音。已讲的原声和文字都保留着。");return}
  
  transcript="";chunks=[];recAutoStopped=false;
  try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}
@@ -1417,6 +1546,7 @@ async function autoOrganize(e){
    e.orgState="已 AI 整理好 ✓";
    bolTrack("organize",{provider:"deepseek",durSec:Math.round(e.durSec||0),chars:(e.transcript||"").length});
   }else{
+   bolTrack("organize_fail",{provider:"deepseek",durSec:Math.round(e.durSec||0)});
    const lr=localOrganize(e);if(lr){e.title=lr.title;e.organized=lr.organized;e.tags=lr.tags;if(!e.follow)e.follow=lr.follow}
    e.orgState="AI 整理没成功（"+(apiErr||"无返回")+"），已先用本地整理，可再点 AI整理重试";
   }
@@ -1446,7 +1576,7 @@ async function renderFamily(){
   ${waiting?"<div class='skel' aria-hidden='true'><i></i><i></i></div>":""}
   <div class="small">${e.title?"小标题："+e.title+"　":""}${e.tags?"标签："+e.tags:""}</div>
   <div class="small">${e.follow?"追问："+e.follow:""}</div>
-  <div class="row"><button class="btn act-reasr">${isFormalTier()?"转写校对（精准转写）":"精准转写校对（正式版）"}</button><button class="btn act-org">整理成传记文字</button><button class="btn act-save">保存文字稿修改</button>
+  <div class="row"><button class="btn act-reasr">${isFormalTier()?"转写校对（精准转写）":"重新转文字"}</button><button class="btn act-org">整理成传记文字</button><button class="btn act-save">保存文字稿修改</button>
   <button class="btn act-follow">追问设为访谈话题</button><button class="btn act-del">删除这一段讲述</button></div>`;
   d.querySelector(".ta-raw").value=e.transcript||"";
   d.querySelector(".ta-org").value=e.organized||"";
@@ -1460,15 +1590,15 @@ async function renderFamily(){
    if(changed&&raw.value.trim()){await autoOrganize(e)} /* 补稿即自动整理 */
    renderFamily()};
   d.querySelector(".act-reasr").onclick=async ev=>{const btn=ev.currentTarget;
-   if(!isFormalTier()){toast("精准转写校对为正式版功能。基础版AI访谈语义稿已可AI整理成初稿，录音保留，开通正式版后可在家人整理做转写校对。");return}
-   btn.disabled=true;btn.textContent="转写校对中…";
+   const precise=isFormalTier();
+   btn.disabled=true;btn.textContent=precise?"转写校对中…":"正在从云端原声转文字…";
    const st=d.querySelector(".org-state");if(st)st.textContent="正在重新转文字…";
    try{const ids=e.audioIds&&e.audioIds.length?e.audioIds:[e.id];let texts=[];
-    for(const aid of ids){const b=await getAudio(aid);if(b)texts.push(await transcribeBlob(b,0,"precise"))}
-    const t=texts.filter(Boolean).join("\n");if(!t)throw new Error("没找到原声或没转出文字");
+    for(const aid of ids){const b=await getAudio(aid);if(b)texts.push(await transcribeBlob(b,0,precise?"precise":"draft"))}
+    const t=texts.filter(Boolean).join("\n");if(!t)throw new Error(WHO?"云端和本机都没找到这段原声，或没转出文字":"没找到原声或没转出文字");
     e.transcript=t;raw.value=t;e.orgState="转文字好了 ✓ 正在 AI 整理…";persist();
     await autoOrganize(e);renderFamily()}
-   catch(err){btn.disabled=false;btn.textContent="转写校对（精准转写）";
+   catch(err){btn.disabled=false;btn.textContent=precise?"转写校对（精准转写）":"重新转文字";
     if(st)st.textContent="转文字失败："+(err.message||err);
     toast("转文字失败："+(err.message||err)+"。原声还在，可再点一次。")}};
   d.querySelector(".act-org").onclick=async ev=>{const btn=ev.currentTarget;
@@ -1485,7 +1615,7 @@ async function renderFamily(){
     if(st)st.textContent="整理失败："+(err.message||err);
     toast("AI 整理失败："+(err.message||err)+"。原稿已保存，可再点一次。")}};
   d.querySelector(".act-follow").onclick=()=>{if(e.follow){LS.setItem("bol-follow",e.follow);followQ=e.follow;mode="iv";showQ();toast("已设为访谈话题，去「讲故事」的访谈模式就能讲。")}};
-  d.querySelector(".act-del").onclick=()=>{if(confirm("删除这一段讲述？")){entries=entries.filter(x=>x.id!==e.id);persist();renderFamily()}};
+  d.querySelector(".act-del").onclick=ev=>deleteEntryTrue(e,ev.currentTarget);
   box.appendChild(d);}
  $("photos").innerHTML=photos.map(p=>`<div class="entry"><img class="ph" src="${p.data}" alt="${esc(p.note||"老照片")}"><div>${esc(p.note||"")}</div></div>`).join("");
 }
@@ -1672,13 +1802,14 @@ $("quotaClose").onclick=()=>closeModal("quotaModal");
 $("quotaModal").addEventListener("click",e=>{if(e.target===$("quotaModal"))closeModal("quotaModal")});
 async function redeemInvite(code,name,stateEl){
  if(!code){stateEl.textContent="先填邀请码。";return}
- stateEl.textContent="正在解锁……";
+ stateEl.textContent="正在核对邀请码……";
  try{const j=await dataCall({action:"redeem",code,name});
   if(j&&j.ok){ /* 试用数据迁移标记：新隔间打开时一次性合并上传，不丢失、不串仓 */
    if(!WHO&&readTrialState())localStorage.setItem("bol-trial-migrate-to",j.who);
-   stateEl.textContent="解锁好了，正在进入你的正式页面，试用录的几条会一起带过去……";
-   location.href=roomLink(j.who)}
-  else stateEl.textContent=(j&&j.error)||"解锁失败，检查邀请码。";
+   stateEl.textContent=j.already?"认出这个邀请码了，正在进入同一个账号，云端录音和文字都在……"
+    :"开通好了，正在进入你的账号，基础版录的几条会一起带过去……";
+   location.href=roomLink(j.who)+(j.collab?"&collab=1#/family":"")}
+  else stateEl.textContent=(j&&j.error)||"没认出这个邀请码，请检查后再填。";
  }catch(e){stateEl.textContent="网络不通，稍后再试。"}}
 $("invRedeem").onclick=async()=>{ /* 同一入口：长码先认管理员，认不出再当邀请码兑换 */
  const code=$("invCode").value.trim();
@@ -1708,9 +1839,11 @@ function svgLine(daily,key,color,label){
  const pts=vals.map((v,i)=>x(i).toFixed(1)+","+y(v).toFixed(1)).join(" ");
  const peakI=vals.indexOf(Math.max(...vals));
  const dots=vals.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="${i===peakI?4:2.5}" fill="${color}"><title>${daily[i].date} ${label} ${v}</title></circle>`).join("");
+ const area=`${P},${H-24} ${pts} ${W-P},${H-24}`;
  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="${label}波形">
   <line x1="${P}" y1="${H-24}" x2="${W-P}" y2="${H-24}" stroke="rgba(240,232,218,.18)"/>
-  <polyline points="${pts}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linejoin="round"/>${dots}
+  <polygon class="area" points="${area}" fill="${color}"/>
+  <polyline class="draw" points="${pts}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>${dots}
   <text x="${x(peakI)}" y="${Math.max(14,y(vals[peakI])-10)}" fill="${color}" font-size="13" text-anchor="middle">峰 ${vals[peakI]}</text>
   <text x="${P}" y="${H-6}" fill="#807464" font-size="11">${daily[0].date.slice(5)}</text>
   <text x="${W-P}" y="${H-6}" fill="#807464" font-size="11" text-anchor="end">${daily[daily.length-1].date.slice(5)}</text></svg>`}
@@ -1719,33 +1852,46 @@ function propBars(obj,total){
  if(!rows.length||!total)return '<p class="small">暂无数据。</p>';
  return rows.map(([k,v])=>`<div style="display:flex;align-items:center;gap:10px;margin:6px 0">
   <span style="width:110px" class="small">${esc(k)}</span>
-  <span style="flex:1;height:10px;border-radius:5px;background:rgba(240,232,218,.08);overflow:hidden"><span style="display:block;height:100%;width:${Math.round(v/total*100)}%;background:#c9a86a;border-radius:5px"></span></span>
+  <span style="flex:1;height:10px;border-radius:5px;background:rgba(240,232,218,.08);overflow:hidden"><span class="prop-fill" style="display:block;height:100%;width:0%;background:#c9a86a;border-radius:5px" data-w="${Math.round(v/total*100)}"></span></span>
   <span class="small">${v} · ${Math.round(v/total*100)}%</span></div>`).join("")}
+const adminFoldState={};
+function foldHtml(id,title,sub,inner){const open=adminFoldState[id]?" open":"";
+ return `<details class="tech-fold inner" data-fold="${id}"${open}><summary>${title} <span class="fold-sub">${sub}</span></summary>${inner}</details>`}
+function bindFolds(box){box.querySelectorAll("details[data-fold]").forEach(d=>{d.ontoggle=()=>{adminFoldState[d.dataset.fold]=d.open}})}
 async function renderAdminStats(){
  const box=$("adminStats");box.innerHTML='<p class="small">正在聚合量表……</p>';
  const j=await adminCall({action:"adminStats",days:adminStatsDays}).catch(()=>null);
  if(!j||!j.ok){box.innerHTML='<p class="small">量表没拉到，点刷新重试。</p>';return}
  const t=j.totals,d=j.daily,up=new Date(j.updatedAt).toLocaleTimeString("zh-CN",{hour12:false});
- const tierNames={basic:"基础版",chat:"家庭畅谈版",annual:"家庭畅谈包年",book:"归麓藏书版",full:"旧包月6小时",topup:"旧加时包"};
+ const tierNames={basic:"基础版",chat:"家庭畅谈版",annual:"家庭畅谈包年",book:"归麓藏书版",bookAnnual:"归麓藏书包年",full:"旧包月6小时",topup:"旧加时包"};
  const tierObj={};Object.entries(j.proportions.tierCount||{}).forEach(([k,v])=>tierObj[tierNames[k]||k]=v);
  const originObj={};(j.proportions.originTop||[]).forEach(o=>originObj[o.name]=o.count);
  box.innerHTML=`
  <div class="row" style="align-items:center;gap:8px">
-  ${[7,14,30].map(n=>`<button class="btn" data-stats-days="${n}" ${n===adminStatsDays?'style="border-color:#c9a86a;color:#e8cf9e"':""}>近${n}天</button>`).join("")}
+  <span class="seg" role="group" aria-label="统计天数">${[7,14,30].map(n=>`<button data-stats-days="${n}" aria-pressed="${n===adminStatsDays}">近${n}天</button>`).join("")}</span>
   <button class="btn" id="adminStatsRefresh">刷新量表</button>
-  <span class="small">更新于 ${up} · 访客埋点自12月24日接入，此前无访客数据</span></div>
+  <span class="small">更新于 ${up} · 每60秒自动刷新 · 来源：站内用量事件与隔间聚合 · 访客埋点自12月24日接入，此前无访客数据</span></div>
+ <div class="kpi-grid">
+  <div class="kpi"><div class="small">讲述人隔间</div><div class="num" data-kpi="rooms">0</div><div class="small">正式版 ${t.paid} · 近7天活跃 ${t.active7}</div></div>
+  <div class="kpi"><div class="small">近${j.days}天访客到访</div><div class="num" data-kpi="visits">0</div><div class="small">开始讲 ${t.starts} · 新增隔间 ${t.newRooms}</div></div>
+  <div class="kpi"><div class="small">讲述记录（累计）</div><div class="num" data-kpi="entries">0</div><div class="small">近${j.days}天新增 ${t.entries} 条</div></div>
+  <div class="kpi"><div class="small">原声+文字现存量</div><div class="num" data-kpi="mb">0</div><div class="small">MB · 平均每隔间 ${j.storage?j.storage.perRoomMB:0} MB</div></div>
+ </div>
  <table class="stats-table"><tr><th>总览</th><th>数量</th></tr>
   <tr><td>讲述人隔间 / 正式版</td><td>${t.rooms} / ${t.paid}</td></tr>
   <tr><td>近${j.days}天访客到访 / 开始讲 / 新增隔间</td><td>${t.visits} / ${t.starts} / ${t.newRooms}</td></tr>
   <tr><td>讲述记录（累计 / 近${j.days}天）</td><td>${t.totalEntries} / ${t.entries}</td></tr>
   <tr><td>近7天活跃隔间</td><td>${t.active7}</td></tr></table>
- <h4>来访波形（访客到访 · 独立访客）</h4>${svgLine(d,"visits","#c9a86a","到访")}${svgLine(d,"uniques","#8fb996","独立访客")}
- <h4>讲述波形（讲述条数 · 新增隔间）</h4>${svgLine(d,"entries","#d98a6a","讲述")}${svgLine(d,"newRooms","#9ab4d9","新增隔间")}
- <h4>AI访谈用量波形（分钟/天）</h4>${svgLine(d,"rtMin","#c9a86a","AI访谈分钟")}
- <h4>用户占比 · 档位</h4>${propBars(tierObj,t.rooms)}
- <h4>用户占比 · 年龄段（身份卡出生年聚合）</h4>${propBars(j.proportions.ageBand,t.rooms)}
- <h4>用户占比 · 籍贯/故乡（身份卡聚合，前8）</h4>${propBars(originObj,Math.max(1,(j.proportions.originTop||[]).reduce((a,o)=>a+o.count,0)))}
- <p class="small">身份卡填全（姓名+出生年+籍贯）${j.proportions.identityFull}/${t.rooms} · 有方言词表 ${j.proportions.dialectRooms}/${t.rooms}。管理员只看聚合占比，不看个人身份卡内容。</p>
+ ${foldHtml("trend","趋势波形","来访 · 讲述 · AI访谈分钟/天",`
+ <div class="chart-card"><h4>来访波形（访客到访 · 独立访客）</h4>${svgLine(d,"visits","#c9a86a","到访")}${svgLine(d,"uniques","#8fb996","独立访客")}</div>
+ <div class="chart-card"><h4>讲述波形（讲述条数 · 新增隔间）</h4>${svgLine(d,"entries","#d98a6a","讲述")}${svgLine(d,"newRooms","#9ab4d9","新增隔间")}</div>
+ <div class="chart-card"><h4>AI访谈用量波形（分钟/天）</h4>${svgLine(d,"rtMin","#c9a86a","AI访谈分钟")}</div>`)}
+ ${foldHtml("props","用户占比","档位 · 年龄段 · 籍贯，只看聚合",`
+ <h4>档位</h4>${propBars(tierObj,t.rooms)}
+ <h4>年龄段（身份卡出生年聚合）</h4>${propBars(j.proportions.ageBand,t.rooms)}
+ <h4>籍贯/故乡（身份卡聚合，前8）</h4>${propBars(originObj,Math.max(1,(j.proportions.originTop||[]).reduce((a,o)=>a+o.count,0)))}
+ <p class="small">身份卡填全（姓名+出生年+籍贯）${j.proportions.identityFull}/${t.rooms} · 有方言词表 ${j.proportions.dialectRooms}/${t.rooms}。管理员只看聚合占比，不看个人身份卡内容。</p>`)}
+ ${foldHtml("cost","成本与模型用量",`近${j.days}天 / 近7天 · 估算口径`,`
  <h4>成本与模型额度（近${j.days}天 / 近7天）</h4>
  <table class="stats-table"><tr><th>功能 → 模型</th><th>单价</th><th>近7天用量</th><th>近${j.days}天用量</th><th>估算成本（7天/${j.days}天）</th><th>波峰日</th></tr>
  ${j.models.map(m=>`<tr><td>${esc(m.func)}<br><span class="small">${esc(m.model)} · ${esc(m.note)}</span></td>
@@ -1758,9 +1904,67 @@ async function renderAdminStats(){
   <td colspan="2">现存量 ${j.storage.totalMB} MB（语音 ${j.storage.audioMB} MB + 文字 ${j.storage.textMB} MB）· 平均每隔间 ${j.storage.perRoomMB} MB</td>
   <td>约 ¥${j.storage.monthlyCost}/月</td>
   <td>存量计费</td></tr>`:""}</table>
- <p class="small">成本=实际用量×单价估算；免费额度（火山100万token、阿里每月10小时）先行抵扣，真实账单以各控制台为准，余额接入待办。转文字分工：基础普通话走阿里，正式/方言走火山；AI语音访谈走火山实时语音；整理走 DeepSeek。存储虽小也计入：语音+文字按现存量×¥0.10/GB/月估算（一人一天1小时×30天约430MB、约¥0.04/月），流量与备份另计，真实账单以腾讯云控制台为准。</p>`;
- box.querySelectorAll("[data-stats-days]").forEach(b=>b.onclick=()=>{adminStatsDays=+b.dataset.statsDays;renderAdminStats()});
- const rb=$("adminStatsRefresh");if(rb)rb.onclick=()=>renderAdminStats();}
+ <p class="small">成本=实际用量×单价估算；免费额度（火山100万token、阿里每月10小时）先行抵扣，真实账单以各控制台为准，余额接入待办。转文字分工：基础普通话走阿里，正式/方言走火山；AI语音访谈走火山实时语音；整理走 DeepSeek。存储虽小也计入：语音+文字按现存量×¥0.10/GB/月估算（一人一天1小时×30天约430MB、约¥0.04/月），流量与备份另计，真实账单以腾讯云控制台为准。</p>`)}`;
+ bindFolds(box);box.querySelectorAll("[data-stats-days]").forEach(b=>b.onclick=()=>{adminStatsDays=+b.dataset.statsDays;renderAdminStats()});
+ const rb=$("adminStatsRefresh");if(rb)rb.onclick=()=>renderAdminStats();
+ if(typeof countUp==="function"){countUp(box.querySelector('[data-kpi="rooms"]'),t.rooms,v=>Math.round(v).toString());
+  countUp(box.querySelector('[data-kpi="visits"]'),t.visits,v=>Math.round(v).toString());
+  countUp(box.querySelector('[data-kpi="entries"]'),t.totalEntries,v=>Math.round(v).toString());
+  countUp(box.querySelector('[data-kpi="mb"]'),j.storage?j.storage.totalMB:0,v=>(Math.round(v*100)/100).toString())}
+ requestAnimationFrame(()=>box.querySelectorAll(".prop-fill").forEach(el=>{el.style.width=el.dataset.w+"%"}));}
+
+/* ===== 管理员实时监控 + 图表动态（2026-12-30）：真实接口轮询，动画只在真实值之间过渡，不造假波动 ===== */
+let adminMonitorTimer=null;
+function countUp(el,to,fmt){if(!el)return;const from=parseFloat(el.dataset.v||"0")||0;el.dataset.v=to;
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches||from===to){el.textContent=fmt(to);return}
+ const t0=performance.now(),dur=650;const step=t=>{const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);
+  el.textContent=fmt(from+(to-from)*e);if(p<1&&el.isConnected)requestAnimationFrame(step)};requestAnimationFrame(step)}
+async function renderAdminMonitor(){
+ const box=$("adminMonitor");if(!box)return;
+ const j=await adminCall({action:"adminMonitor"}).catch(()=>null);
+ if(!j||!j.ok){box.innerHTML='<h3>实时监控</h3><p class="small">监控接口没拉到，点刷新重试。数据来源：中转健康探针、云函数探针、站内用量事件。</p><button class="btn" id="monRetry">刷新监控</button>';
+  const b=$("monRetry");if(b)b.onclick=renderAdminMonitor;return}
+ const up=new Date(j.updatedAt).toLocaleTimeString("zh-CN",{hour12:false});
+ const dot=ok=>`<span class="mon-dot ${ok?"ok":"bad"}" aria-hidden="true"></span>`;
+ const pct=j.points.estPct,barCls=pct>=95?"bad":pct>=80?"warn":"ok";
+ box.innerHTML=`<h3>实时监控</h3>
+ <p class="small">更新于 ${up} · 每60秒自动刷新真实接口 · 来源：中转/云函数健康探针 + 站内用量事件（bol_events）+ 存储聚合。接不通自动查的服务在下方明示手动核查，不编数字。</p>
+ ${j.alerts&&j.alerts.length?j.alerts.map(a=>`<p class="mon-alert ${a.level}">${esc(a.text)}</p>`).join(""):'<p class="mon-alert ok">当前无告警：探针正常，资源点估算未达80%阈值。</p>'}
+ <div class="mon-grid">
+  <div class="mon-card"><div class="small">实时语音中转（小路）</div><div class="mon-big">${dot(j.health.relay.ok)}${j.health.relay.ok?"正常":"异常"}</div>
+   <div class="small">探针 ${j.health.relay.ms}ms · 模式 ${esc(j.health.relay.mode||"—")} · 豆包${j.health.relay.volc?"已配":"未配"} · 阿里转写${j.health.relay.asr?"已配":"未配"} · DeepSeek${j.health.relay.brain?"已配":"未配"}</div></div>
+  <div class="mon-card"><div class="small">转写云函数</div><div class="mon-big">${dot(j.health.voice.ok)}${j.health.voice.ok?"正常":"异常"}</div>
+   <div class="small">探针 ${j.health.voice.ms}ms · 路由 ${esc(j.health.voice.asrProvider||"—")}</div></div>
+  <div class="mon-card"><div class="small">本月资源点（估算/个人版40000）</div><div class="mon-big"><span data-mon="pts">0</span><span class="small"> 点 · ${pct}%</span></div>
+   <div class="mon-bar"><span class="${barCls}" style="width:0%"></span></div>
+   <div class="small">${esc(j.points.note)}；80%黄、95%红告警。</div></div>
+  <div class="mon-card"><div class="small">原声存储现存量</div><div class="mon-big"><span data-mon="mb">0</span><span class="small"> MB · ${j.storage.audioDocs} 段</span></div>
+   <div class="small">云存储约0.118元/GB/月，存储便宜，瓶颈是资源点。</div></div>
+  <div class="mon-card"><div class="small">近24小时</div><div class="mon-big"><span data-mon="starts">0</span><span class="small"> 次开始讲</span></div>
+   <div class="small">到访 ${j.usage.h24.visits} · AI访谈 ${Math.round(j.usage.h24.rtSec/60)} 分钟 · 转写 ${j.usage.h24.transcribe} 次 · 整理 ${j.usage.h24.organize} 次</div></div>
+  <div class="mon-card"><div class="small">近7天失败率</div><div class="mon-big">${j.usage.transcribeFailRate7d==null?"暂无数据":j.usage.transcribeFailRate7d+"%"}<span class="small"> 转写</span></div>
+   <div class="small">整理失败率 ${j.usage.organizeFailRate7d==null?"暂无数据（失败事件自本次部署起记录）":j.usage.organizeFailRate7d+"%"} · 失败率≥20%黄告警</div></div>
+ </div>
+ ${foldHtml("balances","余额与手动核查","火山 · 阿里实时余额 · 接不通的服务",`
+ <div class="mon-grid">
+  <div class="mon-card"><div class="small">火山豆包可用余额</div><div class="mon-big">${j.balances&&j.balances.volc.ok?j.balances.volc.available.toFixed(2)+' <span class="small">元</span>':j.balances&&j.balances.volc.configured?'查询失败':'未接通'}</div>
+   <div class="small">${j.balances&&j.balances.volc.ok?'现金 '+j.balances.volc.cash.toFixed(2)+' 元 · 欠费 '+j.balances.volc.arrears.toFixed(2)+' 元 · 只读接口实时查':j.balances&&j.balances.volc.configured?esc(j.balances.volc.error):'建只读密钥（BillingReadOnlyAccess）放云函数环境变量后自动显示'}</div></div>
+  <div class="mon-card"><div class="small">阿里云百炼可用余额</div><div class="mon-big">${j.balances&&j.balances.ali.ok?j.balances.ali.available.toFixed(2)+' <span class="small">元</span>':j.balances&&j.balances.ali.configured?'查询失败':'未接通'}</div>
+   <div class="small">${j.balances&&j.balances.ali.ok?'现金 '+j.balances.ali.cash.toFixed(2)+' 元 · 只读接口实时查':j.balances&&j.balances.ali.configured?esc(j.balances.ali.error):'建 RAM 只读子用户（AliyunBSSReadOnlyAccess）放云函数环境变量后自动显示'}</div></div>
+ </div>
+ <h4>需手动核查（接不通自动接口）</h4>
+ ${j.manual.map(m=>`<p class="small">· <a href="${m.url}" target="_blank" rel="noopener">${esc(m.name)}</a>——${esc(m.why)}</p>`).join("")}
+ <h4>充值入口（点一下直达官方页）</h4><div class="recharge-grid"><a class="recharge-card" href="https://console.volcengine.com/finance/account-overview/" target="_blank" rel="noopener"><b>火山豆包 · 账户充值 <span class="go">去充值 ›</span></b><span class="small">实时语音访谈后付费，建议先充100–200元观察消耗</span></a><a class="recharge-card" href="https://console.volcengine.com/speech/app" target="_blank" rel="noopener"><b>火山识别2.0 · 买资源包 <span class="go">去充值 ›</span></b><span class="small">方言精准转写，30小时23元包在语音控制台快速购买</span></a><a class="recharge-card" href="https://billing-cost.console.aliyun.com/fortune/fund-management/recharge" target="_blank" rel="noopener"><b>阿里云 · 账户充值 <span class="go">去充值 ›</span></b><span class="small">直达充值页：登录后核对账户、选充值方式、填金额、勾选确认；若打不开，先登录阿里云再点此卡。流式与录音文件转写共用余额，100元约116小时流式</span></a><a class="recharge-card" href="https://platform.deepseek.com/" target="_blank" rel="noopener"><b>DeepSeek · 充值 <span class="go">去充值 ›</span></b><span class="small">整理与引导句，50元足够很久，登录后点充值</span></a><a class="recharge-card" href="https://buy.cloud.tencent.com/lowcode?buyType=tcb" target="_blank" rel="noopener"><b>腾讯CloudBase · 套餐/资源包购买 <span class="go">去充值 ›</span></b><span class="small">个人版19.9元/月至2028-01-19；升级套餐、资源包1万点10元/10万点100元在此买</span></a><a class="recharge-card" href="https://console.cloud.tencent.com/expense/recharge" target="_blank" rel="noopener"><b>腾讯云 · 充值汇款 <span class="go">去充值 ›</span></b><span class="small">账户余额充值防欠费</span></a><a class="recharge-card" href="https://console.cloud.tencent.com/tts/resourcebundle" target="_blank" rel="noopener"><b>腾讯TTS · 资源包 <span class="go">去充值 ›</span></b><span class="small">语音合成资源包，耗尽自动停服需续买</span></a><a class="recharge-card" href="https://console.authing.cn" target="_blank" rel="noopener"><b>Authing · 费用管理 <span class="go">去充值 ›</span></b><span class="small">登录服务，基础版139元/月含短信300条</span></a><a class="recharge-card" href="https://console.cloud.tencent.com/domain/mydomain?from=qcloudProductDns" target="_blank" rel="noopener"><b>域名huashanhu.cn · 续费 <span class="go">去充值 ›</span></b><span class="small">到期2027-12-19，续费约38元/年提前续</span></a><a class="recharge-card" href="https://github.com/Benben3737/huashanhu-backup" target="_blank" rel="noopener"><b>GitHub · 备份仓库 <span class="go">去充值 ›</span></b><span class="small">整站备份仓库，免费额度内无需充值</span></a></div>
+ <p class="small">提醒机制：本页红黄告警为站内提醒，打开管理员页即见；手机实时推送（企业微信/钉钉机器人或短信）尚未接通，选定渠道后再接。</p>`)}
+ <button class="btn" id="monRefresh">刷新监控</button>`;
+ countUp(box.querySelector('[data-mon="pts"]'),j.points.estUsed,v=>Math.round(v).toLocaleString("zh-CN"));
+ countUp(box.querySelector('[data-mon="mb"]'),j.storage.audioMB,v=>(Math.round(v*100)/100).toString());
+ countUp(box.querySelector('[data-mon="starts"]'),j.usage.h24.starts,v=>Math.round(v).toString());
+ const bar=box.querySelector(".mon-bar span");if(bar)requestAnimationFrame(()=>{bar.style.width=Math.min(100,pct)+"%"});
+ bindFolds(box);const rb=$("monRefresh");if(rb)rb.onclick=()=>{renderAdminMonitor();renderAdminStats()};
+ clearInterval(adminMonitorTimer);
+ adminMonitorTimer=setInterval(()=>{if(document.hidden)return;const p=$("adminPanel");
+  if(p&&p.style.display!=="none"&&$("adminMonitor")){renderAdminMonitor();renderAdminStats()}},60000);}
 
 function quotaKindName(k){return k==="base"?"基础额度":k==="ai"?"AI访谈额度":k==="dialect"?"方言额度":k}
 function fmtQuotaDelta(sec){sec=Math.round(sec||0);const sign=sec>0?"+":sec<0?"−":"";const a=Math.abs(sec);
@@ -1782,22 +1986,57 @@ async function renderAdmin(pre){const j=pre||await adminCall({action:"adminList"
  sessionStorage.setItem("bol-admin-pwd",adminPwd);document.body.classList.add("admin-entered");ensureAdminRt().then(()=>refreshRtQuota());
  $("adminState").textContent="已进入管理。共 "+j.rooms.length+" 位讲述人。";
  $("adminPanel").style.display="block";
-  renderAdminStats();
- $("adminRooms").innerHTML=j.rooms.map(r=>`<div class="entry"><b>${r.name||"未命名"}</b>
-  <span class="small">${r.who==="default"?"旧默认隔间（历史数据，不再作为入口）":"身份码 "+r.who} · ${r.entries} 条讲述 · ${r.plan&&r.plan.paid?"正式版":"未开通"} · 访谈额度还剩 ${r.realtimeSecTotal?Math.round((r.realtimeSecLeft||0)/r.realtimeSecTotal*100)+"%":"—"}</span>
+  renderAdminStats();renderAdminMonitor();
+ /* 讲述人隔间网格：小卡扫视、搜索定位、点开详情、整区可折叠 */
+ const roomsBody=$("adminRoomsBody"),roomsToggle=$("adminRoomsToggle"),roomsSearch=$("adminRoomsSearch");
+ const setRoomsCollapsed=c=>{roomsBody.style.display=c?"none":"";roomsToggle.textContent=c?"展开":"折叠";roomsToggle.setAttribute("aria-expanded",String(!c));try{localStorage.setItem("bol-admin-rooms-collapsed",c?"1":"0")}catch(e){}};
+ roomsToggle.onclick=()=>setRoomsCollapsed(roomsBody.style.display!=="none");
+ setRoomsCollapsed((()=>{try{return localStorage.getItem("bol-admin-rooms-collapsed")==="1"}catch(e){return false}})());
+ $("adminRoomsCount").textContent="共 "+j.rooms.length+" 位";
+ const roomDetail=r=>`<h4>${esc(r.name||"未命名")}</h4>
+  <div class="small">${r.who==="default"?"旧默认隔间（历史数据，不再作为入口）":"身份码 "+esc(r.who)} · ${r.entries} 条讲述 · ${r.plan&&r.plan.paid?"正式版":"未开通"} · 访谈额度还剩 ${r.realtimeSecTotal?Math.round((r.realtimeSecLeft||0)/r.realtimeSecTotal*100)+"%":"—"}</div>
   <div class="small">基础额外额度 ${fmtQuotaDelta(r.quotas?r.quotas.baseExtraSec:0).replace("+","")} · AI访谈还剩 ${fmtRt(r.realtimeSecLeft||0)} · 方言识别 ${r.quotas&&r.quotas.dialectEnabled?"已开通":"未开通"}${r.quotas&&r.quotas.dialectTotalSec?" · 方言额度还剩 "+fmtRt(r.quotas.dialectLeftSec):""}</div>
-  <div class="small" style="word-break:break-all">${roomLink(r.who)}</div>
+  <div class="small" style="word-break:break-all">${esc(roomLink(r.who))}</div>
   ${r.quotas&&r.quotas.quotaLedger&&r.quotas.quotaLedger.length?quotaLedgerHtml(r.quotas.quotaLedger,r.who):""}
-  <div class="row"><button class="btn" data-open="${r.who}">打开这位讲述人的页面</button>
-  <button class="btn" data-plan="${r.who}" data-paid="${r.plan&&r.plan.paid?0:1}">${r.plan&&r.plan.paid?"改回未开通":"开通正式版"}</button></div></div>`).join("");
- $("adminRooms").querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{
-  location.href=roomLink(b.dataset.open)});
- $("adminRooms").querySelectorAll("[data-plan]").forEach(b=>b.onclick=async()=>{
-  await adminCall({action:"adminSetPlan",who:b.dataset.plan,paid:b.dataset.paid==="1"});renderAdmin()});
- bindQuotaDelete($("adminRooms"));
+  <div class="row"><button class="btn" data-open="${esc(r.who)}">打开这位讲述人的页面</button>
+  <button class="btn" data-plan="${esc(r.who)}" data-paid="${r.plan&&r.plan.paid?0:1}">${r.plan&&r.plan.paid?"改回未开通":"开通正式版"}</button>
+  <button class="btn" data-del-room="${esc(r.who)}" data-del-name="${esc(r.name||"未命名")}" style="color:#e88;border-color:rgba(232,120,120,.55)">删除此隔间</button></div>`;
+ const renderRooms=()=>{
+  const q=(roomsSearch.value||"").trim().toLowerCase();
+  const list=j.rooms.filter(r=>!q||(r.name||"").toLowerCase().includes(q)||String(r.who).toLowerCase().includes(q));
+  $("adminRoomsShown").textContent=q?("找到 "+list.length+" 位"):"";
+  $("adminRooms").innerHTML=list.length?`<div class="rooms-grid">${list.map(r=>{const pct=r.realtimeSecTotal?Math.max(0,Math.min(100,Math.round((r.realtimeSecLeft||0)/r.realtimeSecTotal*100))):null;return `<button type="button" class="room-tile" data-room="${esc(r.who)}" aria-expanded="false" aria-label="查看${esc(r.name||"未命名")}的隔间详情"><span class="room-avatar" aria-hidden="true">${esc((r.name||"讲").slice(0,1))}</span><span class="room-name">${esc(r.name||"未命名")}</span><div class="room-meta small"><span class="room-badge${r.plan&&r.plan.paid?" paid":""}">${r.plan&&r.plan.paid?"正式版":"未开通"}</span> ${r.entries} 条讲述</div>${pct===null?`<div class="room-meta small">AI额度 —</div>`:`<div class="room-bar" aria-hidden="true"><span style="width:${pct}%"></span></div><div class="room-meta small">AI额度剩 ${pct}%</div>`}</button>`}).join("")}</div>`
+   :`<p class="small">没有找到这位讲述人，换个姓名或身份码试试。</p>`;
+  $("adminRooms").querySelectorAll("[data-room]").forEach(tile=>tile.onclick=()=>{
+   const grid=tile.parentElement,open=tile.getAttribute("aria-expanded")==="true";
+   grid.querySelectorAll(".room-detail").forEach(d=>d.remove());
+   grid.querySelectorAll("[data-room]").forEach(t=>t.setAttribute("aria-expanded","false"));
+   if(open)return;
+   const r=j.rooms.find(x=>String(x.who)===tile.dataset.room);if(!r)return;
+   tile.setAttribute("aria-expanded","true");
+   const d=document.createElement("div");d.className="room-detail";d.innerHTML=roomDetail(r);
+   /* 详情插到本行末尾：找同行最后一个小卡 */
+   const tiles=[...grid.querySelectorAll("[data-room]")],top=tile.offsetTop;
+   let last=tile;tiles.forEach(t=>{if(Math.abs(t.offsetTop-top)<4)last=t});
+   last.after(d);
+   d.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{location.href=roomLink(b.dataset.open)});
+   d.querySelectorAll("[data-plan]").forEach(b=>b.onclick=async()=>{
+    await adminCall({action:"adminSetPlan",who:b.dataset.plan,paid:b.dataset.paid==="1"});renderAdmin()});
+   d.querySelectorAll("[data-del-room]").forEach(b=>b.onclick=async()=>{
+    const who=b.dataset.delRoom,name=b.dataset.delName||"未命名";
+    if(!confirm("删除「"+name+"」的整个隔间？\n\n身份卡、额度、全部讲述条目和原声录音、关联邀请码都会一起彻底删除，释放存储，删完不能恢复，家人也看不到听不到。\n\n确认删除吗？"))return;
+    b.disabled=true;b.textContent="正在删除……";
+    const j=await adminCall({action:"adminDeleteRoom",who}).catch(()=>null);
+    if(j&&j.ok){$("adminState").textContent="已彻底删除「"+name+"」的隔间：原声 "+(j.audioDeleted||0)+" 份、邀请码 "+(j.invitesDeleted||0)+" 个，存储已释放。";renderAdmin()}
+    else{b.disabled=false;b.textContent="删除此隔间";$("adminState").textContent=(j&&j.error)||"删除没成功，隔间还在，请重试。";alert((j&&j.error)||"删除没成功，隔间还在，请重试。")}});
+   bindQuotaDelete(d);
+  });
+ };
+ roomsSearch.oninput=renderRooms;
+ renderRooms();
  const fmtT=t=>t?new Date(t).toLocaleString("zh-CN",{hour12:false}):"";
  $("adminInvites").innerHTML=(j.invites||[]).slice().sort((a,b)=>(b.createdAt||0)-(a.createdAt||0)).map(i=>`<div class="entry"><b>${esc(i.code)}</b>
-  <span class="small">${({basic:"旧包月1小时",chat:"家庭畅谈版89元/月限时63元/月·基础7小时/周·AI400万token·3身份卡",full:"旧包月6小时",topup:"旧加时包",annual:"家庭畅谈版包年·基础7小时/周·AI400万token/月·校对短片各×1",book:"归麓藏书版299元/月限时279元/月·基础不限·AI2000万token·身份卡传记不限"})[i.tier||"basic"]||""} · ${i.usedBy?"已使用"+(i.usedName?"："+esc(i.usedName):"")+(i.usedAt?" · "+fmtT(i.usedAt):""):"未使用"}${i.createdAt?" · 生成于 "+fmtT(i.createdAt):""}</span>
+  <span class="small">${({basic:"旧包月1小时",chat:"家庭畅谈版89元/月限时63元/月·基础7小时/周·AI400万token·3身份卡",full:"旧包月6小时",topup:"旧加时包",annual:"家庭畅谈版包年756元/年·基础7小时/周·AI400万token/月·校对短片各×1",book:"归麓藏书版299元/月限时279元/月·基础不限·AI2000万token·身份卡传记不限"})[i.tier||"basic"]||""} · ${i.usedBy?"已使用"+(i.usedName?"："+esc(i.usedName):"")+(i.usedAt?" · "+fmtT(i.usedAt):""):"未使用"}${i.createdAt?" · 生成于 "+fmtT(i.createdAt):""}</span>
   <div class="small">备注：${i.note?esc(i.note):"（无）"}</div>
   <div class="row"><button class="btn" data-invite-note="${esc(i.code)}" data-note="${esc(i.note||"")}">修改邀请码备注</button></div></div>`).join("")||"<p class='small'>还没有邀请码。</p>";
  $("adminInvites").querySelectorAll("[data-invite-note]").forEach(b=>b.onclick=async()=>{
@@ -1860,14 +2099,14 @@ function hotwordsFromIdentity(){ /* 身份卡人名/地名/方言词作 ASR 热�
  (identity.places||[]).forEach(p=>{add(p.old);add(p.now)});
  (identity.dialect||[]).forEach(d=>add(d.word));
  return out.slice(0,100)}
-function isFormalTier(){try{return rtTier==="admin"||rtTier==="chat"||rtTier==="annual"||rtTier==="book"||rtTier==="full"||rtTier==="topup"}catch(e){return false}}
+function isFormalTier(){try{return rtTier==="admin"||rtTier==="chat"||rtTier==="annual"||rtTier==="book"||rtTier==="bookAnnual"||rtTier==="full"||rtTier==="topup"}catch(e){return false}}
 async function transcribeBlob(blob,durSec,purpose){ /* 分档转写：初稿语义转写各档可用；精准转写校对仅正式版（后端按隔间档位校验）；空稿/失败自动重试2次 */
  if(purpose==="precise"&&!isFormalTier())throw Object.assign(new Error("精准转写校对为正式版功能，基础版语义稿已可AI整理成初稿，录音保留"),{code:"PRECISE_FORMAL_ONLY"});
  const b64=await blobToB64(blob);let lastErr=null;
  for(let i=0;i<3;i++){
   try{const j=await voiceCall({action:"transcribe",audioBase64:b64,mime:blob.type||"audio/webm",
    durationSec:Math.round(durSec||0),hotwords:hotwordsFromIdentity(),
-   tier:IS_TRIAL?"trial":"formal",purpose:purpose||"draft",who:(typeof adminRtWho!=="undefined"&&adminRtWho)||WHO||undefined,
+   tier:IS_TRIAL?"trial":"formal",purpose:purpose||"draft",who:(typeof adminRtWho!=="undefined"&&adminRtWho)||WHO||undefined,trialId:WHO?undefined:rtTrialId(),
    langs:identity.langs||[],langRoute:identity.langRoute||"",
    dialectDetected:!!window.__bolDialectDetected,
    dialect:(identity.dialect||[]).some(d=>(d.word||"").trim())},130000);
@@ -1875,7 +2114,7 @@ async function transcribeBlob(blob,durSec,purpose){ /* 分档转写：初稿语�
    lastErr=Object.assign(new Error("这段没转出文字"),{code:"ASR_EMPTY"})}
   catch(e){lastErr=e;if(e.code==="VOICE_NOT_CONFIGURED")break}
   if(i<2)await new Promise(r=>setTimeout(r,1500*(i+1)))}
- throw lastErr||new Error("转文字失败")}
+ bolTrack("transcribe_fail",{durSec:Math.round(durSec||0)});throw lastErr||new Error("转文字失败")}
 const IV={on:false,stream:null,rec:null,chunks:[],startedAt:0,session:0};
 let ivThinkTimer=null;
 function ivSetState(t){$("ivState").textContent=t;
@@ -2070,15 +2309,20 @@ async function refreshRtQuota(){
    if(j&&j.ok&&j.unlimited){rtLeftSec=j.leftSec;rtTotalSec=j.totalSec;rtTier="admin";
     const acct=$("acctQuota");if(acct)acct.innerHTML="当前：<b>管理员</b>。AI助手访谈额度不限，随便用，不扣额度。";
     const aiRow=$("aiQuotaRow");if(aiRow)aiRow.style.display="block";
-    const ap=$("aiQuotaPct"),bw=$("quotaBarWrap");const an=$("aiQuotaNote");if(an)an.textContent=rtTier==="book"?"归麓藏书版 100% ＝ 2000 万 token，按访谈时长折算扣除，AI整理包含在内。":rtTier==="annual"?"家庭畅谈版包年 100% ＝ 400 万 token/月，按访谈时长折算扣除，AI整理包含在内。":"家庭畅谈版 100% ＝ 400 万 token，按访谈时长折算扣除，AI整理包含在内。";
+    const ap=$("aiQuotaPct"),bw=$("quotaBarWrap");const an=$("aiQuotaNote");if(an)an.textContent=(rtTier==="book"||rtTier==="bookAnnual")?"归麓藏书版 100% ＝ 2000 万 token，按访谈时长折算扣除，AI整理包含在内。":rtTier==="annual"?"家庭畅谈版包年 100% ＝ 400 万 token/月，按访谈时长折算扣除，AI整理包含在内。":"家庭畅谈版 100% ＝ 400 万 token，按访谈时长折算扣除，AI整理包含在内。";
     if(ap)ap.textContent="不限";{const eb=$("aiExclBar"),sb=$("aiSharedBar"),br=$("sharedBridge");if(eb)eb.style.width="100%";if(sb)sb.style.width="0%";if(br)br.style.display="none"}if(bw)bw.setAttribute("aria-valuenow",100);
     return}}catch(e){}}
  try{const j=await dataCall({action:"rtQuota",who:WHO||undefined,trialId:WHO?undefined:rtTrialId(),baseUsedSec:baseUsedSec()});
   if(j&&j.ok){rtLeftSec=j.leftSec;rtTotalSec=j.totalSec||null;rtTier=j.tier||"";window.__bolQuotas=j;if(j.shared)sharedState=Object.assign({},j.shared)}}catch(e){}
  const acct=$("acctQuota");
- const isFormal=!IS_TRIAL&&(rtTier==="chat"||rtTier==="annual"||rtTier==="book"||rtTier==="full"||rtTier==="basic"||rtTier==="topup");
+ const isFormal=!IS_TRIAL&&(rtTier==="chat"||rtTier==="annual"||rtTier==="book"||rtTier==="bookAnnual"||rtTier==="full"||rtTier==="basic"||rtTier==="topup");
  const qv=window.__bolQuotas||{};
- const baseTotalH=rtTier==="book"?0:(((rtTier==="chat"||rtTier==="annual")?28:isFormal?24:6)+((qv.baseExtraSec||0)/3600));
+ {const exEl=$("acctExpiry"),ex=qv.expiry;if(exEl){if(ex&&ex.planExpiresAt){const fd=ts=>new Date(ts).toLocaleDateString("zh-CN",{year:"numeric",month:"long",day:"numeric"});
+  exEl.style.display="block";
+  exEl.innerHTML=ex.expired?("正式版已于 <b>"+fd(ex.planExpiresAt)+"</b> 到期，已自动转换为<b>基础版</b>：基础讲述 1.5 小时/周照常可用，AI助手访谈按试用口径，精准转写校对暂停。<b>到期后3个月保存期到 "+fd(ex.graceUntil)+"</b>，期间家人整理、导出、成书、查看下载原声文稿全保留可用，已有数据不删，保存期过后也不会自动删除。续费联系客服或创始人，续费后立即恢复家庭畅谈版。")
+   :("正式版到期日：<b>"+fd(ex.planExpiresAt)+"</b>。到期未续费自动转换为基础版继续可用，也不删数据：到期后有3个月保存期（到 "+fd(ex.graceUntil)+"），期间家人整理、导出、成书、下载原声文稿照常可用，保存期过后也不会自动删除。续费联系客服或创始人。");
+ }else exEl.style.display="none"}}
+ const baseTotalH=(rtTier==="book"||rtTier==="bookAnnual")?0:(((rtTier==="chat"||rtTier==="annual")?28:isFormal?24:6)+((qv.baseExtraSec||0)/3600));
  const basePct=baseTotalH?Math.max(0,Math.min(100,Math.round((1-baseUsedSec()/(baseTotalH*3600))*100))):100;
  const bp=$("baseQuotaPct"),bb=$("baseQuotaBar"),bw2=$("baseQuotaWrap"),bn=$("baseQuotaNote");
  if(bp)bp.textContent=basePct+"%";if(bb)bb.style.width=basePct+"%";if(bw2)bw2.setAttribute("aria-valuenow",basePct);
@@ -2086,7 +2330,7 @@ async function refreshRtQuota(){
   if(bn&&qv.baseExtraSec)bn.textContent+=" 已额外增加基础额度 "+fmtRt(qv.baseExtraSec)+"。";
  const aiRow=$("aiQuotaRow");
  if(aiRow)aiRow.style.display=isFormal?"block":"none";
- const an2=$("aiQuotaNote");if(an2&&isFormal)an2.textContent="额度以百分比实时扣减，访谈对话越深入扣减越快，共有额度两边互补；"+(rtTier==="book"?"归麓藏书版 100% ＝ 2000 万 token":rtTier==="annual"?"家庭畅谈版包年 100% ＝ 400 万 token/月":"家庭畅谈版 100% ＝ 400 万 token")+"，不按预估时长承诺。";
+ const an2=$("aiQuotaNote");if(an2&&isFormal)an2.textContent="额度以百分比实时扣减，访谈对话越深入扣减越快，共有额度两边互补；"+((rtTier==="book"||rtTier==="bookAnnual")?"归麓藏书版 100% ＝ 2000 万 token":rtTier==="annual"?"家庭畅谈版包年 100% ＝ 400 万 token/月":"家庭畅谈版 100% ＝ 400 万 token")+"，不按预估时长承诺。";
  if(isFormal&&sharedState)renderSharedBars();else{const br=$("sharedBridge");if(br)br.style.display="none"}
  const dRow=$("dialectQuotaRow");
  if(dRow){const showD=!!(qv.dialectEnabled||qv.dialectTotalSec);dRow.style.display=showD?"block":"none";
@@ -2241,6 +2485,15 @@ async function rtFinish(m){
  if(!contPlain)$("ivDone").style.display="flex";
  refreshRtQuota();
 }
+async function baseQuotaGate(){ /* 基础额度后端强制（2026-12-30）：纯录音开始前服务端核验，用尽明示不开始；管理员不限；核验不上不挡讲述，后端转写/扣减兜底 */
+ try{
+  if(typeof adminRtWho!=="undefined"&&adminRtWho)return true;
+  const j=await dataCall({action:"baseCheck",who:WHO||undefined,trialId:WHO?undefined:rtTrialId(),baseUsedSec:baseUsedSec()});
+  if(j&&j.ok)return true;
+  if(j&&j.code==="BASE_QUOTA_EXHAUSTED"){ivSetState(j.error);toast(j.error);return false}
+  return true;
+ }catch(e){return true}
+}
 $("ivStart").onclick=async()=>{
  if(RT.on||IV.on)return;
  /* 同步手势内先唤醒播放音频：iOS/微信里 await 查额度后再建 AudioContext 会被挂起、开场白无声甚至卡住 */
@@ -2248,7 +2501,7 @@ $("ivStart").onclick=async()=>{
   if(RT.playCtx.state==="suspended")RT.playCtx.resume()}catch(e){}}
  if(!(await ensureIdentityCard({type:"start",run:()=>$("ivStart").click()})))return;
  rtAttempt=0;
- if(!$("aiToggle").checked){bolTrack("start_record");ivSetState("这次纯录音。您讲，她听着。");ivStart();return}
+ if(!$("aiToggle").checked){if(!(await baseQuotaGate()))return;bolTrack("start_record");ivSetState("这次纯录音。您讲，她听着。");ivStart();return}
  bolTrack("start_ai");
  /* 勾选=必走火山有声：先刷新额度，无额度明示，绝不静默回退纯录音 */
  setAiToggleLock(true);ivSetState("正在接通小路……");
@@ -2539,7 +2792,7 @@ var root=document.getElementById("guideTour"),spot=document.getElementById("gtSp
 var elK=document.getElementById("gtKicker"),elT=document.getElementById("gtTitle"),elX=document.getElementById("gtText"),elS=document.getElementById("gtState"),elDots=document.getElementById("gtDots");
 var btnNext=document.getElementById("gtNext"),btnSkip=document.getElementById("gtSkip"),btnReplay=document.getElementById("gtReplay");
 var audio=new Audio();audio.preload="auto";
-var step=-1,active=false,playing=false,followTimer=null,bypass=false,advancing=false,cardY=null,cardSide="below";
+var step=-1,active=false,playing=false,followTimer=null,advancing=false,cardY=null,cardSide="below",snapshot=null;
 for(var i=0;i<STEPS.length;i++){var d=document.createElement("span");d.className="gt-dot";elDots.appendChild(d)}
 var count=document.createElement("span");count.className="gt-count";elDots.appendChild(count);
 function rectOf(t){
@@ -2562,7 +2815,7 @@ function placeCard(r){
  y=Math.max(margin,Math.min(y,vh-ch-margin));setCardY(y);return y;
 }
 function position(){
- if(!active||step<0||bypass||advancing)return;
+ if(!active||step<0||advancing)return;
  var r=rectOf(STEPS[step].target());if(!r)return;
  var pad=10,top=r.top-pad,left=r.left-pad,w=r.right-r.left+pad*2,h=r.bottom-r.top+pad*2;
  spot.style.top=top+"px";spot.style.left=left+"px";spot.style.width=w+"px";spot.style.height=h+"px";
@@ -2576,7 +2829,38 @@ function position(){
 }
 function showCard(){root.hidden=false;requestAnimationFrame(function(){card.classList.add("on")})}
 function setDots(){var ds=elDots.querySelectorAll(".gt-dot");ds.forEach(function(d,i){d.classList.toggle("on",i===step)});count.textContent=step>=0?("第 "+(step+1)+" 段 / 共 "+STEPS.length+" 段"):"共 "+STEPS.length+" 段"}
+// 引导蒙板：动画期间页面只展示不真触发。进入时快照真实状态，试操作只改视觉，完成/跳过后原样恢复，身份卡只在真正使用时才弹。
+function takeSnapshot(){
+ if(snapshot)return;
+ var mf=document.getElementById("modeFree"),mi=document.getElementById("modeInterview"),tg=document.getElementById("aiToggle");
+ var st=document.getElementById("ivStage"),q=document.getElementById("ivQ");
+ snapshot={freeOn:mf?mf.classList.contains("on"):true,ivOn:mi?mi.classList.contains("on"):false,
+  bodyFree:document.body.classList.contains("free-mode"),aiChecked:tg?tg.checked:true,
+  ivStage:st?st.textContent:"",ivQ:q?q.textContent:""};
+}
+function restoreSnapshot(){
+ if(!snapshot)return;var sn=snapshot;snapshot=null;
+ var mf=document.getElementById("modeFree"),mi=document.getElementById("modeInterview"),tg=document.getElementById("aiToggle");
+ var st=document.getElementById("ivStage"),q=document.getElementById("ivQ");
+ if(mf){mf.classList.toggle("on",sn.freeOn);mf.setAttribute("aria-pressed",sn.freeOn?"true":"false")}
+ if(mi){mi.classList.toggle("on",sn.ivOn);mi.setAttribute("aria-pressed",sn.ivOn?"true":"false")}
+ document.body.classList.toggle("free-mode",sn.bodyFree);
+ if(tg)tg.checked=sn.aiChecked;
+ if(st)st.textContent=sn.ivStage;if(q)q.textContent=sn.ivQ;
+}
+function visualToggle(){var tg=document.getElementById("aiToggle");if(tg)tg.checked=!tg.checked}
+function visualInterviewMode(){
+ var mf=document.getElementById("modeFree"),mi=document.getElementById("modeInterview"),tg=document.getElementById("aiToggle");
+ var st=document.getElementById("ivStage"),q=document.getElementById("ivQ");
+ if(mf){mf.classList.remove("on");mf.setAttribute("aria-pressed","false")}
+ if(mi){mi.classList.add("on");mi.setAttribute("aria-pressed","true")}
+ document.body.classList.remove("free-mode");
+ if(tg)tg.checked=false;
+ if(st)st.textContent="访谈模式";
+ if(q)q.textContent="围绕今日话题慢慢讲。勾选「使用AI助手访谈」，小路陪您聊；不勾就纯录音。";
+}
 function intro(){
+ takeSnapshot();
  active=true;step=-1;showCard();spot.classList.remove("on");arrow.classList.remove("on");
  requestAnimationFrame(function(){placeCard(null)});
  elK.textContent="归路 · 使用手册";elT.textContent="让小路带您走一遍";
@@ -2606,13 +2890,14 @@ function go(n){
  playStep();
 }
 function finish(){
+ restoreSnapshot();
  active=false;playing=false;cardY=null;audio.pause();audio.removeAttribute("src");
  try{localStorage.setItem(KEY,"1")}catch(e){}
  card.classList.remove("on");spot.classList.remove("on");arrow.classList.remove("on");
  setTimeout(function(){root.hidden=true},380);
  if(followTimer){clearInterval(followTimer);followTimer=null}
 }
-function startTour(){active=true;showCard();if(followTimer)clearInterval(followTimer);followTimer=setInterval(position,120);go(0)}
+function startTour(){takeSnapshot();active=true;showCard();if(followTimer)clearInterval(followTimer);followTimer=setInterval(position,120);go(0)}
 audio.addEventListener("ended",function(){playing=false;elS.textContent=(step>=STEPS.length-1)?"都讲完了，点下面的按钮开始使用。":"这一段讲完了，点「下一步」继续。";btnNext.classList.add("ready")});
 audio.addEventListener("error",function(){if(active&&step>=0){playing=false;elS.textContent="这一段声音没加载出来，文字在这里，点「下一步」继续。";btnNext.classList.add("ready")}});
 btnNext.addEventListener("click",function(){
@@ -2625,17 +2910,21 @@ btnReplay.addEventListener("click",function(){if(step>=0)playStep()});
 document.addEventListener("keydown",function(e){if(active&&e.key==="Escape")finish()});
 window.addEventListener("resize",position);
 document.addEventListener("scroll",position,true);
-// 点目标本身前进；小方块真实切换，开始讲在引导中不误触录音
+// 蒙板拦截：引导激活期间（含介绍卡），引导卡之外的点击一律不落到页面真实按钮——不弹身份卡、不录音、不切真实流程；点中当前目标只做视觉试操作并推进下一步
 document.addEventListener("click",function(e){
- if(!active||step<0||bypass||advancing)return;
+ if(!active)return;
+ if(root.contains(e.target))return;
+ e.preventDefault();e.stopPropagation();
+ if(step<0||advancing)return;
  var s=STEPS[step],els=s.target(),list=Array.isArray(els)?els.filter(Boolean):(els?[els]:[]);
  var hit=list.some(function(el){return el===e.target||el.contains(e.target)});
  if(!hit)return;
- if(s.tap==="toggle"){advancing=true;setTimeout(function(){if(active&&step<STEPS.length-1)go(step+1);else if(active)finish();advancing=false},650);return; }
- e.preventDefault();e.stopPropagation();
- advancing=true;if(s.tap==="mode"){var m=document.getElementById("modeInterview");if(m){bypass=true;m.click();bypass=false}}
- setTimeout(function(){advancing=false;if(active&&step<STEPS.length-1)go(step+1)},s.tap==="mode"?350:60);
+ advancing=true;
+ if(s.tap==="toggle")visualToggle();
+ else if(s.tap==="mode")visualInterviewMode();
+ setTimeout(function(){advancing=false;if(!active)return;if(step<STEPS.length-1)go(step+1);else finish()},s.tap?650:60);
 },true);
+document.addEventListener("submit",function(e){if(active){e.preventDefault();e.stopPropagation()}},true);
 var replayBtn=document.getElementById("guideReplayBtn");
 if(replayBtn)replayBtn.addEventListener("click",function(){
  var tell=document.getElementById("tell");
