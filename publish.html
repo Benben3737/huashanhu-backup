@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="把你的技能发到化山湖社区：选形式、填模板、看预览、发布。">
+  <title>把你的技能发出来 · 化山湖</title>
+  <link rel="icon" href="favicon.svg?v=n3-20261225" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/logo-square.png?v=n3-20261225">
+  <link rel="stylesheet" href="assets/css/site.css?v=mobilemenu20270101">
+  <script src="assets/js/copy-data.js"></script>
+  <script>
+  (function(){try{var d=window.__HSH_COPY__||{copies:{},hidden:[],version:0};
+  try{var c=JSON.parse(localStorage.getItem("hsh.copy.v1")||"null");if(c&&(c.version||0)>(d.version||0))d=c;}catch(e){}
+  window.__HSH_COPY__=d;var hidden={};(d.hidden||[]).forEach(function(k){hidden[k]=1;});
+  function applyOne(el){var k=el.getAttribute("data-copy");if(!k)return;
+  if(hidden[k]){el.style.display="none";return;}
+  if(Object.prototype.hasOwnProperty.call(d.copies||{},k))el.textContent=d.copies[k];}
+  window.__HSH_APPLY_COPY__=function(root){(root.querySelectorAll?root.querySelectorAll("[data-copy]"):[]).forEach(applyOne);};
+  if((d.version||0)>0&&window.MutationObserver){var ob=new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.hasAttribute&&n.hasAttribute("data-copy"))applyOne(n);if(n.querySelectorAll)n.querySelectorAll("[data-copy]").forEach(applyOne);});});});
+  ob.observe(document.documentElement,{childList:true,subtree:true});window.__HSH_COPY_OBSERVER__=ob;}
+  
+  /* 登录身份首屏同步:解析期就把欢迎/身份写好,不等异步脚本,刷新不闪不卡 */
+  var sess=null;try{sess=JSON.parse(sessionStorage.getItem("huashanhu.authing.session")||"null");if(sess&&(!sess.exp||sess.exp*1000<=Date.now()))sess=null;}catch(e){sess=null;}
+  var isAdmin=false;try{isAdmin=!!(sess&&sess.email&&localStorage.getItem("hsh.admin.v1")===sess.email);}catch(e){}
+  if(sess){
+    var who=sess.name||(sess.email||"").split("@")[0]||"受邀成员";
+    var role=isAdmin?"站主 · 管理员":"受邀成员";
+    window.__HSH_IDENTITY__={who:who,email:sess.email||"",role:role,isAdmin:isAdmin};
+    var paintId=function(n){
+      if(!n||n.nodeType!==1)return;
+      var banner=n.classList&&n.classList.contains("proto-banner")?n:(n.querySelector?n.querySelector(".proto-banner"):null);
+      if(banner&&!banner.hasAttribute("data-id-done")){banner.setAttribute("data-id-done","1");banner.removeAttribute("data-copy");banner.textContent="欢迎你，"+who+(sess.email?"（"+sess.email+"）":"")+" · "+role;}
+      var login=n.querySelector?n.querySelector('.header-actions a[href="invite.html"]'):null;
+      if(login&&!login.hasAttribute("data-id-done")){login.setAttribute("data-id-done","1");login.removeAttribute("data-copy");login.textContent=who;login.title=(sess.email||who)+" · "+role;login.href="notes.html";}
+      if(isAdmin){
+        var nav=n.querySelector?n.querySelector("#site-nav"):null;
+        if(nav&&!nav.querySelector("[data-admin-nav]")){var a=document.createElement("a");a.href="admin.html";a.textContent="监控";a.setAttribute("data-admin-nav","");if(/admin\.html$/.test(location.pathname))a.setAttribute("aria-current","page");nav.appendChild(a);}
+        var acts=n.querySelector?n.querySelector(".header-actions"):null;
+        if(acts&&!acts.querySelector("[data-admin-edit-toggle]")){var b=document.createElement("button");b.type="button";b.className="text-btn";b.textContent="编辑文字";b.setAttribute("data-admin-edit-toggle","");acts.appendChild(b);}
+      }
+    };
+    var io2=null;if(window.MutationObserver){io2=new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(paintId);});});io2.observe(document.documentElement,{childList:true,subtree:true});}
+    document.addEventListener("DOMContentLoaded",function(){paintId(document.body);if(io2)io2.disconnect();});
+  }
+}catch(e){}})();
+  </script>
+<link rel="stylesheet" href="assets/css/mobile.css?v=mobiledensity20270101">
+</head>
+<body class="page-community-light">
+  <a class="skip" href="#content" data-copy="site.skip">跳到主要内容</a>
+  <div class="ink-field" aria-hidden="true">
+    <svg class="ink-wash" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <radialGradient id="mistA" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#8ecfc8" stop-opacity="0.18"/>
+          <stop offset="72%" stop-color="#8ecfc8" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <ellipse class="mist mist-a" cx="180" cy="140" rx="320" ry="140" fill="url(#mistA)"/>
+      <ellipse class="mist mist-b" cx="1220" cy="220" rx="360" ry="150" fill="url(#mistA)"/>
+    </svg>
+  </div>
+  <div data-inert-root>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="化山湖，技能交流空间">
+        <img src="assets/img/mark.svg?v=polish20261231" alt="" width="68" height="68">
+        <span><strong data-copy="site.brand">化山湖</strong><small data-copy="site.tagline">技能交流空间</small></span>
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="菜单"><span class="menu-bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
+      <nav id="site-nav" class="site-nav" aria-label="主导航"><a href="index.html" data-copy="site.nav.home">首页</a><a href="community.html" aria-current="page" data-copy="site.nav.community">社区·技能</a><a href="notes.html" data-copy="site.nav.notes">我的学习</a><a href="points.html" data-copy="site.nav.points">积分</a><a href="about.html" data-copy="site.nav.about">关于</a></nav>
+      <div class="header-actions">
+        <a class="text-btn" href="invite.html" data-copy="site.nav.login">邀请登录</a>
+      </div>
+    </header>
+    <p class="proto-banner" data-copy="site.banner">欢迎</p>
+        <main id="content" class="shell">
+      <header class="page-head">
+        <p class="kicker">社区 · 发布</p>
+        <h1>把你的技能发出来</h1>
+        <p class="lede">你会的，教给大家。选形式、点模板填空、看一眼预览，就能发布到社区全部项目里。</p>
+        <p><a class="text-btn" href="community.html">← 回社区看全部项目</a></p>
+      </header>
+      <section class="bright-card" id="submit" data-publish>
+        <p class="kicker">发布</p>
+        <h2 data-copy="community.04">把你的技能发出来</h2>
+        <p>拍一段、写一篇、录一段，或者把已有作品链接放进来。先选形式，再放内容，最后看一眼预览再发布。</p>
+        <p data-publish-gate data-copy="community.publish.guest">请先完成邀请登录。未登录不会把内容写入 CloudBase。</p>
+        <form class="composer" data-publish-form hidden>
+          <div class="steps-row" aria-label="发布步骤"><b>1 选形式</b><span>→</span><span>2 放内容</span><span>→</span><span>3 看预览</span><span>→</span><span>4 发布</span></div>
+          <div class="media-row" role="group" aria-label="内容形式">
+            <button class="media-pick" type="button" data-media-pick="video" aria-pressed="true"><i>▶</i>视频<span>拍一段演示</span></button>
+            <button class="media-pick" type="button" data-media-pick="image" aria-pressed="false"><i>▦</i>图文<span>照片加说明</span></button>
+            <button class="media-pick" type="button" data-media-pick="audio" aria-pressed="false"><i>♪</i>音频<span>录一段讲解</span></button>
+            <button class="media-pick" type="button" data-media-pick="link" aria-pressed="false"><i>↗</i>链接<span>已有作品</span></button>
+          </div>
+          <input type="hidden" name="mediaType" value="video">
+          <div>
+            <div class="dropzone" data-dropzone tabindex="0" role="button" aria-label="选择或拖放文件">
+              <strong data-drop-title>把视频拖到这里，或点这里选择文件</strong>
+              <small data-drop-hint>支持手机直接拍摄上传 · 视频不超过 200MB、音频 20MB、图片 10MB，超限请压缩或用链接形式 · 草稿文字自动保存</small>
+            </div>
+            <input type="file" name="mediaFile" accept="video/*" hidden>
+          </div>
+          <label data-link-field hidden><span>作品链接
+            </span><input name="mediaUrl" type="url" maxlength="500" placeholder="https://…">
+          </label>
+          <label><span data-copy="community.05">标题
+            </span><input name="title" type="text" maxlength="80" required autocomplete="off">
+          </label>
+          <label><span data-copy="community.06">类型
+            </span><select name="kind">
+              <option value="course">课程</option>
+              <option value="insight">心得</option>
+              <option value="work">作品</option>
+            </select>
+          </label>
+          <label><span data-copy="community.07">项目
+            </span><select name="domain" required>
+              <option value="" selected data-copy="community.tax.choose">选择项目</option>
+              <optgroup label="技术侧">
+                <option value="music" data-copy="community.tax.project.music">音乐</option>
+                <option value="art" data-copy="community.tax.project.art">美术</option>
+                <option value="body" data-copy="community.tax.project.body">身体修习</option>
+                <option value="mind" data-copy="community.tax.project.mind">心灵修习</option>
+                <option value="medicine" data-copy="community.tax.project.medicine">医</option>
+                <option value="esoteric" data-copy="community.tax.project.esoteric">玄术</option>
+              </optgroup>
+              <optgroup label="经验侧">
+                <option value="philosophy" data-copy="community.tax.project.philosophy">哲学</option>
+                <option value="travel" data-copy="community.tax.project.travel">旅行</option>
+                <option value="cooking" data-copy="community.tax.project.cooking">烹饪饮食</option>
+                <option value="digital" data-copy="community.tax.project.digital">数码技术</option>
+                <option value="media" data-copy="community.tax.project.media">影像传媒</option>
+                <option value="craft" data-copy="community.tax.project.craft">手工造物</option>
+                <option value="language" data-copy="community.tax.project.language">语言学习</option>
+                <option value="business" data-copy="community.tax.project.business">商务办公</option>
+                <option value="care" data-copy="community.tax.project.care">生活养护</option>
+                <option value="tradition" data-copy="community.tax.project.tradition">传统文化</option>
+                <option value="finance" data-copy="community.tax.project.finance">理财规划</option>
+                <option value="law" data-copy="community.tax.project.law">法务常识</option>
+                <option value="garden" data-copy="community.tax.project.garden">农林园艺</option>
+              </optgroup>
+            </select>
+          </label>
+          <label data-sub-field hidden><span data-copy="community.tax.sublabel">子项目
+            </span><select name="sub" data-sub-select></select>
+          </label>
+          <label><span data-copy="community.08">简介
+            </span><textarea name="summary" rows="3" maxlength="500"></textarea>
+          </label>
+          <label><span data-copy="community.09">第一节标题
+            </span><input name="heading" type="text" maxlength="80" required autocomplete="off">
+          </label>
+          <label><span data-copy="community.10">第一节正文
+            </span><textarea name="body" rows="5" maxlength="8000" required></textarea>
+          </label>
+ <div class="template-library">
+<p style="margin:0 0 4px"><strong>不知道从哪写？点一个模板，填空就行。</strong></p>
+<p class="meta" style="margin:0 0 10px">模板会把标题、简介、适合谁、材料工具、步骤、常见坑、成果验收、进阶下一步都搭好，你把里的空换成自己的话。已经写了的内容不会被覆盖。</p>
+<p class="template-group-label">先按类型</p>
+<div class="template-chips">
+<button type="button" data-template="course">📚 一门小课</button>
+<button type="button" data-template="insight">💡 心得复盘</button>
+<button type="button" data-template="work">🎨 作品展示</button>
+</div>
+<p class="template-group-label">生活经验</p>
+<div class="template-chips">
+<button type="button" data-template="sewing">🧵 缝纫改衣</button>
+<button type="button" data-template="baby">🍼 带娃日常</button>
+<button type="button" data-template="babyfood">🥣 宝宝辅食</button>
+<button type="button" data-template="mealprep">🥬 一周备菜</button>
+<button type="button" data-template="homecook">🍳 家常菜</button>
+<button type="button" data-template="care">🧺 收纳养护</button>
+</div>
+<p class="template-group-label">身体技能</p>
+<div class="template-chips">
+<button type="button" data-template="swim">🏊 游泳入门</button>
+<button type="button" data-template="mantis">🥋 拳法钩手</button>
+<button type="button" data-template="instrument">🎻 乐器练习</button>
+<button type="button" data-template="fitness">🏃 居家锻炼</button>
+</div>
+<p class="template-group-label">创作与出行</p>
+<div class="template-chips">
+<button type="button" data-template="video">🎬 拍照剪辑</button>
+<button type="button" data-template="travel">🧭 旅行攻略</button>
+<button type="button" data-template="craft">✂️ 手工造物</button>
+<button type="button" data-template="garden">🌱 阳台园艺</button>
+<button type="button" data-template="language">🗣️ 语言学习</button>
+</div>
+<p class="template-group-label">只补一段</p>
+<div class="template-chips">
+<button type="button" data-template-chip="steps">步骤清单</button>
+<button type="button" data-template-chip="materials">材料清单</button>
+<button type="button" data-template-chip="pitfalls">常见坑</button>
+<button type="button" data-template-chip="audience">适合谁</button>
+<button type="button" data-template-chip="check">成果验收</button>
+<button type="button" data-template-chip="next">进阶下一步</button>
+</div>
+</div>
+          <label><span>适合谁 / 开始前准备
+            </span><textarea name="materials" rows="2" maxlength="500" placeholder="适合零基础；开始前准备好……"></textarea>
+          </label>
+          <div class="publish-preview" data-publish-preview aria-label="发布预览">
+            <p class="badge">预览 · 发布后长这样</p>
+            <div data-preview-media></div>
+            <h3 data-preview-title>你的标题会出现在这里</h3>
+            <p data-preview-summary>简介会出现在这里。</p>
+            <p class="meta" data-preview-meta>你 · 课程</p>
+ <div class="preview-body" data-preview-body></div>
+          </div>
+          <button class="primary-btn" type="submit" data-copy="community.11">发布到社区</button>
+        </form>
+        <p data-publish-status class="status-line" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <p data-copy="site.footer">化山湖 · 技能交流空间。邀请登录和社区提交已经可以使用。我的学习心得默认只留在自己账户，未同意不公开。示例课程的视频和外链还没有配置。</p>
+      <p class="device-note" data-copy="site.device-note">如果这是共用电脑，离开前请清除本机数据。</p>
+      <p><button class="text-btn" type="button" data-clear-local data-copy="site.clear">清除这台设备上的本机数据</button> <span data-clear-status aria-live="polite"></span></p>
+    </footer>
+  </div>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/links.js"></script>
+  <script src="assets/js/auth-config.js"></script>
+  <script src="assets/js/authing.js"></script>
+  <script src="assets/js/cloudbase-config.js"></script>
+  <script src="assets/js/cloudbase-api.js?v=upload20261231"></script>
+  <script src="assets/js/site.js?v=upload20261231"></script>
+  <script src="assets/js/taxonomy.js"></script>
+  <script src="assets/js/community.js"></script>
+  <script src="assets/js/publish.js?v=templates20261231"></script>
+  <script src="assets/js/copy.js?v=editfix20261231"></script>
+  <script src="assets/js/admin.js?v=editfix20261231"></script>
+</body>
+</html>

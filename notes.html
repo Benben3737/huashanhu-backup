@@ -5,13 +5,51 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="把学习进度和感悟保存在本机。默认不共享。">
-  <title>学习笔记 · 化山湖</title>
+  <meta name="description" content="学完课程整理心得，存进自己账户随时查；经你同意才发到课程评论反馈区。">
+  <title>我的学习 · 化山湖</title>
   <link rel="icon" href="favicon.svg?v=n3-20261225" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/img/logo-square.png?v=n3-20261225">
-  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/site.css?v=mobilemenu20270101">
+  <script src="assets/js/copy-data.js"></script>
+  <script>
+  (function(){try{var d=window.__HSH_COPY__||{copies:{},hidden:[],version:0};
+  try{var c=JSON.parse(localStorage.getItem("hsh.copy.v1")||"null");if(c&&(c.version||0)>(d.version||0))d=c;}catch(e){}
+  window.__HSH_COPY__=d;var hidden={};(d.hidden||[]).forEach(function(k){hidden[k]=1;});
+  function applyOne(el){var k=el.getAttribute("data-copy");if(!k)return;
+  if(hidden[k]){el.style.display="none";return;}
+  if(Object.prototype.hasOwnProperty.call(d.copies||{},k))el.textContent=d.copies[k];}
+  window.__HSH_APPLY_COPY__=function(root){(root.querySelectorAll?root.querySelectorAll("[data-copy]"):[]).forEach(applyOne);};
+  if((d.version||0)>0&&window.MutationObserver){var ob=new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.hasAttribute&&n.hasAttribute("data-copy"))applyOne(n);if(n.querySelectorAll)n.querySelectorAll("[data-copy]").forEach(applyOne);});});});
+  ob.observe(document.documentElement,{childList:true,subtree:true});window.__HSH_COPY_OBSERVER__=ob;}
+  
+  /* 登录身份首屏同步:解析期就把欢迎/身份写好,不等异步脚本,刷新不闪不卡 */
+  var sess=null;try{sess=JSON.parse(sessionStorage.getItem("huashanhu.authing.session")||"null");if(sess&&(!sess.exp||sess.exp*1000<=Date.now()))sess=null;}catch(e){sess=null;}
+  var isAdmin=false;try{isAdmin=!!(sess&&sess.email&&localStorage.getItem("hsh.admin.v1")===sess.email);}catch(e){}
+  if(sess){
+    var who=sess.name||(sess.email||"").split("@")[0]||"受邀成员";
+    var role=isAdmin?"站主 · 管理员":"受邀成员";
+    window.__HSH_IDENTITY__={who:who,email:sess.email||"",role:role,isAdmin:isAdmin};
+    var paintId=function(n){
+      if(!n||n.nodeType!==1)return;
+      var banner=n.classList&&n.classList.contains("proto-banner")?n:(n.querySelector?n.querySelector(".proto-banner"):null);
+      if(banner&&!banner.hasAttribute("data-id-done")){banner.setAttribute("data-id-done","1");banner.removeAttribute("data-copy");banner.textContent="欢迎你，"+who+(sess.email?"（"+sess.email+"）":"")+" · "+role;}
+      var login=n.querySelector?n.querySelector('.header-actions a[href="invite.html"]'):null;
+      if(login&&!login.hasAttribute("data-id-done")){login.setAttribute("data-id-done","1");login.removeAttribute("data-copy");login.textContent=who;login.title=(sess.email||who)+" · "+role;login.href="notes.html";}
+      if(isAdmin){
+        var nav=n.querySelector?n.querySelector("#site-nav"):null;
+        if(nav&&!nav.querySelector("[data-admin-nav]")){var a=document.createElement("a");a.href="admin.html";a.textContent="监控";a.setAttribute("data-admin-nav","");if(/admin\.html$/.test(location.pathname))a.setAttribute("aria-current","page");nav.appendChild(a);}
+        var acts=n.querySelector?n.querySelector(".header-actions"):null;
+        if(acts&&!acts.querySelector("[data-admin-edit-toggle]")){var b=document.createElement("button");b.type="button";b.className="text-btn";b.textContent="编辑文字";b.setAttribute("data-admin-edit-toggle","");acts.appendChild(b);}
+      }
+    };
+    var io2=null;if(window.MutationObserver){io2=new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(paintId);});});io2.observe(document.documentElement,{childList:true,subtree:true});}
+    document.addEventListener("DOMContentLoaded",function(){paintId(document.body);if(io2)io2.disconnect();});
+  }
+}catch(e){}})();
+  </script>
+<link rel="stylesheet" href="assets/css/mobile.css?v=mobiledensity20270101">
 </head>
-<body>
+<body class="page-community-light">
   <a class="skip" href="#content" data-copy="site.skip">跳到主要内容</a>
   <div class="ink-field" aria-hidden="true">
     <svg class="ink-wash" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
@@ -27,96 +65,103 @@
   </div>
   <div data-inert-root>
     <header class="site-header">
-      <a class="brand" href="index.html" aria-label="化山湖，技能学习空间">
-        <img src="assets/img/mark.svg?v=n3t-20261228" alt="" width="56" height="56">
-        <span><strong data-copy="site.brand">化山湖</strong><small data-copy="site.tagline">技能学习空间</small></span>
+      <a class="brand" href="index.html" aria-label="化山湖，技能交流空间">
+        <img src="assets/img/mark.svg?v=polish20261231" alt="" width="68" height="68">
+        <span><strong data-copy="site.brand">化山湖</strong><small data-copy="site.tagline">技能交流空间</small></span>
       </a>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="打开菜单"><span data-menu-label>菜单</span></button>
-      <nav id="site-nav" class="site-nav" aria-label="主导航"><a href="index.html" data-copy="site.nav.home">首页</a><a href="community.html" data-copy="site.nav.community">社区课程作品</a><a href="notes.html" aria-current="page" data-copy="site.nav.notes">学习笔记</a><a href="points.html" data-copy="site.nav.points">积分</a><a href="about.html" data-copy="site.nav.about">关于</a></nav>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="菜单"><span class="menu-bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
+      <nav id="site-nav" class="site-nav" aria-label="主导航"><a href="index.html" data-copy="site.nav.home">首页</a><a href="community.html" data-copy="site.nav.community">社区·技能</a><a href="notes.html" aria-current="page" data-copy="site.nav.notes">我的学习</a><a href="points.html" data-copy="site.nav.points">积分</a><a href="about.html" data-copy="site.nav.about">关于</a></nav>
       <div class="header-actions">
         <a class="text-btn" href="invite.html" data-copy="site.nav.login">邀请登录</a>
       </div>
     </header>
-    <p class="proto-banner" data-copy="site.banner">标成「示例」的课程、作者和评价不是真实用户内容。你写下的内容只在这台浏览器里，默认不共享。</p>
+    <p class="proto-banner" data-copy="site.banner">欢迎</p>
         <main id="content" class="shell">
       <header class="page-head">
-        <p class="kicker" data-copy="notes.01">笔记</p>
-        <h1 data-copy="notes.02">学习笔记</h1>
-        <p class="lede" data-copy="notes.03">记下你学了谁的分享、哪一门、哪个领域，以及进度、感悟和对课程的感受。默认只留在这台设备。学习进度不会公开。</p>
+        <p class="kicker">我的 · 学习</p>
+        <h1>学完一门，<br>把心得留下来。</h1>
+        <p class="lede">这里是你的学习整理区：学完课程写下进度和心得，存进自己账户随时回来查。默认只有你自己看得到；你点头同意，才把这一条发到对应课程的评论反馈区。</p>
+        <div class="stats-row" aria-label="我的学习现状"><div><b data-stat-notes>0</b><span>条心得笔记</span></div><div><b data-stat-shared>0</b><span>已发到反馈区</span></div><div><b>私密</b><span>未同意不公开</span></div></div>
       </header>
       <div data-notes-app>
+        <p class="welcome-line" data-welcome hidden></p>
         <p data-storage-note class="status-line" aria-live="polite"></p>
-        <form class="composer" data-note-form>
-          <label><span data-copy="notes.04">学了谁的分享
-            </span><input name="sharer" type="text" maxlength="80" autocomplete="off">
-          </label>
-          <label><span data-copy="notes.05">哪一门课
-            </span><input name="course" type="text" maxlength="80" autocomplete="off">
-          </label>
-          <label><span data-copy="notes.06">项目
-            </span><select name="domain">
-              <option value="" selected data-copy="community.tax.choose">选择项目</option>
-              <optgroup label="技术侧">
-                <option value="music" data-copy="community.tax.project.music">音乐</option>
-                <option value="art" data-copy="community.tax.project.art">美术</option>
-                <option value="body" data-copy="community.tax.project.body">身体修习</option>
-                <option value="mind" data-copy="community.tax.project.mind">心灵修习</option>
-                <option value="medicine" data-copy="community.tax.project.medicine">医</option>
-                <option value="esoteric" data-copy="community.tax.project.esoteric">玄术</option>
-              </optgroup>
-              <optgroup label="经验侧">
-                <option value="philosophy" data-copy="community.tax.project.philosophy">哲学</option>
-                <option value="travel" data-copy="community.tax.project.travel">旅行</option>
-                <option value="cooking" data-copy="community.tax.project.cooking">烹饪饮食</option>
-                <option value="digital" data-copy="community.tax.project.digital">数码技术</option>
-                <option value="media" data-copy="community.tax.project.media">影像传媒</option>
-                <option value="craft" data-copy="community.tax.project.craft">手工造物</option>
-                <option value="language" data-copy="community.tax.project.language">语言学习</option>
-                <option value="business" data-copy="community.tax.project.business">商务办公</option>
-                <option value="care" data-copy="community.tax.project.care">生活养护</option>
-                <option value="tradition" data-copy="community.tax.project.tradition">传统文化</option>
-                <option value="finance" data-copy="community.tax.project.finance">理财规划</option>
-                <option value="law" data-copy="community.tax.project.law">法务常识</option>
-                <option value="garden" data-copy="community.tax.project.garden">农林园艺</option>
-              </optgroup>
-            </select>
-          </label>
-          <label data-sub-field hidden><span data-copy="community.tax.sublabel">子项目
-            </span><select name="sub" data-sub-select></select>
-          </label>
-          <label><span data-copy="notes.07">学习进度（仅自己可见）
-            </span><input name="progress" type="text" maxlength="120" autocomplete="off">
-          </label>
-          <label><span data-copy="notes.08">学习感悟（私人笔记，不会进入评价）
-            </span><textarea name="reflection" rows="5"></textarea>
-          </label>
-          <label><span data-copy="notes.09">对课程的感受（与私人笔记分开）
-            </span><textarea name="feeling" rows="4"></textarea>
-          </label>
-          <label class="check-row">
-            <input name="shareFeeling" type="checkbox">
-            <span data-copy="notes.10">我主动允许把上面这段课程感受纳入课程评价预览。默认不勾选。不勾选时，感受、感悟和进度都不会进入评价。</span>
-          </label>
-          <div class="actions">
-            <button class="primary-btn" type="submit" data-copy="notes.11">保存到本机</button>
-            <button class="ghost-btn" type="button" data-new-note data-copy="notes.12">新的一条</button>
-            <button class="ghost-btn" type="button" data-print-note data-copy="notes.13">打印 / 另存为 PDF</button>
+        <section aria-labelledby="tpl-title">
+          <div class="wall-head"><h2 id="tpl-title">选个模板，填空就行</h2><a class="primary-btn publish-entry" href="community.html">＋ 去社区找课学</a></div>
+          <div class="template-grid">
+            <button class="template-card" type="button" data-pick-template="text" aria-pressed="true"><div class="card-thumb" style="--c:#8ecfc8" aria-hidden="true"><span>文字型</span></div><h3>文字型</h3><p>题旨、展开、例子、收束。</p></button>
+            <button class="template-card" type="button" data-pick-template="experience" aria-pressed="false"><div class="card-thumb" style="--c:#d8b26a" aria-hidden="true"><span>经验型</span></div><h3>经验型</h3><p>背景、经过、收获、提醒。</p></button>
+            <button class="template-card" type="button" data-pick-template="technical" aria-pressed="false"><div class="card-thumb" style="--c:#93b8d8" aria-hidden="true"><span>技术型</span></div><h3>技术型</h3><p>结果、准备、步骤、检查、易错处。</p></button>
           </div>
-          <p data-note-status class="status-line" role="status" aria-live="polite">尚未保存。自动保存也只写在这台设备，不会共享。</p>
-        </form>
-        <section class="section" aria-labelledby="note-list-title">
-          <h2 id="note-list-title" data-copy="notes.14">本机记录</h2>
-          <ul class="draft-list" data-note-list></ul>
         </section>
-        <section class="section" aria-labelledby="review-title">
-          <h2 id="review-title" data-copy="notes.15">课程评价预览</h2>
-          <p data-copy="notes.16">仅本机，不是真实发布。这里只出现你勾选同意后的课程感受。私人感悟和学习进度不会被带出来。</p>
-          <ul class="review-list" data-review-list></ul>
+        <section class="bright-card" aria-labelledby="write-title">
+          <p class="kicker">整理</p><h2 id="write-title">写一条学习心得</h2>
+          <form class="composer" data-note-form>
+            <p>当前模板：<strong data-template-name>文字型</strong></p>
+            <label><span>标题</span><input name="title" type="text" maxlength="80" autocomplete="off" placeholder="比如：钩手这一课，我终于摸到门了"></label>
+            <label><span>哪一门课</span><input name="course" type="text" maxlength="80" autocomplete="off" list="course-list" placeholder="填课程名，或从已发布课程里选"><datalist id="course-list" data-course-list></datalist></label>
+            <label><span>学了谁的分享</span><input name="sharer" type="text" maxlength="80" autocomplete="off"></label>
+            <label><span>项目</span><select name="domain"><option value="" selected>选择项目</option>
+              <optgroup label="技术侧"><option value="music">音乐</option><option value="art">美术</option><option value="body">身体修习</option><option value="mind">心灵修习</option><option value="medicine">医</option><option value="esoteric">玄术</option></optgroup>
+              <optgroup label="经验侧"><option value="philosophy">哲学</option><option value="travel">旅行</option><option value="cooking">烹饪饮食</option><option value="digital">数码技术</option><option value="media">影像传媒</option><option value="craft">手工造物</option><option value="language">语言学习</option><option value="business">商务办公</option><option value="care">生活养护</option><option value="tradition">传统文化</option><option value="finance">理财规划</option><option value="law">法务常识</option><option value="garden">农林园艺</option></optgroup></select></label>
+            <label data-sub-field hidden><span>子项目</span><select name="sub" data-sub-select></select></label>
+            <label><span>学习进度（仅自己可见）</span><input name="progress" type="text" maxlength="120" autocomplete="off" placeholder="学到第几节、练到哪一步"></label>
+            <label><span data-summary-label>想说清的一句话</span><textarea name="summary" rows="2"></textarea></label>
+            <label data-materials-field hidden><span>开始前准备</span><textarea name="materials" rows="2"></textarea></label>
+            <label><span>心得整理（私人笔记，不同意不会公开）</span><textarea name="reflection" rows="7" placeholder="点上面模板，结构会填进来，照着填空就行。"></textarea></label>
+            <label><span>对课程的感受（发到反馈区时用这一段）</span><textarea name="feeling" rows="4" placeholder="这门课对你有什么用、哪里讲得好、哪里还想再问。"></textarea></label>
+            <label class="check-row"><input name="shareFeeling" type="checkbox"><span>我同意把这条心得发到这门课的评论反馈区。不勾选时，心得、感受和进度都只留在我的账户里。</span></label>
+            <div class="actions">
+              <button class="primary-btn" type="submit">保存到我的账户</button>
+              <button class="ghost-btn" type="button" data-share-feedback>同意并一键发到课程反馈区</button>
+              <button class="ghost-btn" type="button" data-new-note>新的一条</button>
+            </div>
+            <p data-note-status class="status-line" role="status" aria-live="polite">未登录时先存这台设备草稿；邀请登录后保存进账户，换设备也能查。</p>
+          </form>
+        </section>
+        <section aria-labelledby="note-list-title">
+          <div class="wall-head"><h2 id="note-list-title">我的心得笔记</h2></div>
+          <div class="card-grid" data-note-list></div>
+        </section>
+
+        <section class="bright-card" data-workshop aria-labelledby="workshop-title">
+          <p class="kicker">课程工坊</p><h2 id="workshop-title">做你自己的课程页面</h2>
+          <p>发布课程即自动开通你的工坊隔间,全部权限归你,不用申请站主开。你只能编辑部署自己的课程,接口每次验登录身份和课程编号,别人的课和主站都够不着。站主只审核发布内容,违规可下架。</p>
+          <ol class="ws-steps">
+            <li><b>选课</b>:选一门你发布的课程,隔间就是这门课。</li>
+            <li><b>做页面</b>:描述需求生成草稿,或直接改页面;可放模型文件(glb/gltf/obj/stl/ply/usdz,50MB 内)。</li>
+            <li><b>预览</b>:脚本在隔离区运行,碰不到主站登录和别人数据。</li>
+            <li><b>保存/提交</b>:草稿只有你能改;提交后站主审核,通过挂到课程页,学员刷新就能看。</li>
+          </ol>
+          <form class="composer" onsubmit="return false">
+            <label><span>我的课程</span><select data-ws-course><option value="">登录后读取你的课程</option></select></label>
+            <p data-ws-state class="status-line" aria-live="polite"></p>
+            <label><span>描述你想要的页面</span><textarea data-ws-prompt rows="3" placeholder="比如:一个可以旋转看的肌肉模型页,点部位显示说明,下面三道练习题"></textarea></label>
+            <div class="actions"><button class="primary-btn" type="button" data-ws-generate>生成页面草稿</button><button class="ghost-btn" type="button" data-ws-preview-btn>预览</button></div>
+            <label><span>页面内容(可直接改)</span><textarea data-ws-html rows="10" spellcheck="false" placeholder="生成的页面会出现在这里,也可以粘贴你自己写的页面"></textarea></label>
+            <label><span>模型文件</span><input type="file" data-ws-model accept=".glb,.gltf,.obj,.stl,.ply,.usdz"></label>
+            <p data-ws-model-info class="status-line">还没放模型文件。</p>
+            <iframe data-ws-preview sandbox="allow-scripts" title="课程工坊预览" style="width:100%;min-height:420px;border:1px solid rgba(0,0,0,.12);border-radius:18px;background:#fff"></iframe>
+            <div class="actions"><button class="ghost-btn" type="button" data-ws-save>保存草稿</button><button class="primary-btn" type="button" data-ws-submit>提交审核发布</button></div>
+            <p data-ws-status class="status-line" role="status" aria-live="polite"></p>
+          </form>
+          <div data-ws-pending></div>
+          <hr>
+          <h3>让你的 Muse 来做</h3>
+          <p>生成一枚专属令牌给你的 Muse,它凭令牌接工坊接口操作你自己的课程:读课程、改页面、放模型、提交审核。令牌只限本人课程,30 天到期,可随时撤销,不要发给别人。</p>
+          <div class="actions"><button class="ghost-btn" type="button" data-ws-token-create>生成令牌给我的 Muse</button></div>
+          <div data-ws-token-box hidden></div>
+          <div data-ws-token-list></div>
+        </section>
+        <section aria-labelledby="feedback-title">
+          <div class="wall-head"><h2 id="feedback-title">课程评论反馈区</h2></div>
+          <p class="lede">大家经本人同意发到课程下的心得感受。没同意的笔记不会出现在这里。</p>
+          <div class="card-grid" data-feedback-list></div>
         </section>
       </div>
     </main>
     <footer class="site-footer">
-      <p data-copy="site.footer">化山湖 · 技能学习空间。邀请登录和社区提交已经可以使用。学习笔记和本机草稿默认只留在这台设备上。示例课程的视频和外链还没有配置。</p>
+      <p data-copy="site.footer">化山湖 · 技能交流空间。邀请登录和社区提交已经可以使用。我的学习心得默认只留在自己账户，未同意不公开。示例课程的视频和外链还没有配置。</p>
       <p class="device-note" data-copy="site.device-note">如果这是共用电脑，离开前请清除本机数据。</p>
       <p><button class="text-btn" type="button" data-clear-local data-copy="site.clear">清除这台设备上的本机数据</button> <span data-clear-status aria-live="polite"></span></p>
     </footer>
@@ -124,13 +169,27 @@
   <script src="assets/js/store.js"></script>
   <script src="assets/js/api.js"></script>
   <script src="assets/js/links.js"></script>
-  <script src="assets/js/site.js"></script>
+  <script src="assets/js/site.js?v=menu20261231"></script>
   <script src="assets/js/taxonomy.js"></script>
-  <script src="assets/js/notes-app.js"></script>
+  <script src="assets/js/notes-app.js?v=mylearn20261231"></script>
   <script src="assets/js/auth-config.js"></script>
-  <script src="assets/js/authing.js"></script>
+  <script src="assets/js/authing.js?v=mylearn20261231"></script>
   <script src="assets/js/cloudbase-config.js"></script>
-  <script src="assets/js/cloudbase-api.js"></script>
-  <script src="assets/js/copy.js"></script>
+  <script src="assets/js/cloudbase-api.js?v=workshop20261231"></script>
+  <script src="assets/js/workshop.js?v=workshop20261231"></script>
+  <script src="assets/js/copy.js?v=editfix20261231"></script>
+  <script src="assets/js/admin.js?v=editfix20261231"></script>
+
+  <div class="login-modal" data-login-modal hidden role="dialog" aria-modal="true" aria-labelledby="login-modal-title">
+    <div class="login-modal-card">
+      <p class="kicker">我的 · 学习</p>
+      <h2 id="login-modal-title">欢迎回来</h2>
+      <p>我的学习按你的账户保存心得。请输入受邀邮箱，我们带你去完成邀请登录验证。</p>
+      <label><span>受邀邮箱</span><input type="email" data-login-email placeholder="you@example.com" autocomplete="email"></label>
+      <button class="primary-btn" type="button" data-login-go>去验证登录</button>
+      <button class="ghost-btn" type="button" data-login-skip>先看看，稍后登录</button>
+      <p class="status-line" data-login-msg aria-live="polite">邀请制：只有站主预先添加的受邀邮箱能登录。未登录时心得只存这台设备。</p>
+    </div>
+  </div>
 </body>
 </html>

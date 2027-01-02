@@ -10,7 +10,8 @@
   <link rel="icon" href="favicon.svg?v=n3-20261225" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/img/logo-square.png?v=n3-20261225">
   <meta property="og:image" content="assets/img/logo-horizontal.png?v=n3-20261225">
-  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="preload" as="image" href="assets/img/mark.svg?v=polish20261231" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/site.css?v=mobilemenu20270101">
 <style>
 /* 星光粒子层与指针形态（首页） */
 #star-field { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
@@ -21,7 +22,7 @@ body a, body button, body summary, body [role="button"] { cursor: default !impor
    --muted/--banner-ink 为深底小字对比度修复色（辉光+雾层叠加最坏底色下仍≥4.5:1，见修复报告） */
 :root{--fs-title1:28px;--fs-title2:22px;--fs-title3:20px;--fs-body:17px;--fs-callout:16px;--fs-sub:15px;--fs-footnote:13px;--fs-caption1:12px;--fs-caption2:11px;--fs-display:clamp(44px,6.4vw,76px);--muted:#a8bcae;--banner-ink:#b7d2ca;--lake:#8ecfc8;--touch:44px;--radius-card:24px}
 body{background:#0a1210;background-image:radial-gradient(900px 480px at 18% -6%,rgba(142,207,200,.14),transparent 60%),radial-gradient(760px 420px at 88% 8%,rgba(216,178,110,.08),transparent 60%)}
-.site-header{position:sticky;top:0;z-index:20;width:100%;max-width:none;margin:0;padding:8px clamp(16px,5vw,64px);background:rgba(10,18,16,.72);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border-bottom:1px solid rgba(142,207,200,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.site-header{position:sticky;top:0;z-index:20;width:100%;max-width:none;margin:0;padding:8px clamp(16px,5vw,64px);background:#0d1714;backdrop-filter:none;-webkit-backdrop-filter:none;isolation:isolate;contain:layout;border-bottom:1px solid rgba(142,207,200,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
 .brand strong{font-size:var(--fs-title3);letter-spacing:.14em}.brand small{font-size:var(--fs-caption2);letter-spacing:.32em}
 .site-nav a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;border-bottom:none;color:#cfd8cf;font-size:var(--fs-sub);transition:background .3s,color .3s}
 .site-nav a:hover{background:rgba(142,207,200,.1);color:#fff}
@@ -92,6 +93,44 @@ body{background:#0a1210;background-image:radial-gradient(900px 480px at 18% -6%,
 @media(prefers-reduced-motion:reduce){.hero h1,.hero-card.beam:before,.horizon .ridge,.horizon .ripple{animation:none!important}.horizon .ridge{stroke-dashoffset:0}.reveal{opacity:1;transform:none;transition:none}.domain-card,.primary-btn,.ghost-btn,.ghost-btn:after,.domain-card:before,.site-nav a{transition:none}}
 </style>
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+  <script src="assets/js/copy-data.js"></script>
+  <script>
+  (function(){try{var d=window.__HSH_COPY__||{copies:{},hidden:[],version:0};
+  try{var c=JSON.parse(localStorage.getItem("hsh.copy.v1")||"null");if(c&&(c.version||0)>(d.version||0))d=c;}catch(e){}
+  window.__HSH_COPY__=d;var hidden={};(d.hidden||[]).forEach(function(k){hidden[k]=1;});
+  function applyOne(el){var k=el.getAttribute("data-copy");if(!k)return;
+  if(hidden[k]){el.style.display="none";return;}
+  if(Object.prototype.hasOwnProperty.call(d.copies||{},k))el.textContent=d.copies[k];}
+  window.__HSH_APPLY_COPY__=function(root){(root.querySelectorAll?root.querySelectorAll("[data-copy]"):[]).forEach(applyOne);};
+  if((d.version||0)>0&&window.MutationObserver){var ob=new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.hasAttribute&&n.hasAttribute("data-copy"))applyOne(n);if(n.querySelectorAll)n.querySelectorAll("[data-copy]").forEach(applyOne);});});});
+  ob.observe(document.documentElement,{childList:true,subtree:true});window.__HSH_COPY_OBSERVER__=ob;}
+  
+  /* 登录身份首屏同步:解析期就把欢迎/身份写好,不等异步脚本,刷新不闪不卡 */
+  var sess=null;try{sess=JSON.parse(sessionStorage.getItem("huashanhu.authing.session")||"null");if(sess&&(!sess.exp||sess.exp*1000<=Date.now()))sess=null;}catch(e){sess=null;}
+  var isAdmin=false;try{isAdmin=!!(sess&&sess.email&&localStorage.getItem("hsh.admin.v1")===sess.email);}catch(e){}
+  if(sess){
+    var who=sess.name||(sess.email||"").split("@")[0]||"受邀成员";
+    var role=isAdmin?"站主 · 管理员":"受邀成员";
+    window.__HSH_IDENTITY__={who:who,email:sess.email||"",role:role,isAdmin:isAdmin};
+    var paintId=function(n){
+      if(!n||n.nodeType!==1)return;
+      var banner=n.classList&&n.classList.contains("proto-banner")?n:(n.querySelector?n.querySelector(".proto-banner"):null);
+      if(banner&&!banner.hasAttribute("data-id-done")){banner.setAttribute("data-id-done","1");banner.removeAttribute("data-copy");banner.textContent="欢迎你，"+who+(sess.email?"（"+sess.email+"）":"")+" · "+role;}
+      var login=n.querySelector?n.querySelector('.header-actions a[href="invite.html"]'):null;
+      if(login&&!login.hasAttribute("data-id-done")){login.setAttribute("data-id-done","1");login.removeAttribute("data-copy");login.textContent=who;login.title=(sess.email||who)+" · "+role;login.href="notes.html";}
+      if(isAdmin){
+        var nav=n.querySelector?n.querySelector("#site-nav"):null;
+        if(nav&&!nav.querySelector("[data-admin-nav]")){var a=document.createElement("a");a.href="admin.html";a.textContent="监控";a.setAttribute("data-admin-nav","");if(/admin\.html$/.test(location.pathname))a.setAttribute("aria-current","page");nav.appendChild(a);}
+        var acts=n.querySelector?n.querySelector(".header-actions"):null;
+        if(acts&&!acts.querySelector("[data-admin-edit-toggle]")){var b=document.createElement("button");b.type="button";b.className="text-btn";b.textContent="编辑文字";b.setAttribute("data-admin-edit-toggle","");acts.appendChild(b);}
+      }
+    };
+    var io2=null;if(window.MutationObserver){io2=new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(paintId);});});io2.observe(document.documentElement,{childList:true,subtree:true});}
+    document.addEventListener("DOMContentLoaded",function(){paintId(document.body);if(io2)io2.disconnect();});
+  }
+}catch(e){}})();
+  </script>
+<link rel="stylesheet" href="assets/css/mobile.css?v=mobiledensity20270101">
 </head>
 <body>
   <a class="skip" href="#content" data-copy="site.skip">跳到主要内容</a>
@@ -110,26 +149,26 @@ body{background:#0a1210;background-image:radial-gradient(900px 480px at 18% -6%,
   </div>
   <div data-inert-root>
     <header class="site-header">
-      <a class="brand" href="index.html" aria-label="化山湖，技能学习空间">
-        <img src="assets/img/mark.svg?v=n3t-20261228" alt="" aria-hidden="true" width="56" height="56">
-        <span><strong data-copy="site.brand">化山湖</strong><small data-copy="site.tagline">技能学习空间</small></span>
+      <a class="brand" href="index.html" aria-label="化山湖，技能交流空间">
+        <img src="assets/img/mark.svg?v=polish20261231" alt="" aria-hidden="true" width="68" height="68">
+        <span><strong data-copy="site.brand">化山湖</strong><small data-copy="site.tagline">技能交流空间</small></span>
       </a>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="打开菜单"><span data-menu-label>菜单</span></button>
-      <nav id="site-nav" class="site-nav" aria-label="主导航"><a href="index.html" aria-current="page" data-copy="site.nav.home">首页</a><a href="community.html" data-copy="site.nav.community">社区课程作品</a><a href="notes.html" data-copy="site.nav.notes">学习笔记</a><a href="points.html" data-copy="site.nav.points">积分</a><a href="about.html" data-copy="site.nav.about">关于</a></nav>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="菜单"><span class="menu-bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
+      <nav id="site-nav" class="site-nav" aria-label="主导航"><a href="index.html" aria-current="page" data-copy="site.nav.home">首页</a><a href="community.html" data-copy="site.nav.community">社区·技能</a><a href="notes.html" data-copy="site.nav.notes">我的学习</a><a href="points.html" data-copy="site.nav.points">积分</a><a href="about.html" data-copy="site.nav.about">关于</a></nav>
       <div class="header-actions">
         <a class="text-btn" href="invite.html" data-copy="site.nav.login">邀请登录</a>
       </div>
     </header>
-    <p class="proto-banner" data-copy="site.banner">标成「示例」的课程、作者和评价不是真实用户内容。你写下的内容只在这台浏览器里，默认不共享。</p>
+    <p class="proto-banner" data-copy="site.banner">欢迎</p>
     <main id="content" class="shell">
       <section class="hero">
         <div>
           <p class="kicker" data-copy="index.01">这是一个</p>
-          <h1 data-copy="index.02">技能学习空间</h1>
-          <p class="lede" data-copy="index.03">每个人都可以在这里分享自己的技能与心得，也可以学习别人的分享——把自己会的东西发出来，被更多人看见；看到感兴趣的内容，就去交流、去学习。在这里，人人既是分享者，也是学习者，互相交流，一起进步。</p>
+          <h1 data-copy="index.02">技能交流空间</h1>
+          <p class="lede" data-copy="index.03">「化山湖」是一个个人工作室类型的技能交流空间，也是一座持续生长的个人知识库。这里不只放成果，更放过程：学一门技能、教一门课、做一件作品的全过程，都被留成档案。音乐是目前内容最完整的一个模块，之后还会有其他兴趣与领域陆续进来——这个平台就是为它们留的位置。</p>
           <div class="actions">
-            <a class="primary-btn magnet" href="community.html" data-copy="index.04">去社区课程作品</a>
-            <a class="ghost-btn" href="notes.html" data-copy="index.05">写学习笔记</a>
+            <a class="primary-btn magnet" href="community.html" data-copy="index.04">去社区技能模块</a>
+            <a class="ghost-btn" href="notes.html" data-copy="index.05">去我的学习</a>
             <a class="ghost-btn" href="invite.html" data-copy="index.06">邀请登录</a>
           </div>
         <p class="motto">山以峰谷砺行路，湖以幽深蓄本心，化在人进退之间。</p>
@@ -137,24 +176,24 @@ body{background:#0a1210;background-image:radial-gradient(900px 480px at 18% -6%,
         <aside class="hero-card beam" aria-labelledby="hero-card-title">
           <div class="horizon-wrap">
           <svg class="horizon" viewBox="0 0 320 96" aria-hidden="true">
-            <path class="ridge" d="M8 70 L70 42 L112 62 L176 24 L230 58 L312 36" fill="none" stroke="#e6e2d8" stroke-width="1.4"/>
+            <path class="ridge" d="M8 64 L69 36 L117 55 L180 18 C202 30 232 52 260 59 L312 59" fill="none" stroke="#e6e2d8" stroke-width="1.4"/>
             <path class="ripple" d="M8 80c28 6 48-6 78 0s52 6 80 0 40-6 70 0 48 6 76 0" fill="none" stroke="#8ecfc8" stroke-width="1.2"/><path class="ripple r2" d="M8 88c28 6 48-6 78 0s52 6 80 0 40-6 70 0 48 6 76 0" fill="none" stroke="#8ecfc8" stroke-width="1.1"/>
           </svg>
           <canvas class="hero-starlight" aria-label="可拖动的技能星光，拖动查看社区技能模块"></canvas>
           </div>
           <p class="kicker" data-copy="index.07">在这里</p>
-          <h2 id="hero-card-title" data-copy="index.08">分享，也学习。</h2>
+          <h2 id="hero-card-title" data-copy="index.08">登山历谷，潜湖化心</h2>
           <ol>
             <li data-copy="index.09">把自己会的整理出来</li>
             <li data-copy="index.10">看见别人的分享</li>
             <li data-copy="index.11">记下自己的学习</li>
-            <li data-copy="index.12">等后台接通后再真正公开</li>
+            <li data-copy="index.12">往复</li>
           </ol>
         </aside>
       </section>
       <section class="section reveal" aria-labelledby="domains-title">
-        <h2 id="domains-title" data-copy="index.tax.heading">从两侧进入项目</h2>
-        <p class="lede" data-copy="index.tax.lede">社区目录按技术侧和经验侧分项目。点进去是项目条目，不是正在发生的课堂。还没有内容的项目保持空白。</p>
+        <h2 id="domains-title" data-copy="index.tax.heading">·社区技能模块</h2>
+        <p class="lede" data-copy="index.tax.lede">社区目录按技术侧和经验侧分项目，还没有内容的项目保持空白。</p>
         <div class="domain-grid">
           <a class="domain-card ink tilt spot" href="community.html?side=tech#side-tech"><p class="kicker" data-copy="index.tax.tech.kicker">技术侧</p><h2 data-copy="index.tax.tech.title">进入技术侧</h2><p data-copy="index.tax.tech.body">音乐、美术、身体修习、心灵修习、医、玄术。</p><span class="go">进入技术侧 →</span></a>
           <a class="domain-card moss tilt spot" href="community.html?side=experience#side-experience"><p class="kicker" data-copy="index.tax.experience.kicker">经验侧</p><h2 data-copy="index.tax.experience.title">进入经验侧</h2><p data-copy="index.tax.experience.body">哲学、旅行、烹饪饮食，以及这一侧其余项目。</p><span class="go">进入经验侧 →</span></a>
@@ -167,7 +206,7 @@ body{background:#0a1210;background-image:radial-gradient(900px 480px at 18% -6%,
       </section>
     </main>
     <footer class="site-footer">
-      <p data-copy="site.footer">化山湖 · 技能学习空间。邀请登录和社区提交已经可以使用。学习笔记和本机草稿默认只留在这台设备上。示例课程的视频和外链还没有配置。</p>
+      <p data-copy="site.footer">化山湖 · 技能交流空间。邀请登录和社区提交已经可以使用。我的学习心得默认只留在自己账户，未同意不公开。示例课程的视频和外链还没有配置。</p>
       <p class="device-note" data-copy="site.device-note">如果这是共用电脑，离开前请清除本机数据。</p>
       <p><button class="text-btn" type="button" data-clear-local data-copy="site.clear">清除这台设备上的本机数据</button> <span data-clear-status aria-live="polite"></span></p>
     </footer>
@@ -175,12 +214,13 @@ body{background:#0a1210;background-image:radial-gradient(900px 480px at 18% -6%,
   <script src="assets/js/store.js"></script>
   <script src="assets/js/api.js"></script>
   <script src="assets/js/links.js"></script>
-  <script src="assets/js/site.js"></script>
+  <script src="assets/js/site.js?v=menu20261231"></script>
   <script src="assets/js/auth-config.js"></script>
   <script src="assets/js/authing.js"></script>
   <script src="assets/js/cloudbase-config.js"></script>
-  <script src="assets/js/cloudbase-api.js"></script>
-  <script src="assets/js/copy.js"></script>
+  <script src="assets/js/cloudbase-api.js?v=menu20261231"></script>
+  <script src="assets/js/copy.js?v=editfix20261231"></script>
+  <script src="assets/js/admin.js?v=editfix20261231"></script>
 <script>
 (function () {
   var cv = document.getElementById('star-field');
@@ -298,8 +338,8 @@ var ctx=cv.getContext("2d");
 var MODULES=["音乐","美术","身体修习","心灵修习","医","玄术","哲学","旅行","烹饪饮食","数码技术","影像传媒","手工造物","语言学习","商务办公","生活养护","传统文化","理财规划","法务常识","农林园艺"];
 var COLORS=["#8ecfc8","#eebe58","#60cd8a","#ede6d6"];
 var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-var RIDGE=[[8,70],[70,42],[112,62],[176,24],[230,58],[312,36]];
-function ridgeY(u){var x=8+u*304;for(var i=1;i<RIDGE.length;i++){if(x<=RIDGE[i][0]){var a=RIDGE[i-1],b=RIDGE[i],t=(x-a[0])/(b[0]-a[0]);return a[1]+(b[1]-a[1])*t;}}return 36;}
+var RIDGE=[[8,64],[69,36],[117,55],[180,18],[205,34],[232,50],[260,59],[312,59]];
+function ridgeY(u){var x=8+u*304;for(var i=1;i<RIDGE.length;i++){if(x<=RIDGE[i][0]){var a=RIDGE[i-1],b=RIDGE[i],t=(x-a[0])/(b[0]-a[0]);return a[1]+(b[1]-a[1])*t;}}return 59;}
 function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;var t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 function clamp(v,a,b){return v<a?a:v>b?b:v;}
 function smooth(a,b,x){var t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t);}

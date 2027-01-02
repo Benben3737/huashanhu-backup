@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="绳结图谱：十二个常用结（含双渔人、蝴蝶结、水结、锚结）、绳索材质与强度、安全边界与场景速查。">
+<title>绳结 · 化山湖</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fff;color:#1c2024;font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+a{color:#b45309;text-decoration:none}a:hover{text-decoration:underline}
+.top{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid #e5e7eb}
+.top div{max-width:1060px;margin:auto;padding:12px 20px;display:flex;justify-content:space-between;gap:16px}
+.wrap{max-width:1060px;margin:auto;padding:28px 20px 72px}.eyebrow{color:#b45309;font-weight:700;letter-spacing:.12em;font-size:13px}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.15;margin:8px 0 12px}h2{font-size:28px;margin:46px 0 14px}h3{font-size:20px;margin:0 0 8px}
+.lead{font-size:18px;color:#4b5563;max-width:790px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.chips a{border:1px solid #fcd34d;border-radius:999px;padding:5px 13px;background:#fffbeb}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
+.card{border:1px solid #e5e7eb;border-radius:18px;padding:20px;background:#fff;box-shadow:0 4px 20px rgba(15,23,42,.05)}
+.tag{display:inline-block;background:#fef3c7;color:#92400e;border-radius:999px;padding:1px 10px;font-size:13px;font-weight:700}
+svg{width:100%;height:auto;display:block;background:#fffdf7;border:1px solid #f0e6d2;border-radius:14px;margin:12px 0}
+.ropeA{fill:none;stroke:#2563eb;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.ropeB{fill:none;stroke:#dc2626;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.ropeC{fill:none;stroke:#059669;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.thinA{fill:none;stroke:#fff;stroke-width:2;stroke-dasharray:5 7;stroke-linecap:round;opacity:.75}
+.post{fill:#d6b98c;stroke:#a9834f}.lbl{font-size:14px;font-weight:700;fill:#374151}.note{font-size:13px;fill:#6b7280}
+ol,ul{padding-left:1.35em;margin:8px 0}.small{font-size:14px;color:#6b7280}
+.warn{background:#fef2f2;border-left:5px solid #dc2626;padding:14px 18px;border-radius:10px}
+.tip{background:#fffbeb;border-left:5px solid #f59e0b;padding:14px 18px;border-radius:10px}
+table{width:100%;border-collapse:collapse;min-width:760px}th,td{border-bottom:1px solid #e5e7eb;padding:10px;text-align:left;vertical-align:top}th{background:#f8fafc}
+.scroll{overflow-x:auto;border:1px solid #e5e7eb;border-radius:14px}
+.controls{display:flex;flex-wrap:wrap;gap:16px;align-items:center;background:#f8fafc;border:1px solid #e5e7eb;border-radius:14px;padding:14px 18px}
+input[type=range]{width:min(330px,72vw);accent-color:#b45309}
+#handle{cursor:grab;touch-action:none}#handle:active{cursor:grabbing}
+footer{margin-top:52px;border-top:1px solid #e5e7eb;padding-top:20px;color:#6b7280;font-size:14px}
+@media(max-width:640px){.wrap{padding:20px 15px 56px}.card{padding:16px}h2{font-size:24px}}
+
+.knotTabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.knotTab,.tailMode,.knotControls button{border:1px solid #fcd34d;background:#fffbeb;color:#92400e;border-radius:999px;padding:9px 16px;font-size:15px;font-weight:700;cursor:pointer;min-height:44px}
+.knotTab.is-on,.tailMode.is-on{background:#b45309;color:#fff;border-color:#b45309}
+.knotControls button:disabled{opacity:.4;cursor:default}
+.stepBox{border:1px solid #f0e6d2;background:#fffdf7;border-radius:14px;padding:16px 20px;margin:12px 0}
+.stepCount{color:#b45309;font-weight:700;font-size:14px;margin:0 0 4px}
+.stepBox h3{margin:0 0 6px}.stepBox p{margin:6px 0}
+.stepLook{color:#065f46}.stepWrong{color:#b91c1c}
+.stepDots{display:inline-flex;gap:6px;align-items:center;margin-left:6px}
+.stepDots .dot{width:10px;height:10px;border-radius:50%;background:#e5e7eb;display:inline-block}
+.stepDots .dot.is-on{background:#b45309}
+.flowArrow{animation:flowdash 1.1s linear infinite}
+#knotStage .lbl{font-size:17px}#tailStage .lbl{font-size:16px}#knotStage .note,#tailStage .note{font-size:15px}
+@keyframes flowdash{to{stroke-dashoffset:-30}}
+@media(prefers-reduced-motion:reduce){.flowArrow{animation:none}}
+</style><link rel="stylesheet" href="assets/css/mobile.css?v=mobiledensity20270101">
+</head><body>
+<header class="top"><div><a href="community.html">← 返回社区</a><span>化山湖 · 手工</span></div></header>
+<main class="wrap">
+<p class="eyebrow">CRAFT · 绳结图谱</p>
+<h1>绳结：不是打得越复杂越好，是用对场景</h1>
+<p class="lead">一个好结要同时回答四件事：受力会不会滑、受力后解不解得开、绳尾要留多长、打错了看不看得出来。先学辨认与收紧整理（dress &amp; set），再追求速度。</p>
+<nav class="chips"><a href="#drag">分步教学</a><a href="#knots">十二个常用结</a><a href="#choose">场景选择</a><a href="#materials">材质与强度</a><a href="#safety">安全边界</a><a href="#scenarios">场景速查</a><a href="#check">检查清单</a><a href="#videos">视频搜索</a><a href="#sources">来源</a></nav>
+
+<section id="drag"><h2>分步教学：一步只动一处</h2>
+<p>按真实打法一步步来：<b>橙色圆点永远是绳尾</b>（手里拿着穿绕的那一端），另一端是主绳；<b>橙色虚线箭头是这一步绳尾要走的方向</b>；绳子交叉处，上面那股会把下面那股遮出一个缺口，看缺口就知道谁压谁；虚线段表示绳子在柱子或主绳的<b>后面</b>。先选一个结，再一步步往下点，跟着手里的练习绳同步打。</p>
+<div class="knotTabs" role="tablist" aria-label="选择绳结">
+<button type="button" class="knotTab is-on" data-knot="overhand">单结 → 八字结</button>
+<button type="button" class="knotTab" data-knot="bowline">称人结</button>
+<button type="button" class="knotTab" data-knot="clove">双套结（系柱）</button>
+<button type="button" class="knotTab" data-knot="fisherman">渔人结（接绳）</button>
+</div>
+<svg id="knotStage" viewBox="0 0 720 380" role="img" aria-label="绳结分步教学图">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ea580c"/></marker></defs>
+<g id="knotDraw"></g>
+</svg>
+<div class="stepBox">
+<p class="stepCount" id="stepCount"></p>
+<h3 id="stepTitle"></h3>
+<p id="stepText"></p>
+<p class="stepLook"><b>看哪里：</b><span id="stepLook"></span></p>
+<p class="stepWrong"><b>最容易错：</b><span id="stepWrong"></span></p>
+</div>
+<div class="controls knotControls">
+<button type="button" id="stepPrev">← 上一步</button>
+<button type="button" id="stepPlay">▶ 自动播放</button>
+<button type="button" id="stepNext">下一步 →</button>
+<span class="stepDots" id="stepDots" aria-hidden="true"></span>
+</div>
+
+<h3 style="margin-top:34px">收紧与留尾：先把道理分清</h3>
+<p><b>收紧整理（dress &amp; set）时，绳尾不会被结“吃掉”。</b>你拉绳尾和主绳把松散的结逐股整理紧，结体变小，多出来的松量回到两端，露在结外的绳尾只会不变或略变长。<b>绳尾真正会变短，是另一种情况：</b>结打得太松、选错了结、或绳面太滑，受力反复加卸载时绳尾被一点点抽进结里（蠕移），抽完就脱结。所以留尾不是为了“收紧时够吃”，而是给蠕移留余量，并且要在绳尾上做个标记，复查时一眼看出它有没有被抽动。下面拖动受力次数，看两种情况的区别。</p>
+<div class="controls">
+<button type="button" class="tailMode is-on" data-mode="short">绳尾只留 3 厘米 · 结又偏松</button>
+<button type="button" class="tailMode" data-mode="long">绳尾留足一掌 · 结已整理收紧</button>
+<label>受力循环 <input id="tailCycles" type="range" min="0" max="20" value="0"> <b id="tailCyclesVal">0 次</b></label>
+<span id="tailMsg" class="small"></span>
+</div>
+<svg id="tailStage" viewBox="0 0 720 220" role="img" aria-label="绳尾蠕移演示">
+<defs><marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ea580c"/></marker></defs>
+<path d="M30 110 H300" stroke="#2563eb" stroke-width="9" stroke-linecap="round" fill="none"/>
+<path d="M300 110 C340 60 420 60 415 110 C410 160 340 160 360 110 C375 72 445 78 460 110" stroke="#2563eb" stroke-width="9" stroke-linecap="round" fill="none"/>
+<path id="tailRope" d="M460 110 H540" stroke="#2563eb" stroke-width="9" stroke-linecap="round" fill="none"/>
+<circle id="tailCap" cx="540" cy="110" r="10" fill="#ea580c" stroke="#fff" stroke-width="3"/>
+<path id="tailMark" d="M500 92 V128" stroke="#dc2626" stroke-width="4"/>
+<path d="M120 70 H45" stroke="#ea580c" stroke-width="4" stroke-dasharray="7 6" marker-end="url(#arr2)" fill="none"/>
+<text x="45" y="52" class="lbl">受力方向（拉主绳）</text>
+<text x="300" y="195" class="note">结体</text>
+<text id="tailLenLbl" x="470" y="70" class="lbl">绳尾 3 厘米</text>
+<text x="462" y="150" class="note">红线 = 在绳尾上做的标记</text>
+<path d="M460 175 H660" stroke="#9ca3af" stroke-width="2"/>
+<text x="460" y="200" class="note">0</text><text x="555" y="200" class="note">5 厘米</text><text x="640" y="200" class="note">10 厘米</text>
+</svg>
+<p class="small">图为原理示意，不是某个具体结的受力测试：蠕移速度取决于结型、绳材与载荷。练习时绳尾至少留约一掌宽；承重用途按所学规范留足、做标记并定期复查。</p>
+</section>
+
+<section id="knots"><h2>十二个常用结</h2><p>前八个是日常基本盘，后四个（双渔人结、蝴蝶结、水结、锚结）分别补上“牢固接绳、绳中结环、扁带成圈、系环固定”四类需求。卡片图是结体结构图；打法先用上方分步教学练四类基本动作，再对照每张卡的文字步骤，用无载荷的练习绳慢打核对。</p><div class="grid">
+
+<article class="card"><span class="tag">捆扎 · 非承重连接</span><h3>平结（Reef / Square knot）</h3>
+<svg viewBox="0 0 320 150"><path class="ropeA" d="M15 55 H130 C175 55 175 95 220 95 H305"/><path class="ropeB" d="M15 95 H100 C145 95 145 55 190 55 H305"/><text x="18" y="35" class="lbl">蓝左上</text><text x="225" y="35" class="lbl">红右上</text><text x="55" y="138" class="note">左压右、右压左，两次方向相反</text></svg>
+<ol><li>左绳压右绳，绕一圈收紧。</li><li>换方向：右绳压左绳，再绕一圈。</li><li>两端同侧绳尾应分别从结的上下同侧出来，形状对称。</li></ol>
+<p><b>场景：</b>包扎、捆包裹、帆布收束。<b>好处：</b>平整、好学、受力后较易解。<b>警告：</b>不要用它连接两根承重绳，更不能用于人身安全；两次同方向会变成易滑的“奶奶结”。</p></article>
+
+<article class="card"><span class="tag">止滑 · 绳端</span><h3>八字结（Figure-eight stopper）</h3>
+<svg viewBox="0 0 320 150"><path class="ropeA" d="M15 105 H110 C150 105 125 35 175 35 C225 35 205 105 245 105 H305"/><path class="ropeA" d="M110 105 C145 70 205 70 245 105" opacity=".65"/><text x="105" y="138" class="note">做环 → 绕主绳 → 穿回环中</text></svg>
+<ol><li>在绳端做一个环。</li><li>绳尾绕过主绳一圈。</li><li>从环中穿出，逐股拉紧，结体呈“8”字。</li></ol>
+<p><b>场景：</b>防止绳端从孔、滑轮或手中滑脱。<b>好处：</b>体积大、易检查、受力后通常比单结好解。<b>区分：</b>八字单结是止滑结；“八字穿绳结”是另一套结环打法，不能混为一谈。</p></article>
+
+<article class="card"><span class="tag">结环 · 可解</span><h3>称人结（Bowline）</h3>
+<svg viewBox="0 0 320 160"><path class="ropeA" d="M15 45 H150"/><path class="ropeA" d="M150 45 C190 15 225 55 190 80 C160 100 135 70 160 45"/><path class="ropeB" d="M160 45 C150 105 95 135 55 120 C105 105 215 125 300 105"/><text x="18" y="28" class="lbl">主绳</text><text x="215" y="140" class="note">小环在主绳上，大环为工作环</text></svg>
+<ol><li>主绳上做小环，绳尾从小环下方穿上。</li><li>绳尾绕主绳一圈。</li><li>再从小环穿回，握住大环逐股收紧。</li></ol>
+<p><b>场景：</b>船艺、临时固定、需要一个不勒紧的环。<b>好处：</b>环大小受力后基本不变，卸力后好解。<b>注意：</b>光滑绳、反复抖动时要留足绳尾并考虑防松处理；人身用途须按专业规范学习。</p></article>
+
+<article class="card"><span class="tag">连接 · 两绳</span><h3>渔人结（Fisherman’s knot）</h3>
+<svg viewBox="0 0 320 150"><path class="ropeA" d="M15 60 H250"/><path class="ropeB" d="M305 95 H70"/><path class="ropeA" d="M205 60 C230 30 265 55 245 85 C230 105 200 90 210 60"/><path class="ropeB" d="M115 95 C90 125 55 100 75 70 C90 50 120 65 110 95"/><text x="62" y="138" class="note">两端各在对方主绳上打单结，拉拢互锁</text></svg>
+<ol><li>两绳平行反向重叠。</li><li>蓝绳尾绕红主绳打一个单结。</li><li>红绳尾绕蓝主绳打一个单结，向两边拉至两结相抵。</li></ol>
+<p><b>场景：</b>连接细绳、钓线、绳圈制作。<b>好处：</b>结构清楚、越拉越紧。<b>进阶：</b>双渔人结每端多绕一圈，抓握更强，但受力后更难解；不同直径绳要实测。</p></article>
+
+<article class="card"><span class="tag">系柱 · 快速</span><h3>双套结（Clove hitch）</h3>
+<svg viewBox="0 0 320 160"><rect class="post" x="145" y="10" width="34" height="140" rx="8"/><path class="ropeA" d="M15 55 H145 C205 55 205 95 145 95 H95"/><path class="ropeA" d="M95 95 C70 120 120 140 160 118 L300 118"/><text x="20" y="35" class="lbl">绕柱两次</text><text x="185" y="142" class="note">第二圈压住绳尾</text></svg>
+<ol><li>绳绕柱一圈并交叉。</li><li>再绕一圈，把绳尾塞入第二圈下方。</li><li>两端反向拉紧整理。</li></ol>
+<p><b>场景：</b>临时系栏杆、起头固定、晾晒绳。<b>好处：</b>快、位置好调。<b>注意：</b>受力方向变化或柱面光滑时可能滑移，长期固定应加半结等防松。</p></article>
+
+<article class="card"><span class="tag">可调 · 帐绳</span><h3>营绳结（Taut-line hitch）</h3>
+<svg viewBox="0 0 320 160"><path class="ropeC" d="M15 45 H305"/><path class="ropeC" d="M235 45 C215 95 150 110 105 90 C70 75 95 40 130 55 C165 70 150 105 110 105"/><circle cx="105" cy="92" r="9" fill="#f59e0b"/><text x="18" y="28" class="lbl">主绳</text><text x="70" y="142" class="note">结体可沿主绳滑动调紧，加载后咬住</text></svg>
+<ol><li>绳尾绕过地钉或固定点回到主绳。</li><li>在环内侧绕主绳两圈。</li><li>再在外侧绕一圈成半结，整理后推结调松紧。</li></ol>
+<p><b>场景：</b>帐篷风绳、晾衣绳、需要反复调紧的拉绳。<b>好处：</b>不用解开就能调长度。<b>注意：</b>光滑化纤绳可能蠕滑，先在实际绳材上试拉。</p></article>
+
+<article class="card"><span class="tag">连接 · 受力后可解</span><h3>单套结 / 接绳结（Sheet bend）</h3>
+<svg viewBox="0 0 320 150"><path class="ropeA" d="M55 35 C35 75 55 115 105 115 H180"/><path class="ropeB" d="M305 55 H150 C110 55 110 95 150 95 L205 70"/><text x="30" y="140" class="note">粗绳成 U 环，细绳穿入、绕后、压入</text></svg>
+<ol><li>一根绳折成 U 形环。</li><li>另一绳尾从环内穿上，绕过环的两股。</li><li>把绳尾压在自身主绳下方，拉紧。</li></ol>
+<p><b>场景：</b>连接粗细不同的两根绳、把绳系到绳环上。<b>好处：</b>比平结更适合接绳，卸力后较好解。<b>注意：</b>粗细差很大或光滑绳可用双单套结，并留足绳尾。</p></article>
+
+<article class="card"><span class="tag">抓绳 · 进阶</span><h3>普鲁士结（Prusik）</h3>
+<svg viewBox="0 0 320 165"><path class="ropeA" d="M160 8 V157"/><path class="ropeB" d="M105 45 C150 25 175 25 215 45 C175 62 145 62 105 45 M105 78 C150 58 175 58 215 78 C175 95 145 95 105 78 M105 111 C150 91 175 91 215 111 C175 128 145 128 105 111"/><text x="178" y="28" class="lbl">主绳</text><text x="72" y="152" class="note">细绳圈多圈缠绕：加载抓紧，卸力可推</text></svg>
+<ol><li>用较细的绳圈在主绳上绕 3 圈左右。</li><li>每圈平行排列，不交叉堆叠。</li><li>拉紧后测试：加载抓握，卸力后能推动。</li></ol>
+<p><b>场景：</b>攀登、救援、上升系统中的摩擦抓结。<b>好处：</b>可调位置、双向抓握。<b>警告：</b>绳径比、圈数、材料都会改变性能；涉及人身安全必须接受合格培训并使用认证装备。</p></article>
+
+<article class="card"><span class="tag">连接 · 牢固接绳</span><h3>双渔人结（Double fisherman’s / Grapevine）</h3>
+<svg viewBox="0 0 320 150"><path class="ropeA" d="M15 58 H255"/><path class="ropeB" d="M305 96 H65"/><path class="ropeA" d="M195 58 C215 28 250 38 245 68 C240 96 205 96 200 72 C196 50 225 38 240 55"/><path class="ropeB" d="M125 96 C105 126 70 116 75 86 C80 58 115 58 120 82 C124 104 95 116 80 99"/><text x="52" y="140" class="note">两端各绕对方主绳两圈，再穿回圈内收紧成“桶”</text></svg>
+<ol><li>两绳平行、反向重叠，留足绳尾。</li><li>蓝绳尾绕红主绳<b>两圈</b>，再把绳尾穿回这两圈形成的通道，逐股拉紧成一个桶形结。</li><li>红绳尾对蓝主绳做完全相同的动作：绕两圈、穿回、收紧。</li><li>拉两根主绳，让两个桶形结滑动相抵、互锁。</li></ol>
+<p><b>场景：</b>连接两根细绳、把辅绳做成绳圈。<b>好处：</b>比单渔人结抓握更强、结构对称。<b>注意：</b>受力后非常难解，湿绳更甚；绳尾留足，滑溜材质（如 HMPE）抓握会明显变差，不能照搬普通绳的经验。</p></article>
+
+<article class="card"><span class="tag">绳中结环 · 三向受力</span><h3>蝴蝶结（Alpine butterfly loop）</h3>
+<svg viewBox="0 0 320 165"><path class="ropeA" d="M15 120 H115 C145 120 145 80 175 80 C205 80 205 120 235 120 H305"/><path class="ropeB" d="M175 82 C160 45 185 18 205 35 C222 50 205 78 185 84"/><path class="ropeA" d="M130 120 C150 100 200 100 220 120" opacity=".65"/><text x="150" y="24" class="lbl">工作环</text><text x="62" y="152" class="note">不用绳端，在绳身中段打出一个环</text></svg>
+<ol><li>在绳身中段向上推出一个环，两侧主绳不动。</li><li>把环顶同方向扭转<b>两次</b>，形成两个交叉、中间留一个“眼”。两次必须同向，反向扭会得到错误的结。</li><li>把环顶向下折，越过下方的交叉。</li><li>再把环顶从下方交叉后方穿出、穿过中间的眼，拉出所需环长。</li><li>先拉工作环，再拉两侧主绳，让结体两侧的“翅膀”均匀收拢。</li></ol>
+<p><b>场景：</b>绳中段需要一个环（如天幕中绳挂灯、隔离绳上一段磨损处）。<b>好处：</b>环与两侧主绳三个方向都能受力，卸力后较好解。<b>注意：</b>打错一步形状很像对的，必须认清两侧翅膀对称再用；用于人身承重时属于专业系统的一部分，见下方安全边界。</p></article>
+
+<article class="card"><span class="tag">扁带成圈 · 织带专用</span><h3>水结（Water knot / Tape knot）</h3>
+<svg viewBox="0 0 320 155"><path class="ropeC" d="M15 55 H150 C195 55 195 100 240 100 H305"/><path class="ropeB" d="M305 55 H185 C140 55 140 100 95 100 H15"/><path class="ropeC" d="M150 55 C170 75 170 85 150 100" opacity=".7"/><text x="58" y="138" class="note">第二条带沿第一条的单结原路反向穿回</text></svg>
+<ol><li>用第一条扁带打一个松松的单结，不要拉死。</li><li>第二条扁带从反方向进入，<b>沿第一条单结的路径原路穿回</b>（retrace），全程与第一条带平行贴合、不扭转。</li><li>两条带尾从结的两侧反向伸出，逐段拉紧整理，让带面平整叠合。</li><li>绳尾（带尾）留足——水结在反复加卸载下有缓慢蠕移的倾向，留尾并定期复查位置。</li></ol>
+<p><b>场景：</b>把扁织带连接成圈或接长，结体平整贴合。<b>好处：</b>专为扁带设计，不像圆绳结那样把带子勒成一团。<b>注意：</b>受力后极难解开；带尾太短或长期循环受力时可能蠕移，正式用途要按规范留尾、做标记并复查。</p></article>
+
+<article class="card"><span class="tag">系环 · 锚固</span><h3>锚结（Anchor bend / Anchor hitch）</h3>
+<svg viewBox="0 0 320 165"><circle cx="95" cy="72" r="42" fill="none" stroke="#a9834f" stroke-width="10"/><path class="ropeA" d="M95 30 C130 45 130 100 100 118 C150 105 190 95 305 95"/><path class="ropeA" d="M82 32 C112 52 112 96 88 116" opacity=".7"/><path class="ropeB" d="M150 95 C175 70 210 78 205 102 C200 124 168 120 160 100"/><text x="52" y="150" class="note">绕环两圈，第一半结穿到两圈之下</text></svg>
+<ol><li>绳尾穿过环/卸扣，绕环<b>两圈</b>（一整圈 round turn），第二圈先留松。</li><li>绳尾越过主绳，再<b>从两圈的下方</b>穿过——这一步是锚结与“绕两圈加两个半结”的区别，第一半结被两圈压住。</li><li>拉紧两圈贴住环面。</li><li>再绕主绳打第二个半结收尾；长期固定可再加半结，或把绳尾与主绳绑扎（seize）防松。</li></ol>
+<p><b>场景：</b>把绳系到锚环、卸扣、系船环等环形物上。<b>好处：</b>两圈先承担摩擦与载荷，半结只负责锁定，不易滑脱。<b>注意：</b>大载荷或湿绳后可能咬死难解；需要频繁解开的场合改用称人结等易解结法。</p></article>
+</div></section>
+
+<section id="choose"><h2>按场景选结</h2><div class="scroll"><table>
+<tr><th>场景</th><th>优先考虑</th><th>为什么</th><th>别误用</th></tr>
+<tr><td>捆包裹、包扎</td><td>平结</td><td>平整贴合</td><td>不要拿来接承重绳</td></tr>
+<tr><td>绳端防滑脱</td><td>八字结</td><td>体积大、易检查</td><td>单结体积小且难解</td></tr>
+<tr><td>做一个固定大小的环</td><td>称人结</td><td>不勒紧、好解</td><td>绳尾太短会松</td></tr>
+<tr><td>连接两根细绳</td><td>渔人结 / 双渔人结</td><td>互锁、越拉越紧</td><td>受力后可能很难解</td></tr>
+<tr><td>临时系柱子</td><td>双套结</td><td>快速、可调位</td><td>变向受力易滑</td></tr>
+<tr><td>帐篷风绳调紧</td><td>营绳结</td><td>滑动调节、加载咬合</td><td>光滑绳先试蠕滑</td></tr>
+<tr><td>粗细绳相接</td><td>单套结 / 双单套结</td><td>适应不同直径</td><td>平结不适合接绳承重</td></tr>
+<tr><td>牢固连接两根细绳 / 做绳圈</td><td>双渔人结</td><td>双桶互锁、抓握强</td><td>受力后极难解，滑溜材质先实测</td></tr>
+<tr><td>绳身中段要一个环</td><td>蝴蝶结</td><td>不用绳端、三向受力</td><td>扭转方向错一步形状仍很像，必须核对</td></tr>
+<tr><td>扁织带接长 / 成圈</td><td>水结</td><td>带面平整叠合</td><td>带尾留足并复查蠕移，受力后难解</td></tr>
+<tr><td>绳系到环 / 卸扣上</td><td>锚结</td><td>两圈承摩擦、半结锁定</td><td>大载荷后可能咬死，不适合频繁解开</td></tr>
+</table></div>
+<p class="warn"><b>安全边界：</b>本页是生活与手工层面的绳结入门。攀岩、高空、救援、吊装、拖车等场景有专门的绳索、结法、备份与检查规范，不能凭网页示意图直接上人或吊重物。</p></section>
+
+
+<section id="materials"><h2>绳索材质与强度常识</h2>
+<p>同一个结，打在不同材质上，抓握、伸长和解开难度可以完全不同。先认材质，再谈结法。</p>
+<div class="scroll"><table>
+<tr><th>材质</th><th>性格</th><th>适合</th><th>短板</th></tr>
+<tr><td>尼龙（锦纶 / Polyamide）</td><td>强、伸长大，能吸收冲击；沉水</td><td>需要缓冲的场合；攀登动力绳、辅绳多为尼龙</td><td>湿后强度有所下降、伸长大不适合要“纹丝不动”的固定；怕长期暴晒</td></tr>
+<tr><td>涤纶（Polyester）</td><td>强度接近尼龙、伸长小、耐晒耐磨，湿强保持好；沉水</td><td>户外长期固定、天幕/帐篷拉绳、船用绳</td><td>缓冲差，冲击载荷几乎原样传给固定点</td></tr>
+<tr><td>丙纶（聚丙烯 / Polypropylene）</td><td>轻、便宜、漂浮</td><td>水上漂浮绳、临时捆扎</td><td>三者中最弱，耐晒差、熔点低怕摩擦热；不要拿它做长期承重</td></tr>
+<tr><td>HMPE（如 Dyneema / Spectra）</td><td>同直径下极强、极轻、几乎不伸长；漂浮</td><td>专业织带、船用高强绳（多为缝制/插接成环）</td><td>表面滑，普通结抓不住、易滑脱；熔点低怕摩擦热；打结强度损失尤其大</td></tr>
+<tr><td>天然纤维（麻、棉）</td><td>手感好、抓握强、易打结</td><td>手工、园艺、装饰、临时捆扎</td><td>强度低、怕潮霉变、粗细不均；不作承重</td></tr>
+</table></div>
+<div class="grid" style="margin-top:18px">
+<article class="card"><h3>破断强度 ≠ 能吊多重</h3><p>厂家标注的多是新绳直线拉断的最小破断强度（MBS）。实际允许载荷（工作载荷）要留很大的安全余量，余量多大由用途规范与厂家说明决定，不能自己拿破断强度除以一个随手想的数就上载荷，更不能只看直径估强度——同直径不同材质、结构，强度可差数倍。</p></article>
+<article class="card"><h3>打结本身会削弱绳</h3><p>结把绳急弯、让各股受力不均，强度损失随结型、材质、绳径明显变化，滑溜的 HMPE 损失尤其严重。需要保留强度的专业场合常用插接（splice）或缝制成环，而不是随手打结。</p></article>
+<article class="card"><h3>动力绳与静力绳别混用</h3><p>攀登动力绳靠伸长吸收坠落冲击；静力/低延展绳伸长小，用于上升、救援、固定系统。把静力绳当动力绳用，坠落冲击会大到危险；反过来用动力绳做精确定位也会弹个不停。两者外观相近，以绳身标识与说明书为准。</p></article>
+<article class="card"><h3>老化与损伤先于结法</h3><p>紫外线、磨损、切割、化学品、摩擦热、反复受力都会悄悄降强度。绳皮起毛严重、露芯、局部变硬/变扁、被化学品沾染或经历过大冲击的绳，不要再用于承重；退役标准按厂家说明，不凭手感。</p></article>
+</div></section>
+
+<section id="safety"><h2>安全边界：哪些事本页教不了</h2>
+<p class="warn"><b>攀登、高空作业、救援、吊装、拖车、人身承重</b>都属于专业系统：认证装备（绳、安全带、锁具、锚点）、成套结法与备份、伙伴互查、坠落系数与冲击计算，缺一不可。本页的蝴蝶结、双渔人结、水结、普鲁士结在专业领域确实存在，但<b>看懂示意图不等于能用于承重</b>，更不能替代合格教练的现场培训与考核。</p>
+<ul>
+<li><b>练习只在无载荷状态下进行：</b>用练习绳在桌面慢打、认形状、试拉方向；不要把自己吊上去“验证”一个刚学的结。</li>
+<li><b>承重用途只用有标识的认证装备</b>，并按厂家说明检查、记录使用与退役；来历不明的绳、五金店散绳不进入人身系统。</li>
+<li><b>任何单点失效都会出事的系统都要有备份</b>——这是专业培训的核心内容之一，不是多打一个结就能自行拼凑的。</li>
+<li><b>生活场景也要留余量：</b>捆扎车顶行李、固定家具时，考虑急刹、阵风等冲击载荷，绳尾留足、加防松，并停车复查；不确定就降载或换方案。</li>
+</ul></section>
+
+<section id="scenarios"><h2>场景速查（扩充）</h2>
+<div class="scroll"><table>
+<tr><th>具体场景</th><th>推荐组合</th><th>要点</th></tr>
+<tr><td>帐篷 / 天幕风绳调紧</td><td>营绳结 + 绳端八字结</td><td>营绳结调松紧，八字结防绳尾从调节件滑脱；光滑化纤绳先试蠕滑。</td></tr>
+<tr><td>天幕中绳挂灯、挂小物</td><td>蝴蝶结</td><td>绳中段出环挂灯，不用解开两端；只挂轻物，环口别挂重载。</td></tr>
+<tr><td>把两段细绳接长</td><td>双渔人结</td><td>两桶相抵互锁；预知受力后难解，可能要剪断才分得开。</td></tr>
+<tr><td>扁带做成圈（非人身）</td><td>水结</td><td>带尾留足、做位置标记，定期看带尾有没有被抽短。</td></tr>
+<tr><td>绳系到铁环 / 卸扣</td><td>锚结</td><td>两圈贴环、第一半结穿到两圈之下；长期固定加绑扎防松。</td></tr>
+<tr><td>搬家捆扎纸箱、家具</td><td>平结收束 + 双套结起头</td><td>平结只做捆扎收尾，不作接绳承重；边角垫护角防绳被切、家具被勒伤。</td></tr>
+<tr><td>园艺绑枝、晾衣绳</td><td>双套结 / 营绳结</td><td>绑枝留生长余量，不要勒进树皮；晾衣绳用营绳结方便日后调紧。</td></tr>
+<tr><td>钓鱼线组</td><td>不用本页绳结硬套</td><td>钓线有专门的钓结（线径、材质完全不同），按钓具说明学。</td></tr>
+<tr><td>拖车、吊重物、拉倒树木</td><td>不要 DIY</td><td>冲击载荷与回弹极危险，用专业拖带/吊装装备与方法，或请专业人员。</td></tr>
+</table></div></section>
+
+<section id="check"><h2>每次打完，做四步检查</h2>
+<div class="grid">
+<article class="card"><h3>1. 认形状</h3><p>结体是否对称、股线是否平行？平结看同侧出尾，八字结看完整“8”，称人结看小环与绳尾位置。</p></article>
+<article class="card"><h3>2. 逐股收紧</h3><p>不要只拽两端。逐根绳股拉紧整理，让结体均匀咬合，避免一股松、一股死勒。</p></article>
+<article class="card"><h3>3. 留绳尾</h3><p>绳尾太短会被抽入结内。练习时至少留一掌，正式用途按规范留足；过长则整理防勾挂。</p></article>
+<article class="card"><h3>4. 试拉再用</h3><p>沿实际受力方向渐进试拉，观察滑移与变形。会滑、会翻转、形状说不清，就解开重打。</p></article>
+</div>
+<p class="tip"><b>练习法：</b>准备两根不同颜色的 1 米绳。每个结先慢打 10 次看结构，再闭眼打 5 次摸结构，最后计时。颜色不同，你才看得清谁压谁。</p>
+</section>
+
+<section id="videos"><h2>视频搜索链接（出处标注）</h2>
+<p>以下不是本站视频，而是<b>平台站内搜索页</b>：点开后是该平台按关键词返回的结果列表，具体作者与质量请打开后自行核对。涉及承重的结法，视频只能作结构参考，不能替代专业培训（见上方安全边界）。链接生成时未逐一审看搜索结果中的每个视频。</p>
+<ul>
+<li>双渔人结（Grapevine）：<a href="https://search.bilibili.com/all?keyword=%E5%8F%8C%E6%B8%94%E4%BA%BA%E7%BB%93%20%E6%89%93%E6%B3%95%20%E6%95%99%E5%AD%A6" target="_blank" rel="noopener">Bilibili 搜索「双渔人结 打法 教学」</a>（出处：哔哩哔哩站内搜索）· <a href="https://www.youtube.com/results?search_query=double%20fisherman%20knot%20how%20to%20tie" target="_blank" rel="noopener">YouTube 搜索「double fisherman knot how to tie」</a>（出处：YouTube 站内搜索）</li>
+<li>蝴蝶结 Alpine butterfly loop：<a href="https://search.bilibili.com/all?keyword=%E8%9D%B4%E8%9D%B6%E7%BB%93%20Alpine%20butterfly%20%E6%89%93%E6%B3%95" target="_blank" rel="noopener">Bilibili 搜索「蝴蝶结 Alpine butterfly 打法」</a>（出处：哔哩哔哩站内搜索）· <a href="https://www.youtube.com/results?search_query=alpine%20butterfly%20loop%20how%20to%20tie" target="_blank" rel="noopener">YouTube 搜索「alpine butterfly loop how to tie」</a>（出处：YouTube 站内搜索）</li>
+<li>水结（扁带）：<a href="https://search.bilibili.com/all?keyword=%E6%B0%B4%E7%BB%93%20%E6%89%81%E5%B8%A6%20%E6%89%93%E6%B3%95%20%E6%95%99%E5%AD%A6" target="_blank" rel="noopener">Bilibili 搜索「水结 扁带 打法 教学」</a>（出处：哔哩哔哩站内搜索）· <a href="https://www.youtube.com/results?search_query=water%20knot%20tape%20knot%20how%20to%20tie%20webbing" target="_blank" rel="noopener">YouTube 搜索「water knot tape knot how to tie webbing」</a>（出处：YouTube 站内搜索）</li>
+<li>锚结 Anchor bend：<a href="https://search.bilibili.com/all?keyword=%E9%94%9A%E7%BB%93%20anchor%20bend%20%E6%89%93%E6%B3%95" target="_blank" rel="noopener">Bilibili 搜索「锚结 anchor bend 打法」</a>（出处：哔哩哔哩站内搜索）· <a href="https://www.youtube.com/results?search_query=anchor%20bend%20anchor%20hitch%20how%20to%20tie" target="_blank" rel="noopener">YouTube 搜索「anchor bend anchor hitch how to tie」</a>（出处：YouTube 站内搜索）</li>
+<li>称人结、八字结、平结复习：<a href="https://search.bilibili.com/all?keyword=%E7%A7%B0%E4%BA%BA%E7%BB%93%20%E5%85%AB%E5%AD%97%E7%BB%93%20%E5%B9%B3%E7%BB%93%20%E6%89%93%E6%B3%95%20%E6%95%99%E5%AD%A6" target="_blank" rel="noopener">Bilibili 搜索「称人结 八字结 平结 打法 教学」</a>（出处：哔哩哔哩站内搜索）· <a href="https://www.youtube.com/results?search_query=bowline%20figure%20eight%20square%20knot%20how%20to%20tie" target="_blank" rel="noopener">YouTube 搜索「bowline figure eight square knot how to tie」</a>（出处：YouTube 站内搜索）</li>
+<li>绳索材质：尼龙、涤纶、丙纶区别：<a href="https://search.bilibili.com/all?keyword=%E5%B0%BC%E9%BE%99%E7%BB%B3%20%E6%B6%A4%E7%BA%B6%E7%BB%B3%20%E4%B8%99%E7%BA%B6%E7%BB%B3%20%E5%8C%BA%E5%88%AB" target="_blank" rel="noopener">Bilibili 搜索「尼龙绳 涤纶绳 丙纶绳 区别」</a>（出处：哔哩哔哩站内搜索）· <a href="https://www.youtube.com/results?search_query=nylon%20vs%20polyester%20vs%20polypropylene%20rope" target="_blank" rel="noopener">YouTube 搜索「nylon vs polyester vs polypropylene rope」</a>（出处：YouTube 站内搜索）</li>
+</ul></section>
+<footer id="sources"><h2>来源与延伸</h2>
+<p>结名、分类与用途参照：Clifford W. Ashley, <i>The Ashley Book of Knots</i>（1944）；International Guild of Knot Tyers 绳结资料；Animated Knots by Grog 的分步图解与用途说明；UIAA 及攀登教材中关于八字结、普鲁士结的安全说明；双渔人结、蝴蝶结、水结、锚结打法与 Animated Knots by Grog 对应条目核对（锚结第一半结穿到绕环两圈之下、水结为单结原路反向穿回、蝴蝶结两次同向扭转）；绳索材质性格为尼龙/涤纶/丙纶/HMPE 的通用材料常识，强度与退役以具体产品厂家说明为准。本页 SVG 为结构示意，不替代专业培训与装备说明书。</p>
+<p><a href="community.html">← 返回社区技能模块</a></p></footer>
+</main>
+<script>
+(function(){
+var B='#2563eb',R='#dc2626',G='#059669';
+/* element shorthand: r=rope(solid, halo creates over/under gap) d=behind(dashed) a=arrow t=text c=tail cap p=post */
+function E(a){return a;}
+var KNOTS={
+overhand:{name:'单结 → 八字结',frames:[
+{t:'第 1 步 · 认清两端',x:'左手握住主绳（连着长绳的一端），右手拿绳尾。单结和八字结都只用一根绳的绳尾打，区别只在穿回环中之前多绕一圈还是少绕一圈。',look:'橙色圆点是绳尾，全程盯着它走。',w:'把主绳当绳尾来穿，结会打在错误的位置上。',d:[E(['r','M45 215 C220 200 480 200 635 215',B]),E(['c',635,215]),E(['t',70,172,'主绳（长绳一端）']),E(['t',545,172,'绳尾（手里这一端）']),E(['a','M600 262 C500 312 380 312 300 262']),E(['t',300,345,'下一步：绳尾折回，压在主绳上方做环'])]},
+{t:'第 2 步 · 做一个环，绳尾压在主绳上方',x:'把绳尾折回来，在主绳上方交叉，形成一个环。交叉处绳尾在上、主绳在下——图里主绳被遮出缺口的地方，就是绳尾压过去的位置。',look:'环在上方，绳尾从环的右下斜穿到左下，压住主绳。',w:'绳尾从主绳下方穿过去做环，后面穿回的方向就全反了。',d:[E(['r','M45 265 H390',B]),E(['r','M390 265 C455 240 475 165 430 112 C390 62 298 72 294 144 C291 205 352 248 428 234 C370 258 305 298 238 332',B]),E(['c',238,332]),E(['t',70,232,'主绳']),E(['t',338,58,'环']),E(['t',120,360,'绳尾压在主绳上方']),E(['a','M255 300 C300 255 330 215 355 175']),E(['t',420,300,'下一步：绕到主绳后面穿环'])]},
+{t:'第 3 步 · 绳尾绕到主绳后面，向上穿进环中',x:'绳尾先钻到主绳后面（虚线段就是它在主绳背后的部分），再从环的下方向上穿进环里，露头。这一穿，单结的骨架就成了，此时还是松的。',look:'虚线在主绳后面，橙点已经从环里向上露出来。',w:'没绕到主绳后面就直接穿环，得到的只是一个活套，一拉就散。',d:[E(['d','M428 234 C380 285 320 318 292 300',B]),E(['r','M45 265 H390',B]),E(['r','M390 265 C455 240 475 165 430 112 C390 62 298 72 294 144 C291 205 352 248 428 234',B]),E(['r','M292 300 C300 245 330 195 368 148',B]),E(['c',368,148]),E(['t',70,232,'主绳']),E(['t',180,345,'虚线 = 在主绳后面']),E(['t',392,140,'绳尾穿进环里']),E(['a','M330 285 C345 240 358 205 366 168'])]},
+{t:'第 4 步 · 整理收紧：两端反向拉，逐股理顺',x:'先把结体形状整理对称，再一手拉主绳、一手拉绳尾，反向拉紧。注意方向：拉绳尾是把绳尾往外拉，露在结外的绳尾不会被吃掉；结体变小，松量回到两端。',look:'两个箭头方向相反；绳尾留出一掌左右，不要贴着结剪断。',w:'只拽一端猛拉，结体会歪成一团，一股死勒、一股还松。',d:[E(['r','M45 240 H305',B]),E(['r','M305 240 C365 240 405 182 372 134 C346 96 284 110 290 162 C295 208 352 228 402 206 C455 184 525 188 600 172',B]),E(['c',600,172]),E(['a','M150 285 H60']),E(['a','M500 235 H610']),E(['t',70,320,'拉主绳']),E(['t',520,272,'拉绳尾（往外拉）']),E(['t',300,80,'单结完成：体积小、受力后难解，适合临时止滑'])]},
+{t:'第 5 步 · 八字结的区别：穿回之前多绕一圈',x:'八字结前两步和单结相同。区别在第 3 步：绳尾绕到主绳后面之后，先绕主绳多转一整圈，再向上穿进环里。多出的这一圈让结体呈“8”字，体积更大、更容易检查，受力后也比单结好解。',look:'主绳上多了一圈缠绕（中间的椭圆圈），然后才穿环。',w:'多绕的这一圈绕错方向，结体会变成不对称的怪形，认不出“8”。',d:[E(['d','M428 234 C385 292 315 325 285 298',B]),E(['r','M45 265 H390',B]),E(['r','M390 265 C455 240 475 165 430 112 C390 62 298 72 294 144 C291 205 352 248 428 234',B]),E(['r','M285 298 C255 265 258 225 300 212 C345 198 385 228 375 262 C368 288 330 298 305 282',B]),E(['r','M305 282 C322 235 345 192 368 148',B]),E(['c',368,148]),E(['t',70,232,'主绳']),E(['t',150,360,'多绕主绳一圈']),E(['t',392,140,'再穿进环里']),E(['a','M300 320 C280 285 285 245 320 222'])]},
+{t:'第 6 步 · 八字结收紧检查',x:'同样逐股整理、两端反向拉紧。检查三件事：结体是不是完整的“8”字、两股绳是否平行不交叉堆叠、绳尾是否留足。八字单结是绳端止滑结；攀登用的“八字穿绳结”是另一套结环打法，不要混用。',look:'结体两个圆圈上下相连，就是“8”的来源。',w:'结体只剩一个圈，说明第 5 步多绕的那一圈滑脱了，解开重打。',d:[E(['r','M45 225 H285',B]),E(['r','M285 225 C340 225 372 168 340 128 C312 94 258 112 266 158 C272 196 322 208 362 188 C405 167 405 112 362 92 C322 74 282 102 300 140 C320 182 400 195 470 185 C530 177 580 180 625 172',B]),E(['c',625,172]),E(['a','M150 270 H60']),E(['a','M520 225 H620']),E(['t',285,330,'整理成“8”字再拉紧 · 绳尾留足一掌'])]}
+]},
+bowline:{name:'称人结',frames:[
+{t:'第 1 步 · 主绳上做小环，绳尾围出大环',x:'在主绳上做一个小环并捏住交叉处。绳尾从小环处向下围出你要的大环（工作环），再回到小环下方，橙点朝上待命。大环围多大，最后的环就多大。',look:'小环在主绳上，大环在下方，绳尾停在小环正下方。',w:'小环没捏住就松手，后面每一步都会散架。',d:[E(['r','M45 105 H335',B]),E(['r','M360 140 C295 195 290 305 365 332 C440 305 452 232 402 190',B]),E(['r','M335 105 C335 68 392 68 392 105 C392 142 335 142 335 105',B]),E(['c',402,190]),E(['t',70,75,'主绳']),E(['t',398,88,'小环（捏住）']),E(['t',150,300,'大环（工作环）']),E(['t',420,225,'绳尾']),E(['a','M402 180 C395 150 382 125 372 108'])]},
+{t:'第 2 步 · 绳尾从小环下方穿上',x:'绳尾从小环的下方（大环这一侧）向上穿过小环，露头约一掌。口诀里“兔子出洞”就是这一步。',look:'橙点已经穿到小环上方，绳尾竖直向上。',w:'从小环上方往下穿，结会变成另一种结构，受力可能翻转。',d:[E(['r','M45 105 H335',B]),E(['r','M360 140 C295 195 290 305 365 332 C440 305 452 232 402 190',B]),E(['r','M402 190 C388 148 372 105 368 42',B]),E(['r','M335 105 C335 68 392 68 392 105 C392 142 335 142 335 105',B]),E(['c',368,42]),E(['t',70,75,'主绳']),E(['t',398,88,'小环']),E(['t',150,300,'大环']),E(['t',385,38,'绳尾穿上来了']),E(['a','M420 170 C410 125 400 90 392 60'])]},
+{t:'第 3 步 · 绳尾绕主绳一圈（从后面绕）',x:'露头的绳尾向左，绕到主绳的后面去，再从主绳下方回来，朝向小环。虚线段是绳尾在主绳背后的部分。这一步是给小环加一道“领子”，收紧时靠它咬住。',look:'绳尾绕在主绳左侧，虚线在主绳后面，橙点朝下对着小环。',w:'从主绳前面绕过去，领子方向反了，结体形状会明显不对称。',d:[E(['r','M360 140 C295 195 290 305 365 332 C440 305 452 232 402 190',B]),E(['r','M402 190 C388 148 372 105 368 42',B]),E(['d','M368 42 C325 28 278 52 274 102 C272 138 288 168 312 184',B]),E(['r','M45 105 H335',B]),E(['r','M335 105 C335 68 392 68 392 105 C392 142 335 142 335 105',B]),E(['c',312,184]),E(['t',70,75,'主绳']),E(['t',120,45,'绳尾从主绳后面绕过去（虚线）']),E(['a','M345 38 C310 40 288 62 282 95'])]},
+{t:'第 4 步 · 绳尾再穿回小环，落进大环内侧',x:'绕完主绳的绳尾向下，再次穿过小环，落在大环的内侧。标准称人结的绳尾最后停在大环里面，这也是检查打对没有的一个标志。',look:'橙点在大环内侧，绳尾和大环的右边一股平行。',w:'绳尾落到大环外侧，多半是第 2 步穿环方向错了，解开重来。',d:[E(['r','M45 105 H335',B]),E(['r','M360 140 C295 195 290 305 365 332 C440 305 452 232 402 190',B]),E(['r','M402 190 C388 148 372 105 368 42 C330 30 285 48 278 92 C274 130 300 158 335 162 C362 165 378 195 382 232',B]),E(['r','M335 105 C335 68 392 68 392 105 C392 142 335 142 335 105',B]),E(['c',382,232]),E(['t',70,75,'主绳']),E(['t',150,300,'大环']),E(['t',398,262,'绳尾在大环内侧']),E(['a','M352 175 C365 195 374 212 380 228'])]},
+{t:'第 5 步 · 收紧：握住大环，拉主绳',x:'一手握住大环，一手拉主绳，把小环的“领子”收紧贴住绳尾。不要只拽绳尾——那样大环会被拉小。收紧后大环大小基本不变，卸力后推一下领子就能解开，这正是称人结的本事。',look:'两个箭头：主绳向左、大环向下；绳尾留足，不要贴结剪断。',w:'光滑绳或反复抖动的场合绳尾可能松动，要留足并考虑防松；人身用途按专业规范学。',d:[E(['r','M45 105 H335',B]),E(['r','M360 140 C295 195 290 305 365 332 C440 305 452 232 402 190',B]),E(['r','M402 190 C390 150 378 112 372 78 C340 62 300 72 292 100 C286 128 312 148 342 150 C368 152 380 188 384 228',B]),E(['r','M338 105 C338 74 390 74 390 105 C390 136 338 136 338 105',B]),E(['c',384,228]),E(['a','M150 150 H58']),E(['a','M365 300 V352']),E(['t',58,185,'拉主绳']),E(['t',382,345,'握住大环往下拉']),E(['t',430,120,'领子收紧'])]}
+]},
+clove:{name:'双套结（系柱）',frames:[
+{t:'第 1 步 · 第一圈绕过柱子',x:'绳子从柱子前面横过，绕到柱子后面，再从另一侧出来。虚线段就是绳子在柱子背后的部分，实际打的时候它被柱子挡住，看不见——心里要知道它在那里。',look:'主绳在左，绳尾从柱子右侧出来。',w:'只在柱子前面绕来绕去，没有真正绕过柱子，一拉就掉。',d:[E(['d','M335 130 H392',B]),E(['p']),E(['r','M45 130 H335',B]),E(['r','M392 142 C470 158 560 164 635 158',B]),E(['c',635,158]),E(['t',70,100,'主绳']),E(['t',548,128,'绳尾']),E(['t',410,320,'柱子（虚线 = 绳在柱后）']),E(['a','M600 205 C520 228 450 228 400 205'])]},
+{t:'第 2 步 · 斜穿柱子前面，交叉压住',x:'绳尾带回来，斜着穿过柱子前面，和第一圈交叉，再绕到柱子后面。柱子前面这道斜线，就是双套结的标志。',look:'柱子前面出现斜线交叉，绳尾又绕到柱后（虚线）。',w:'第二圈和第一圈平行不交叉，打出来的是两个松散的圈，会滑。',d:[E(['d','M335 130 H392',B]),E(['d','M335 232 H392',B]),E(['p']),E(['r','M45 130 H335',B]),E(['r','M392 142 C372 175 352 205 335 232',B]),E(['r','M392 238 C475 252 560 256 635 248',B]),E(['c',635,248]),E(['t',70,100,'主绳']),E(['t',548,218,'绳尾']),E(['t',430,180,'斜线交叉在柱子前面']),E(['a','M600 292 C520 312 450 308 405 282'])]},
+{t:'第 3 步 · 绳尾塞进第二圈下面',x:'绳尾最后塞到第二圈的下方再拉出，让第二圈把绳尾压住。压住的这一下就是锁定：受力时圈越勒越紧，绳尾抽不出来。',look:'橙点从斜线下方钻出来，绳尾被第二圈压住。',w:'绳尾只是搭在第二圈上面没有塞进去，一受力就滑脱。',d:[E(['d','M335 130 H392',B]),E(['d','M335 232 H392',B]),E(['p']),E(['r','M45 130 H335',B]),E(['r','M392 238 C440 248 500 252 560 250',B]),E(['r','M392 142 C372 175 352 205 335 232',B]),E(['r','M392 205 C440 235 540 275 625 300',B]),E(['c',625,300]),E(['t',70,100,'主绳']),E(['t',430,180,'第二圈压住绳尾']),E(['t',520,335,'绳尾塞入后拉出']),E(['a','M470 250 C520 272 570 288 612 298'])]},
+{t:'第 4 步 · 两端反向拉紧整理',x:'主绳向左、绳尾向右下，反向拉紧，把两圈和斜线整理平整。双套结快、位置好调，适合临时系栏杆、晾晒绳；但受力方向一变或柱面光滑时会滑移，长期固定要再加半结防松。',look:'柱子前面：两道圈加一道斜线，形状对称。',w:'拿它长期吊重物或系在光滑圆管上不管不问，滑移了都不知道。',d:[E(['d','M335 130 H392',B]),E(['d','M335 232 H392',B]),E(['p']),E(['r','M45 130 H335',B]),E(['r','M392 238 C440 248 500 252 560 250',B]),E(['r','M392 142 C372 175 352 205 335 232',B]),E(['r','M392 205 C440 235 540 275 625 300',B]),E(['c',625,300]),E(['a','M150 175 H58']),E(['a','M540 320 L632 345']),E(['t',58,210,'拉主绳']),E(['t',520,368,'拉绳尾'])]}
+]},
+fisherman:{name:'渔人结（接绳）',frames:[
+{t:'第 1 步 · 两绳平行反向重叠',x:'蓝绳主绳在左、绳尾在右；红绳正相反。两根绳平行重叠一段，绳尾各留一掌以上。渔人结的原理是：每根绳的绳尾在对方的主绳上打一个单结，两个单结互相顶住。',look:'两个橙点方向相反，中间是重叠段。',w:'重叠太短，绳尾不够打结；两绳同方向摆放则根本接不上。',d:[E(['r','M45 140 H560',B]),E(['r','M675 245 H160',R]),E(['c',560,140]),E(['c',160,245]),E(['t',70,110,'蓝主绳']),E(['t',490,110,'蓝绳尾']),E(['t',185,290,'红绳尾']),E(['t',590,290,'红主绳'])]},
+{t:'第 2 步 · 蓝绳尾绕红主绳打一个单结',x:'蓝绳尾向下绕过红主绳，再穿回自己形成的环里——这就是在红主绳上打了一个单结。先不要拉死，留松一点方便整理。',look:'蓝色的环套在红主绳上，蓝绳尾从环里穿出。',w:'蓝绳尾只绕红绳不穿回自己的环，那只是一个套，一拉就滑走。',d:[E(['r','M675 245 H160',R]),E(['r','M45 140 H440',B]),E(['r','M440 140 C525 140 562 192 542 248 C526 292 468 296 452 252 C440 218 472 196 508 212 C540 226 575 218 605 198',B]),E(['c',605,198]),E(['c',160,245]),E(['t',70,110,'蓝主绳']),E(['t',585,290,'红主绳']),E(['t',430,345,'蓝单结套在红主绳上']),E(['a','M560 160 C575 180 590 192 602 198'])]},
+{t:'第 3 步 · 红绳尾绕蓝主绳打同样的单结',x:'红绳尾向上绕过蓝主绳，穿回自己的环，在蓝主绳上也打一个单结。两个单结方向相对，中间还隔着一段距离。',look:'红色的环套在蓝主绳上，两个单结面对面。',w:'两个单结打在同一根主绳上，拉的时候只会一起滑走。',d:[E(['r','M45 140 H440',B]),E(['r','M440 140 C525 140 562 192 542 248 C526 292 468 296 452 252 C440 218 472 196 508 212 C540 226 575 218 605 198',B]),E(['r','M675 245 H285',R]),E(['r','M285 245 C200 245 163 193 183 137 C199 93 257 89 273 133 C285 167 253 189 217 173 C185 159 150 167 120 187',R]),E(['c',605,198]),E(['c',120,187]),E(['t',430,345,'蓝单结在红主绳上']),E(['t',120,70,'红单结在蓝主绳上'])]},
+{t:'第 4 步 · 拉两根主绳，两个单结滑动相抵',x:'分别拉蓝主绳向左、红主绳向右，两个单结沿着对方的主绳滑动，直到紧紧顶在一起互锁，再逐个整理收紧。越拉两个结顶得越紧。每端多绕一圈就是双渔人结，抓握更强但受力后更难解。',look:'两个单结已经相抵，绳尾各留一截露在外面。',w:'绳尾留太短，受力蠕移时可能被抽进结里脱开——留足并做标记复查。',d:[E(['r','M45 165 H300',B]),E(['r','M675 220 H425',R]),E(['r','M300 165 C360 165 388 205 372 242 C358 274 310 274 300 240 C292 212 318 196 348 206',B]),E(['r','M425 220 C365 220 337 180 353 143 C367 111 415 111 425 145 C433 173 407 189 377 179',R]),E(['c',348,206]),E(['c',377,179]),E(['a','M150 120 H58']),E(['a','M575 265 H667']),E(['t',58,100,'拉蓝主绳']),E(['t',585,305,'拉红主绳']),E(['t',285,345,'两结相抵互锁'])]}
+]}
+};
+var cur='overhand',idx=0,timer=null;
+var draw=document.getElementById('knotDraw'),stage=document.getElementById('knotStage');
+function el(e){
+  if(e[0]==='p')return '<rect x="335" y="35" width="57" height="310" rx="10" fill="#d6b98c" stroke="#a9834f" stroke-width="2"/>';
+  if(e[0]==='r')return '<path d="'+e[1]+'" fill="none" stroke="#fffdf7" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="'+e[1]+'" fill="none" stroke="'+e[2]+'" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>';
+  if(e[0]==='d')return '<path d="'+e[1]+'" fill="none" stroke="'+e[2]+'" stroke-width="7" stroke-linecap="round" stroke-dasharray="3 9" opacity=".65"/>';
+  if(e[0]==='a')return '<path d="'+e[1]+'" fill="none" stroke="#ea580c" stroke-width="4" stroke-dasharray="8 7" marker-end="url(#arr)" class="flowArrow"/>';
+  if(e[0]==='c')return '<circle cx="'+e[1]+'" cy="'+e[2]+'" r="11" fill="#ea580c" stroke="#fff" stroke-width="3"/>';
+  if(e[0]==='t')return '<text x="'+e[1]+'" y="'+e[2]+'" class="lbl">'+e[3]+'</text>';
+  return '';
+}
+function render(){
+  var k=KNOTS[cur],f=k.frames[idx];
+  draw.innerHTML=f.d.map(el).join('');
+  document.getElementById('stepCount').textContent=k.name+' · 第 '+(idx+1)+' / '+k.frames.length+' 步';
+  document.getElementById('stepTitle').textContent=f.t;
+  document.getElementById('stepText').textContent=f.x;
+  document.getElementById('stepLook').textContent=f.look;
+  document.getElementById('stepWrong').textContent=f.w;
+  document.getElementById('stepPrev').disabled=(idx===0);
+  document.getElementById('stepNext').disabled=(idx===k.frames.length-1);
+  var dots='';for(var i=0;i<k.frames.length;i++)dots+='<span class="dot'+(i===idx?' is-on':'')+'"></span>';
+  document.getElementById('stepDots').innerHTML=dots;
+  stage.setAttribute('aria-label',k.name+' '+f.t);
+}
+function stopPlay(){if(timer){clearInterval(timer);timer=null;document.getElementById('stepPlay').textContent='▶ 自动播放';}}
+document.querySelectorAll('.knotTab').forEach(function(b){b.addEventListener('click',function(){stopPlay();cur=b.getAttribute('data-knot');idx=0;document.querySelectorAll('.knotTab').forEach(function(x){x.classList.toggle('is-on',x===b);});render();});});
+document.getElementById('stepPrev').addEventListener('click',function(){stopPlay();if(idx>0){idx--;render();}});
+document.getElementById('stepNext').addEventListener('click',function(){stopPlay();if(idx<KNOTS[cur].frames.length-1){idx++;render();}});
+document.getElementById('stepPlay').addEventListener('click',function(){
+  if(timer){stopPlay();return;}
+  if(idx>=KNOTS[cur].frames.length-1)idx=0;
+  render();this.textContent='⏸ 暂停';
+  timer=setInterval(function(){if(idx>=KNOTS[cur].frames.length-1){stopPlay();return;}idx++;render();},2600);
+});
+render();
+
+/* tail creep demo */
+var mode='short',cycles=document.getElementById('tailCycles');
+function renderTail(){
+  var n=+cycles.value;
+  document.getElementById('tailCyclesVal').textContent=n+' 次';
+  var startCm=(mode==='short'?3:10);
+  var cm=(mode==='short')?Math.max(0,3-n*0.22):Math.max(9.6,10-n*0.02);
+  var x=460+cm*20;
+  document.getElementById('tailRope').setAttribute('d','M460 110 H'+x);
+  document.getElementById('tailCap').setAttribute('cx',x);
+  document.getElementById('tailMark').setAttribute('d','M'+(x-40)+' 92 V128');
+  document.getElementById('tailLenLbl').textContent='绳尾 '+cm.toFixed(1)+' 厘米';
+  document.getElementById('tailLenLbl').setAttribute('x',Math.min(600,Math.max(462,x-30)));
+  var msg=document.getElementById('tailMsg');
+  if(mode==='short'){
+    msg.textContent=cm<=0.4?'绳尾已被抽进结里——脱结。这就是留尾太短的下场。':(cm<1.5?'危险：标记离结越来越近，绳尾正在被抽进去。':'绳尾在一点点变短：标记和结的距离在缩小。');
+  }else{
+    msg.textContent='绳尾基本不动，标记位置稳定——留足加整理收紧，蠕移被挡住了。';
+  }
+}
+document.querySelectorAll('.tailMode').forEach(function(b){b.addEventListener('click',function(){mode=b.getAttribute('data-mode');document.querySelectorAll('.tailMode').forEach(function(x){x.classList.toggle('is-on',x===b);});renderTail();});});
+cycles.addEventListener('input',renderTail);
+renderTail();
+})();
+</script>
+</body></html>

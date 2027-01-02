@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="缝纫图谱：八种手缝针法、面料针线对照、改裤脚钉扣补破洞、机缝入门与故障排查。">
+<title>缝纫针法 · 化山湖</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fff;color:#1c2024;font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+a{color:#0f766e;text-decoration:none}a:hover{text-decoration:underline}
+.top{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid #e5e7eb}
+.top div{max-width:1060px;margin:auto;padding:12px 20px;display:flex;justify-content:space-between;gap:16px}
+.wrap{max-width:1060px;margin:auto;padding:28px 20px 72px}
+.eyebrow{color:#0f766e;font-weight:700;letter-spacing:.12em;font-size:13px}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.15;margin:8px 0 12px}h2{font-size:28px;margin:46px 0 14px;padding-top:8px}h3{font-size:20px;margin:0 0 8px}
+.lead{font-size:18px;color:#4b5563;max-width:780px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.chips a{border:1px solid #99d5cf;border-radius:999px;padding:5px 13px;background:#f0fdfa}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
+.card{border:1px solid #e5e7eb;border-radius:18px;padding:20px;background:#fff;box-shadow:0 4px 20px rgba(15,23,42,.05)}
+.tag{display:inline-block;background:#ccfbf1;color:#115e59;border-radius:999px;padding:1px 10px;font-size:13px;font-weight:700}
+svg{width:100%;height:auto;display:block;background:#fffdf7;border:1px solid #f0e6d2;border-radius:14px;margin:12px 0}
+.fabric{fill:#fdf2e3;stroke:#d8c3a5}.fold{fill:#f7e3c3;stroke:#d8c3a5}.guide{stroke:#cbd5e1;stroke-dasharray:4 5;fill:none}
+.thread{fill:none;stroke:#0f766e;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.thread2{fill:none;stroke:#d97706;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.flow{stroke-dasharray:10 8;animation:flow 1.4s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-36}}
+body.paused .flow{animation-play-state:paused}
+.needle{fill:#fff;stroke:#374151;stroke-width:3}.eye{fill:none;stroke:#374151;stroke-width:2}
+ol,ul{padding-left:1.35em;margin:8px 0}.small{font-size:14px;color:#6b7280}.warn{background:#fff7ed;border-left:5px solid #f59e0b;padding:14px 18px;border-radius:10px}
+.tip{background:#f0fdfa;border-left:5px solid #14b8a6;padding:14px 18px;border-radius:10px}
+table{width:100%;border-collapse:collapse;min-width:720px}th,td{border-bottom:1px solid #e5e7eb;padding:10px;text-align:left;vertical-align:top}th{background:#f8fafc}
+.scroll{overflow-x:auto;border:1px solid #e5e7eb;border-radius:14px}
+.controls{display:flex;flex-wrap:wrap;gap:18px;align-items:center;background:#f8fafc;border:1px solid #e5e7eb;border-radius:14px;padding:14px 18px}
+input[type=range]{width:min(320px,70vw);accent-color:#0f766e}button{font:inherit;border:1px solid #99d5cf;background:#f0fdfa;border-radius:999px;padding:6px 16px;cursor:pointer;min-height:44px}
+footer{margin-top:52px;border-top:1px solid #e5e7eb;padding-top:20px;color:#6b7280;font-size:14px}
+@media(max-width:640px){.wrap{padding:20px 15px 56px}.card{padding:16px}h2{font-size:24px}}
+@media(prefers-reduced-motion:reduce){.flow{animation:none}html{scroll-behavior:auto}}
+</style><link rel="stylesheet" href="assets/css/mobile.css?v=mobiledensity20270101">
+</head><body>
+<header class="top"><div><a href="community.html">← 返回社区</a><span>化山湖 · 手工</span></div></header>
+<main class="wrap">
+<p class="eyebrow">CRAFT · 手缝基础</p>
+<h1>缝纫针法：先把针脚缝对，再谈缝得快</h1>
+<p class="lead">手缝不是把线穿过布就完了。每种针法都在回答一个问题：要不要牢、要不要藏、要不要弹性、边缘会不会散。先按用途选针法，再控制针距、拉线力度和起收针，成品才平整耐用。</p>
+<nav class="chips"><a href="#basics">起步四件事</a><a href="#stitches">八种针法</a><a href="#choose">怎么选</a><a href="#fabric">面料与针线</a><a href="#alter">改衣实作</a><a href="#machine">机缝入门</a><a href="#troubleshoot">故障排查</a><a href="#practice">量化练习</a><a href="#videos">视频搜索</a><a href="#sources">来源</a></nav>
+
+<section id="basics"><h2>起步四件事</h2>
+<div class="grid">
+<article class="card"><h3>1. 针与线要配布</h3><p>薄布用细针细线，厚布用粗针粗线。线能顺畅穿过针眼、拉动时不磨毛即可；线太粗会把针孔撑大，太细则容易在受力处先断。缝纫线取一臂左右长，太长易打结、磨损。</p></article>
+<article class="card"><h3>2. 起针先固定</h3><p>线尾打小结，或在原地回缝 2—3 针。藏针、缲边等不希望露结的活，把结藏进折边或布层之间。不要把结打得过大，否则会顶起布面。</p></article>
+<article class="card"><h3>3. 针距决定性格</h3><p>针距越小通常越牢、越平，但更慢，也可能把薄布拉皱。先在边角料试缝：拉平后布面不波浪、线不勒出沟，才是合适力度。</p></article>
+<article class="card"><h3>4. 收针要锁住</h3><p>结束时在背面同一点回缝 2—3 针，或绕线打结后把线尾穿入布层 1—2&nbsp;cm 再剪。只剪断线尾、不锁针，洗几次就可能脱线。</p></article>
+</div>
+<div class="controls" style="margin-top:18px">
+<button id="animBtn" type="button">暂停虚线动画</button>
+<label>演示针距 <input id="len" type="range" min="6" max="34" value="16"> <b id="lenVal">约 4 mm</b></label>
+<span class="small">拖动看：针距变大，速度快但牢度与平整度下降。</span>
+</div>
+<svg viewBox="0 0 720 150" role="img" aria-label="平针针距演示"><rect class="fabric" x="30" y="25" width="660" height="100" rx="10"/><line class="guide" x1="45" y1="75" x2="675" y2="75"/><line id="demoLine" class="thread flow" x1="55" y1="75" x2="665" y2="75" stroke-dasharray="16 16"/><path class="needle" d="M640 38 L692 72 L646 82 L628 58 Z"/><ellipse class="eye" cx="645" cy="55" rx="7" ry="3" transform="rotate(35 645 55)"/><text x="45" y="145" font-size="14" fill="#6b7280">正面针脚与背面针脚交替出现，就是平针的基本节奏</text></svg>
+</section>
+
+<section id="stitches"><h2>八种常用针法</h2>
+<div class="grid">
+
+<article class="card"><span class="tag">基础 · 临时 / 抽褶</span><h3>平针（Running stitch）</h3>
+<svg viewBox="0 0 320 130"><rect class="fabric" x="15" y="20" width="290" height="90" rx="8"/><line class="guide" x1="25" y1="65" x2="295" y2="65"/><path class="thread flow" d="M30 65 H290" stroke-dasharray="18 14"/><circle cx="30" cy="65" r="5" fill="#d97706"/><text x="25" y="122" font-size="13" fill="#6b7280">一上一下等距穿行</text></svg>
+<ol><li>针从背面穿出，沿画线向前扎入。</li><li>在背面走一小段，再穿出正面，重复。</li><li>熟练后可一次在针上挑起 2—3 个针脚再拉线。</li></ol>
+<p><b>用途：</b>绷缝定位、抽褶、拼布、装饰明线。针脚放大就是绷针。<b>注意：</b>单独承重弱，不适合裤裆、包带等受力缝。</p></article>
+
+<article class="card"><span class="tag">最牢 · 承重</span><h3>回针（Backstitch）</h3>
+<svg viewBox="0 0 320 130"><rect class="fabric" x="15" y="20" width="290" height="90" rx="8"/><path class="thread flow" d="M30 65 H290"/><path class="thread2" d="M55 48 V82 M95 48 V82 M135 48 V82 M175 48 V82 M215 48 V82 M255 48 V82" stroke-width="2"/><text x="25" y="122" font-size="13" fill="#6b7280">正面连成实线，背面针脚重叠</text></svg>
+<ol><li>先向前缝一针并拉出。</li><li>针回到上一针的末端扎入，再从前方一个针距处穿出。</li><li>每次都“退回一格、向前两格”，正面不留空隙。</li></ol>
+<p><b>用途：</b>无缝纫机时缝合衣片、补破洞边缘、包具受力处。针距约 2—3&nbsp;mm。<b>注意：</b>拉太紧会皱；背面线量多，别在薄布上用粗线。</p></article>
+
+<article class="card"><span class="tag">隐形 · 收口</span><h3>藏针 / 梯形针（Ladder stitch）</h3>
+<svg viewBox="0 0 320 140"><path class="fold" d="M20 25 H145 V115 H20Z"/><path class="fold" d="M175 25 H300 V115 H175Z"/><path class="thread flow" d="M145 40 H175 M145 65 H175 M145 90 H175"/><path class="thread2" d="M145 40 V65 M175 65 V90" stroke-width="3"/><text x="70" y="133" font-size="13" fill="#6b7280">左右折边内交替走针，拉紧后合拢</text></svg>
+<ol><li>把开口两侧折边对齐，针藏在左侧折边内走 5—8&nbsp;mm。</li><li>正对面进入右侧折边，同样在折内走一小段。</li><li>交替前进几针后轻拉，横线被折边吞没。</li></ol>
+<p><b>用途：</b>抱枕、玩偶、被套填充口等最后收口。<b>关键：</b>左右出针点要正对，否则合拢后会错位起扭。</p></article>
+
+<article class="card"><span class="tag">隐形 · 缲边</span><h3>暗缲针（Slip stitch）</h3>
+<svg viewBox="0 0 320 140"><rect class="fabric" x="15" y="70" width="290" height="45" rx="6"/><path class="fold" d="M15 70 H305 L285 35 H35Z"/><path class="thread flow" d="M35 68 q25-22 50 0 q25-22 50 0 q25-22 50 0 q25-22 50 0 q25-22 50 0" stroke-dasharray="12 7"/><circle cx="85" cy="70" r="4" fill="#d97706"/><circle cx="185" cy="70" r="4" fill="#d97706"/><text x="25" y="133" font-size="13" fill="#6b7280">折边内走长针，只在底布挑 1—2 根纱</text></svg>
+<ol><li>针在折边夹层里走 8—12&nbsp;mm。</li><li>穿出后只挑底布 1—2 根纱，再回到折边。</li><li>力度以折边贴合、正面几乎看不见点为准。</li></ol>
+<p><b>用途：</b>裤脚、裙边、袖口、贴布边缘。<b>注意：</b>挑纱太多正面露点，太少容易脱落。</p></article>
+
+<article class="card"><span class="tag">防散 · 包边</span><h3>锁边针（Overcast stitch）</h3>
+<svg viewBox="0 0 320 140"><rect class="fabric" x="20" y="30" width="280" height="70" rx="6"/><path class="thread flow" d="M35 95 L60 30 L85 95 L110 30 L135 95 L160 30 L185 95 L210 30 L235 95 L260 30 L285 95"/><text x="25" y="128" font-size="13" fill="#6b7280">斜线绕过毛边，间距均匀</text></svg>
+<ol><li>针从背面距边缘 3—5&nbsp;mm 处穿出。</li><li>斜跨过毛边，再从背面相近位置穿出。</li><li>每针间距约 4—6&nbsp;mm，松紧一致。</li></ol>
+<p><b>用途：</b>防止裁片毛边散纱、毛毡与厚布边缘整理。<b>注意：</b>绕得太密太紧会把边缘卷成筒；针织布要留弹性。</p></article>
+
+<article class="card"><span class="tag">弹性 · 交叉</span><h3>拱针 / 人字针（Catch stitch）</h3>
+<svg viewBox="0 0 320 140"><rect class="fabric" x="15" y="25" width="290" height="90" rx="8"/><path class="thread flow" d="M30 95 L75 45 L120 95 L165 45 L210 95 L255 45 L295 90"/><path class="guide" d="M20 45 H300 M20 95 H300"/><text x="25" y="133" font-size="13" fill="#6b7280">左右交替小口挑布，形成可伸展的 X</text></svg>
+<ol><li>从左向右缝，针在下层小口挑起。</li><li>斜走到上层，同样只挑一小口。</li><li>保持交叉形状，不要把线拉死。</li></ol>
+<p><b>用途：</b>西裤、裙子的弹性缲边，衬里与面布连接。<b>好处：</b>受拉时交叉结构能展开，比直缲更不易崩断。</p></article>
+
+<article class="card"><span class="tag">牢固 · 扣眼</span><h3>锁眼针（Buttonhole stitch）</h3>
+<svg viewBox="0 0 320 140"><rect class="fabric" x="15" y="20" width="290" height="100" rx="8"/><path d="M70 70 H250" stroke="#374151" stroke-width="7" stroke-linecap="round"/><path class="thread flow" d="M75 70 V42 M95 70 V42 M115 70 V42 M135 70 V42 M155 70 V42 M175 70 V42 M195 70 V42 M215 70 V42 M235 70 V42 M75 70 V98 M95 70 V98 M115 70 V98 M135 70 V98 M155 70 V98 M175 70 V98 M195 70 V98 M215 70 V98 M235 70 V98" stroke-width="3"/><text x="55" y="133" font-size="13" fill="#6b7280">每针绕线成结，密排护住切口</text></svg>
+<ol><li>先沿扣眼轮廓平针加固，再开剪口。</li><li>针从剪口穿出，拉线前让线绕过针尖形成套结。</li><li>密排推进，两端做横向加固。</li></ol>
+<p><b>用途：</b>手工扣眼、布扣袢、需要耐磨的孔洞边缘。<b>注意：</b>先试扣大小；剪口宁小勿大。</p></article>
+
+<article class="card"><span class="tag">固定 · 钉扣</span><h3>钉扣与绕线柱</h3>
+<svg viewBox="0 0 320 140"><rect class="fabric" x="15" y="25" width="290" height="95" rx="8"/><circle cx="160" cy="72" r="38" fill="#fff" stroke="#9ca3af" stroke-width="3"/><circle cx="145" cy="60" r="5" fill="#374151"/><circle cx="175" cy="60" r="5" fill="#374151"/><circle cx="145" cy="85" r="5" fill="#374151"/><circle cx="175" cy="85" r="5" fill="#374151"/><path class="thread flow" d="M145 60 L175 85 M175 60 L145 85"/><path class="thread2" d="M132 112 h56 M136 120 h48" stroke-width="3"/><text x="70" y="136" font-size="13" fill="#6b7280">留出布厚高度，再绕线成柱</text></svg>
+<ol><li>定位后在扣与布之间垫牙签或留一根针的高度。</li><li>四孔扣可平行缝或交叉缝，每组往返 4—6 次。</li><li>抽掉垫物，把线在扣下绕 4—6 圈成柱，再背面锁针。</li></ol>
+<p><b>用途：</b>外套、衬衫等有布厚的扣合。<b>关键：</b>没有线柱，扣子会把门襟勒皱；太高又容易勾挂。</p></article>
+</div>
+<p class="warn"><b>先分清两个“藏”：</b>收填充口用梯形藏针，左右折边对拉；缲裤脚用暗缲针，折边贴在底布上。名字相近，结构完全不同，混用就会露线或合不拢。</p>
+</section>
+
+<section id="choose"><h2>按问题选针法</h2><div class="scroll"><table>
+<tr><th>你要解决什么</th><th>首选</th><th>参考针距</th><th>判断标准</th></tr>
+<tr><td>临时固定、试穿、抽褶</td><td>平针 / 绷针</td><td>5—15 mm</td><td>好拆、不伤布</td></tr>
+<tr><td>手缝合衣片、承重修补</td><td>回针</td><td>2—3 mm</td><td>正面无空隙、拉扯不开口</td></tr>
+<tr><td>填充后最后收口</td><td>梯形藏针</td><td>折内 5—8 mm</td><td>拉紧后看不见横线</td></tr>
+<tr><td>裤脚裙边不想露线</td><td>暗缲 / 拱针</td><td>8—12 mm</td><td>正面只有极小针点</td></tr>
+<tr><td>毛边容易散纱</td><td>锁边针</td><td>4—6 mm</td><td>边缘平、不卷筒</td></tr>
+<tr><td>扣眼耐磨</td><td>锁眼针</td><td>约 1—2 mm 密排</td><td>套结整齐、剪口不露毛</td></tr>
+</table></div></section>
+
+
+<section id="fabric"><h2>面料与针线对照表</h2>
+<p>选针先看两件事：<b>针号跟布的厚薄走，针型跟布的结构走</b>。下表机针号写作“公制/美制”（如 80/12），数字越大针越粗；手缝针恰好相反，号越大越细。线号系统各家不一，下表用常见的 wt（重量号）：数字越大线越细，40—50 wt 是家用通用线。所有数值都是起点，不是命令——正式缝前在同布、同层数的边角料上试缝一段，洗烫条件也尽量一致。</p>
+<div class="scroll"><table>
+<tr><th>面料</th><th>手缝针（约）</th><th>机针</th><th>线</th><th>针距 / 关键提醒</th></tr>
+<tr><td>雪纺、真丝、欧根纱、薄衬里</td><td>9—11 号细针</td><td>60/8—70/10 微尖针（Microtex）或通用针</td><td>60—80 wt 细涤纶/丝线</td><td>机缝针距约 1.8—2.2 mm；针太粗、线太粗都会留孔、起皱。垫薄纸或用水溶衬可防吃布，试后再用。</td></tr>
+<tr><td>府绸、棉布、薄亚麻、衬衫布</td><td>7—9 号</td><td>75/11—80/12 通用针</td><td>40—50 wt 通用涤纶线</td><td>机缝针距约 2.2—2.8 mm，是最稳妥的默认组合；80/12 配 50 wt 可先作基准。</td></tr>
+<tr><td>针织 T 恤、卫衣、罗纹</td><td>圆头针织手缝针，或 7—9 号</td><td>75/11—90/14 圆头针（Jersey / Ballpoint）</td><td>40—50 wt 涤纶线（比棉线更能跟随伸缩）</td><td>圆头从线圈间滑过、不切断纱。用之字线迹、闪电线迹或弹力线迹，不要用死直的直线硬拉；缝时让送布牙送布，手只扶方向。</td></tr>
+<tr><td>弹力布、泳装、瑜伽裤（含氨纶）</td><td>圆头针</td><td>75/11 或 90/14 弹力针（Stretch）</td><td>40—50 wt 涤纶线</td><td>跳针多半是针型不对。先换弹力针再谈张力；下摆可用双针（按机器说明书装）或之字线迹。</td></tr>
+<tr><td>牛仔、帆布、厚斜纹</td><td>3—6 号粗针，必要时用顶针</td><td>90/14—110/18 牛仔针（Jeans），层数越多号越大</td><td>通用线缝合；明线可用 30 wt 粗线（配大针眼明线针）</td><td>针距约 2.8—3.5 mm。过厚缝份交界处放慢、手转手轮逐针过，不要硬推——断针多发生在硬推时。</td></tr>
+<tr><td>毛呢、羊毛大衣布、抓绒</td><td>5—7 号</td><td>90/14—100/16 通用针；抓绒等针织底用圆头针</td><td>40—50 wt 涤纶线</td><td>毛面会藏线迹，缲边容易隐形；但厚布压脚下易移位，先绷缝或别针固定再机缝，缝后分开缝份熨烫。</td></tr>
+<tr><td>真皮、麂皮</td><td>皮革专用三角针</td><td>90/14—100/16 皮革针（Leather）</td><td>粗涤纶线，如 30 wt</td><td>皮革针是切开而非穿过，针孔永久留痕：先在废皮上定针距（约 3—4 mm），不要拆线重缝同一排孔；仿皮/涂层布多用微尖针，先试。</td></tr>
+</table></div>
+<p class="tip"><b>换针的时机：</b>针是消耗品。出现跳针、线迹发毛、扎布声变闷，或缝过厚布、撞过别针后，先换一根新针再排查别的——钝针、弯针造成的故障，调张力调不回来。换针前关机或拔电，按说明书确认针的平面朝向并推到底。</p>
+</section>
+
+<section id="alter"><h2>改衣实作：改裤脚、钉扣、补破洞</h2>
+<div class="grid">
+<article class="card"><span class="tag">实作一</span><h3>改裤脚（西裤 / 休闲裤）</h3>
+<ol>
+<li><b>穿着量，不要平铺量。</b>穿常配这条裤子的鞋，站直，请人或对镜把裤脚折到想要的长度，别针固定；走几步、坐下再看，裤脚与鞋面的关系以站立为准。</li>
+<li><b>两条腿分别量。</b>左右腿长、裤子本身都可能不对称，两边各自标记，不要量一条复制另一条。</li>
+<li><b>留折边再下剪。</b>标记线以下留出折边量（西裤常用 3—4 cm，薄布可少些）才剪；拿不准就先多留，试穿后再修。剪前把裤腿套平、核对前后片标记是否对齐。</li>
+<li><b>先处理毛边。</b>剪口先锁边针或机缝之字线迹防散纱，再向上折起折边，熨烫定型。</li>
+<li><b>缲住折边。</b>手缝用暗缲针（要弹性用拱针），只挑底布 1—2 根纱；机缝用暗缝线迹并配暗缝压脚，先在边角料调好“咬布”深度，正面只应露出极小的针点。</li>
+<li><b>牛仔裤想保留原边</b>可用“原边保留法”：把多余长度折到原裤脚上方缝合、翻下盖住缝线——但会多一圈厚度，裤脚偏窄时慎用。</li>
+</ol>
+<p><b>验收：</b>穿上站直，两脚裤脚离地/搭鞋程度一致；翻到里面，折边宽度均匀、毛边不外露。裤脚同时太肥时，只改长度解决不了，要另收裤脚围度。</p></article>
+
+<article class="card"><span class="tag">实作二</span><h3>钉扣（对位比牢固更重要）</h3>
+<ol>
+<li><b>先定位置。</b>把门襟按扣合状态叠好，用粉笔或别针透过扣眼中心在下层做记号——扣子钉在记号上，扣合后才不拉扯、不起皱。</li>
+<li><b>线与起针。</b>用双股通用线（或单股多绕几圈），起针结打在布的背面/夹层里，不要露在正面。</li>
+<li><b>垫出高度。</b>扣与布之间垫一根牙签或一根针，垫的厚度约等于扣合时上层布的厚度；外套厚、衬衫薄，线柱高度随之增减。</li>
+<li><b>往返缝合。</b>四孔扣平行缝或交叉缝均可，每组往返 4—6 次；二孔扣同理。每次下针尽量落在同一点，背面才整齐。</li>
+<li><b>绕线成柱。</b>抽掉垫物，把线在扣子下方紧绕 4—6 圈形成线柱，再把针穿到背面回缝 2—3 针锁死，线尾埋入布层后剪断。</li>
+</ol>
+<p><b>验收：</b>扣上后门襟平整、扣子能自然躺在扣眼上；轻拉扣子，线柱不松、布面不被勒出坑。没有线柱是衬衫门襟起皱的常见原因。</p></article>
+
+<article class="card"><span class="tag">实作三</span><h3>补破洞（先判断，再下针）</h3>
+<ol>
+<li><b>看清损伤范围。</b>破洞周围往往还有一圈已磨薄的布。修补要覆盖到完好布料为止，只补洞口本身，拉力会把边缘继续撕开。</li>
+<li><b>小洞、梭织布：织补。</b>剪掉松散的毛边（不要扩大洞），先沿经向平行走线铺满洞口并扎入周围完好布 1 cm 以上，再沿纬向一上一下穿织，织出近似原布的经纬；松紧与原布一致，太紧会缩成一团。</li>
+<li><b>大洞、受力处（裤膝、裤裆、肘部）：贴布补。</b>剪一块同类布，纱向与原布一致，四周比损伤区大 2 cm 以上；贴在背面或正面，边缘折光后用回针或机缝多道平行线固定，让受力分散到整块补丁。</li>
+<li><b>针织衣物破洞</b>不要剪线圈。先用别针或绷线固定防脱散，再用同色线/毛线沿原线圈走向仿织补齐；洞大时同样用贴布，但要用针织补丁并保留弹性。</li>
+<li><b>烫贴补丁</b>只能当临时或辅助固定：化纤布怕高温、受力处胶层洗后易开边，正式修补仍要再缝一圈。</li>
+</ol>
+<p><b>验收：</b>沿受力方向轻拉，补丁边缘不开口、原洞不扩大；穿着活动时不勒、不顶。补丁颜色宁可同色系深一号，也不要用明显更硬的布，硬补丁会把周围软布磨破。</p></article>
+</div></section>
+
+<section id="machine"><h2>机缝入门要点</h2>
+<div class="grid">
+<article class="card"><h3>1. 穿线顺序不能错</h3><p>抬起压脚再穿面线——压脚抬起时张力盘才打开，线才能真正落进张力盘；穿线时压脚放下，是底面一团“鸟巢”的头号原因。线要经过挑线杆，梭芯按说明书方向放入，线尾留够长。</p></article>
+<article class="card"><h3>2. 先试缝，再上正布</h3><p>用同布、同层数的边角料试缝 15 cm：看正反两面线迹、拉一拉、熨一熨。换布、换针、换线、换线迹后都要重新试。</p></article>
+<article class="card"><h3>3. 缝份靠导向，不靠手感</h3><p>盯住压脚边缘或针板刻度线对齐布边，不要盯着针。常用缝份 1—1.5 cm，按纸样/说明为准；转角处针扎入布中（针位停在下方）再抬压脚转布。</p></article>
+<article class="card"><h3>4. 起止回针锁线</h3><p>直线缝起止各倒缝 3—4 针锁住线头；弹力线迹本身已锁线，不必再回针。线头剪短但不要贴根剪到结。</p></article>
+<article class="card"><h3>5. 让送布牙送布</h3><p>手只扶正方向，不推、不拉。推拉会让针距忽长忽短、针被拽弯甚至断针。布太厚不走，先查压脚压力、送布牙是否升起、针号是否够。</p></article>
+<article class="card"><h3>6. 线迹选型</h3><p>梭织布直线为主，毛边用之字线迹锁边；针织/弹力布用之字、闪电或弹力线迹。针距先用 2.5 mm 左右起步，厚布与明线适当加长，薄布适当缩短。</p></article>
+<article class="card"><h3>7. 张力最后再调</h3><p>理想状态是面线与底线在布层中间交锁，正反面都看不到对方的线。排查顺序永远是：重穿线 → 换针 → 查梭芯 → 清毛絮 → 最后才小步调张力，并记下原刻度。</p></article>
+<article class="card"><h3>8. 熨烫是缝纫的一部分</h3><p>每道缝后先熨平、再分开或倒向一侧熨定，再缝下一道。成品平不平，一半在熨斗。注意面料耐温，化纤、涂层布先垫布试温。</p></article>
+</div>
+<p class="warn"><b>安全：</b>换针、换压脚、清梭床前关机或拔电；手指不进入压脚前方区域；断针碎片要找全再继续缝，留在布里会扎伤人、也会打坏梭床。</p>
+</section>
+
+<section id="troubleshoot"><h2>机缝故障排查（按顺序查，别先拧张力）</h2>
+<div class="scroll"><table>
+<tr><th>症状</th><th>最常见原因</th><th>排查顺序</th></tr>
+<tr><td>布底一团线（鸟巢）</td><td>面线没进张力盘或没挂挑线杆</td><td>抬压脚 → 面线整条重穿 → 确认挂上挑线杆 → 试缝。多数情况到此解决，不要先调张力。</td></tr>
+<tr><td>跳针</td><td>针钝/弯、针型与布不配、针没装到底</td><td>换新针并推到底、平面朝向正确 → 针织布换圆头/弹力针 → 仍跳再查压脚与送布。</td></tr>
+<tr><td>断面线</td><td>穿线路径刮线、针眼太小、张力过大、线老化</td><td>重穿线并检查每个过线点有无毛刺 → 换大一号针或细一号线 → 张力小步调松 → 换一卷新线验证。</td></tr>
+<tr><td>线迹起皱、布被拉紧</td><td>张力过大、针距太短、针太粗、上下层送布不一致</td><td>先试缝对照 → 针距加长、针号减小 → 张力小步调松 → 薄布垫衬或用步行压脚（按说明书）。</td></tr>
+<tr><td>底线露到正面 / 面线露到底面</td><td>上下张力不平衡，或其中一根线没穿对</td><td>先把面线、梭芯都重装一遍再试；仍不平衡，底线露面多为面线太紧，面线露底多为面线太松，小步调整面线张力。</td></tr>
+<tr><td>断针</td><td>硬推厚布、拉布、针太细、撞别针/拉链</td><td>停机找齐碎片 → 换粗一号/牛仔针 → 过厚处放慢、手转手轮 → 缝前取下别针，拉链改用拉链压脚。</td></tr>
+<tr><td>布不走、原地打转</td><td>送布牙降下、针距为 0、压脚未放下或压力不足</td><td>查送布牙升降开关 → 针距调回 2.5 mm 左右 → 放下压脚 → 厚布调压脚压力（若机器可调）。</td></tr>
+<tr><td>线迹歪斜、缝份忽宽忽窄</td><td>眼睛盯针、手在推拉布</td><td>改盯压脚边缘/针板刻度 → 双手轻扶不施力 → 先在废布上画线练直线。</td></tr>
+</table></div>
+<p class="small">以上为家用机通用排查逻辑；梭床异响、电机冒烟、定时（针与梭尖配合）错位等机械故障不要自行拆修，送修并带上试缝样片说明症状。</p>
+</section>
+
+<section id="practice"><h2>四周量化练习（每天 15 分钟）</h2>
+<div class="grid">
+<article class="card"><h3>第 1 周 · 直线</h3><p>在格纹布上缝平针与回针各 5 条 20&nbsp;cm。目标：针距误差肉眼不超过 1&nbsp;mm，布面不波浪。</p></article>
+<article class="card"><h3>第 2 周 · 隐形</h3><p>暗缲一条裤脚边、梯形藏针收一个 12&nbsp;cm 开口。目标：正面 30&nbsp;cm 外看不见线。</p></article>
+<article class="card"><h3>第 3 周 · 边缘</h3><p>锁边两块不同厚薄的裁片，拱针缲一条弹性边。目标：轻拉 20 次不开口、不卷边。</p></article>
+<article class="card"><h3>第 4 周 · 完成件</h3><p>做一只小布袋或抱枕套：回针合缝、锁边防散、藏针收口、钉一颗带线柱的扣。洗一次后复查。</p></article>
+</div>
+<p class="tip"><b>自检顺序：</b>先看正面平不平，再翻背面看针脚是否均匀，最后轻拉受力方向。只看正面漂亮、背面线团成结，通常洗后就会出问题。</p>
+</section>
+
+<section id="videos"><h2>视频搜索链接（出处标注）</h2>
+<p>以下不是本站视频，而是<b>平台站内搜索页</b>：点开后是该平台按关键词返回的结果列表，具体作者与质量请打开后自行核对（优先选步骤完整、能看清手部动作、评论区无普遍纠错的）。链接生成时未逐一审看搜索结果中的每个视频。</p>
+<ul>
+<li>手缝针法：平针、回针、藏针、暗缲：<a href="https://search.bilibili.com/all?keyword=%E6%89%8B%E7%BC%9D%E9%92%88%E6%B3%95%20%E5%B9%B3%E9%92%88%20%E5%9B%9E%E9%92%88%20%E8%97%8F%E9%92%88%20%E6%9A%97%E7%BC%B2%E9%92%88%20%E6%95%99%E5%AD%A6" target="_blank" rel="noopener">Bilibili 搜索「手缝针法 平针 回针 藏针 暗缲针 教学」</a>（出处：哔哩哔哩站内搜索）· <a href="https://www.youtube.com/results?search_query=hand%20sewing%20stitches%20running%20backstitch%20ladder%20slip%20stitch%20tutorial" target="_blank" rel="noopener">YouTube 搜索「hand sewing stitches running backstitch ladder slip stitch tutorial」</a>（出处：YouTube 站内搜索）</li>
+<li>改裤脚：量长、留折边、暗缲收边：<a href="https://search.bilibili.com/all?keyword=%E6%94%B9%E8%A3%A4%E8%84%9A%20%E6%9A%97%E7%BC%B2%E9%92%88%20%E7%95%99%E6%8A%98%E8%BE%B9%20%E6%95%99%E5%AD%A6" target="_blank" rel="noopener">Bilibili 搜索「改裤脚 暗缲针 留折边 教学」</a>（出处：哔哩哔哩站内搜索）· <a href="https://www.youtube.com/results?search_query=how%20to%20hem%20pants%20blind%20hem%20tutorial" target="_blank" rel="noopener">YouTube 搜索「how to hem pants blind hem tutorial」</a>（出处：YouTube 站内搜索）</li>
+<li>钉扣子与绕线柱：<a href="https://search.bilibili.com/all?keyword=%E9%92%89%E6%89%A3%E5%AD%90%20%E7%BA%BF%E6%9F%B1%20%E6%95%99%E5%AD%A6" target="_blank" rel="noopener">Bilibili 搜索「钉扣子 线柱 教学」</a>（出处：哔哩哔哩站内搜索）· <a href="https://www.youtube.com/results?search_query=how%20to%20sew%20a%20button%20thread%20shank%20tutorial" target="_blank" rel="noopener">YouTube 搜索「how to sew a button thread shank tutorial」</a>（出处：YouTube 站内搜索）</li>
+<li>补破洞：织补与贴布补：<a href="https://search.bilibili.com/all?keyword=%E8%A1%A5%E7%A0%B4%E6%B4%9E%20%E7%BB%87%E8%A1%A5%20%E8%B4%B4%E5%B8%83%20%E6%95%99%E5%AD%A6" target="_blank" rel="noopener">Bilibili 搜索「补破洞 织补 贴布 教学」</a>（出处：哔哩哔哩站内搜索）· <a href="https://www.youtube.com/results?search_query=how%20to%20darn%20a%20hole%20patch%20jeans%20tutorial" target="_blank" rel="noopener">YouTube 搜索「how to darn a hole patch jeans tutorial」</a>（出处：YouTube 站内搜索）</li>
+<li>缝纫机入门：穿线、梭芯、张力：<a href="https://search.bilibili.com/all?keyword=%E7%BC%9D%E7%BA%AB%E6%9C%BA%E5%85%A5%E9%97%A8%20%E7%A9%BF%E7%BA%BF%20%E6%A2%AD%E8%8A%AF%20%E5%BC%A0%E5%8A%9B%20%E6%95%99%E5%AD%A6" target="_blank" rel="noopener">Bilibili 搜索「缝纫机入门 穿线 梭芯 张力 教学」</a>（出处：哔哩哔哩站内搜索）· <a href="https://www.youtube.com/results?search_query=sewing%20machine%20beginner%20threading%20bobbin%20tension%20tutorial" target="_blank" rel="noopener">YouTube 搜索「sewing machine beginner threading bobbin tension tutorial」</a>（出处：YouTube 站内搜索）</li>
+<li>机缝故障：鸟巢、跳针、断线：<a href="https://search.bilibili.com/all?keyword=%E7%BC%9D%E7%BA%AB%E6%9C%BA%20%E9%B8%9F%E5%B7%A2%20%E8%B7%B3%E9%92%88%20%E6%96%AD%E7%BA%BF%20%E6%95%85%E9%9A%9C%E6%8E%92%E6%9F%A5" target="_blank" rel="noopener">Bilibili 搜索「缝纫机 鸟巢 跳针 断线 故障排查」</a>（出处：哔哩哔哩站内搜索）· <a href="https://www.youtube.com/results?search_query=sewing%20machine%20bird%20nest%20skipped%20stitches%20troubleshooting" target="_blank" rel="noopener">YouTube 搜索「sewing machine bird nest skipped stitches troubleshooting」</a>（出处：YouTube 站内搜索）</li>
+</ul></section>
+<footer id="sources"><h2>来源与延伸</h2>
+<p>针法分类与术语参照：<i>Reader’s Digest Complete Guide to Sewing</i>（手缝针法与缲边章节）；<i>Vogue Sewing</i>（手缝、扣眼与钉扣）；Threads Magazine 的手缝针法图解系列；Coats &amp; Clark / Gütermann 官方缝纫线与针号选用说明；机针号与针型对照参照 SCHMETZ 家用机针指南（针号按布厚、针型按布结构，圆头针用于针织、弹力针用于含氨纶面料、牛仔针用于厚梭织、皮革针用于真皮）；机缝穿线与故障排查为家用机通用逻辑，具体以你的机器说明书为准。本页 SVG 为教学示意，针距为家庭手缝常用范围，特殊面料应先试缝。</p>
+<p><a href="community.html">← 返回社区技能模块</a></p></footer>
+</main>
+<script>
+var btn=document.getElementById('animBtn');
+btn.addEventListener('click',function(){var p=document.body.classList.toggle('paused');btn.textContent=p?'恢复虚线动画':'暂停虚线动画';});
+var len=document.getElementById('len'),line=document.getElementById('demoLine'),val=document.getElementById('lenVal');
+len.addEventListener('input',function(){line.setAttribute('stroke-dasharray',len.value+' '+len.value);val.textContent='约 '+(len.value/4).toFixed(1).replace('.0','')+' mm';});
+</script></body></html>
