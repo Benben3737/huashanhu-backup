@@ -5,15 +5,14 @@
 
   const menuBtn = $(".menu-btn");
   const nav = $("#site-nav");
-  const menuLabel = $("[data-menu-label]");
 
   function setMenu(open) {
     if (!nav || !menuBtn) return;
     nav.classList.toggle("is-open", open);
     document.body.classList.toggle("menu-open", open);
     menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
-    menuBtn.setAttribute("aria-label", open ? "关闭菜单" : "打开菜单");
-    if (menuLabel) menuLabel.textContent = open ? "关闭" : "菜单";
+    menuBtn.classList.toggle("is-open", open);
+    menuBtn.setAttribute("aria-label", "菜单");
   }
 
   menuBtn?.addEventListener("click", () => {
@@ -138,4 +137,15 @@
 
   enhanceSlots();
   window.HuashanhuConfirm = confirmAction;
+})();
+
+/* 2026-12-31 shared reveal layer (all pages, restrained) */
+(function(){
+  if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  if(!("IntersectionObserver" in window))return;
+  var els=document.querySelectorAll("main section, main .course-card, main .domain-card, main .chapter-link, main .template-card, main .panel, main .slot");
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add("is-in");io.unobserve(e.target);}});
+  },{threshold:0.08,rootMargin:"0px 0px -4% 0px"});
+  els.forEach(function(el,i){var r=el.getBoundingClientRect();if(r.top<window.innerHeight*0.94)return;el.classList.add("rv");el.style.transitionDelay=(Math.min(i%4,3)*60)+"ms";io.observe(el);});
 })();

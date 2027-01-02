@@ -1,162 +1,64 @@
 (function (global) {
-  const copies = {};
-
+  // Admin-edited copy is baked by the cloud function into copy-data.js
+  // (loaded synchronously in <head>) and applied during parsing by the
+  // boot observer, so first paint is already the final text: no flash.
+  // Here we only finish applying, then refresh the local cache in the
+  // background for the next visit. We never swap visible text async.
+  var data = global.__HSH_COPY__ || { copies: {}, hidden: [], version: 0 };
   function text(key, fallback) {
-    return Object.prototype.hasOwnProperty.call(copies, key) ? copies[key] : fallback;
+    return Object.prototype.hasOwnProperty.call(data.copies || {}, key) ? data.copies[key] : fallback;
   }
-
-  function fields() {
-    return Array.from(document.querySelectorAll("[data-copy]"));
+  // Auto-tag visible leaf text that has no data-copy yet (newer pages were
+  // built without keys, so admin edit mode could not click their body text).
+  // Key = page + hash of original text + occurrence: stable across visits
+  // as long as the shipped default text is unchanged.
+  function hashText(s) {
+    var h = 5381;
+    for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0;
+    return h.toString(36);
   }
-
-  function apply() {
-    fields().forEach((el) => {
-      const key = el.getAttribute("data-copy");
-      if (key && Object.prototype.hasOwnProperty.call(copies, key)) el.textContent = copies[key];
+  function tagAuto(root) {
+    var page = (location.pathname.split("/").pop() || "index.html").replace(/\.html$/, "").replace(/[^a-z0-9-]/gi, "") || "index";
+    var seen = {};
+    var els = (root || document).querySelectorAll("h1,h2,h3,h4,h5,h6,p,span,a,button,label,li,td,th,small,strong,b,em,figcaption,blockquote,div");
+    els.forEach(function (el) {
+      if (el.hasAttribute("data-copy") || el.hasAttribute("data-id-done")) return;
+      if (el.closest(".proto-banner,.hsh-edit-panel,[data-live-courses],[data-admin-main]")) return;
+      if (el.hasAttribute("data-admin-edit-toggle") || el.hasAttribute("data-stat-admin")) return;
+      var kids = Array.prototype.filter.call(el.children, function (c) { return c.tagName !== "BR"; });
+      if (kids.length) return;
+      var t = (el.textContent || "").replace(/\s+/g, " ").trim();
+      if (!t || t.length > 2000) return;
+      var base = "auto." + page + "." + hashText(t);
+      seen[base] = (seen[base] || 0) + 1;
+      el.setAttribute("data-copy", base + "." + seen[base]);
+      el.setAttribute("data-copy-auto", "1");
     });
+  }
+  function apply() {
+    tagAuto(document);
+    if (global.__HSH_APPLY_COPY__) global.__HSH_APPLY_COPY__(document);
+    if (global.__HSH_COPY_OBSERVER__) {
+      global.__HSH_COPY_OBSERVER__.disconnect();
+      global.__HSH_COPY_OBSERVER__ = null;
+    }
     document.dispatchEvent(new CustomEvent("huashanhu-copy"));
   }
-
-  function plain(value) {
-    return String(value).replace(/\u0000/g, "").replace(/\r\n/g, "\n").trim().slice(0, 4000);
-  }
-
-  let editing = false;
-  const started = new Map();
-
-  function mount(barStatus) {
-    if (document.querySelector("[data-copy-bar]")) return;
-    const bar = document.createElement("div");
-    bar.className = "copy-bar no-print";
-    bar.setAttribute("data-copy-bar", "");
-    const open = document.createElement("button");
-    open.type = "button";
-    open.className = "text-btn";
-    open.setAttribute("data-copy-open", "");
-    open.textContent = "网站文本编辑";
-    const mode = document.createElement("span");
-    mode.className = "copy-mode";
-    mode.setAttribute("data-copy-mode", "");
-    mode.hidden = true;
-    mode.textContent = "编辑版";
-    const save = document.createElement("button");
-    save.type = "button";
-    save.className = "primary-btn";
-    save.setAttribute("data-copy-save", "");
-    save.hidden = true;
-    save.textContent = "确定";
-    const status = document.createElement("span");
-    status.setAttribute("data-copy-status", "");
-    status.setAttribute("role", "status");
-    status.textContent = barStatus || "";
-    bar.append(open, mode, save, status);
-    document.body.append(bar);
-
-    function say(message) {
-      status.textContent = message;
-    }
-
-    function setEditing(on) {
-      editing = on;
-      open.hidden = on;
-      mode.hidden = !on;
-      save.hidden = !on;
-      started.clear();
-      fields().forEach((el) => {
-        if (on) {
-          started.set(el, plain(el.textContent));
-          el.setAttribute("contenteditable", "plaintext-only");
-          el.classList.add("is-copy-editing");
-        } else {
-          el.removeAttribute("contenteditable");
-          el.classList.remove("is-copy-editing");
+  global.HuashanhuCopy = { text: text, apply: apply, data: data, tagAuto: tagAuto };
+  apply();
+  // Background cache refresh: next entry applies during parsing.
+  try {
+    var base = global.HUASHANHU_CLOUDBASE && global.HUASHANHU_CLOUDBASE.functionBase;
+    if (base && global.fetch) {
+      fetch(base, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "listCopy" }),
+      }).then(function (r) { return r.json(); }).then(function (d) {
+        if (d && d.ok && (d.version || 0) >= (data.version || 0)) {
+          localStorage.setItem("hsh.copy.v1", JSON.stringify({ copies: d.copies || {}, hidden: d.hidden || [], version: d.version || 0 }));
         }
-      });
+      }).catch(function () {});
     }
-
-    open.addEventListener("click", () => {
-      setEditing(true);
-      say("可以直接改页面上的文字。确定后写入 CloudBase。");
-    });
-
-    save.addEventListener("click", async () => {
-      const changed = {};
-      fields().forEach((el) => {
-        const key = el.getAttribute("data-copy");
-        if (!key) return;
-        const next = plain(el.textContent);
-        if (next !== started.get(el)) changed[key] = next;
-      });
-      if (!Object.keys(changed).length) {
-        setEditing(false);
-        say("没有改动。没有写入。");
-        return;
-      }
-      save.disabled = true;
-      const result = await global.HuashanhuCloud.saveCopy(changed);
-      save.disabled = false;
-      if (!result.ok) {
-        say(result.message || "没有写入。");
-        return;
-      }
-      Object.keys(changed).forEach((key) => {
-        copies[key] = changed[key];
-      });
-      apply();
-      setEditing(false);
-      say("已写入 CloudBase。刷新、换一台设备或其他访客也会看到这些文字。");
-    });
-
-    document.addEventListener("click", (event) => {
-      if (!editing) return;
-      if (event.target.closest("[data-copy-bar]")) return;
-      const editable = event.target.closest("[data-copy]");
-      if (!editable) return;
-      const control = event.target.closest("a, button");
-      if (control && (control === editable || control.contains(editable))) {
-        event.preventDefault();
-        event.stopPropagation();
-      }
-    }, true);
-
-    document.addEventListener("paste", (event) => {
-      if (!editing || !event.target.closest("[data-copy]")) return;
-      event.preventDefault();
-      const incoming = (event.clipboardData || global.clipboardData).getData("text/plain");
-      document.execCommand("insertText", false, incoming);
-    });
-
-    document.addEventListener("input", (event) => {
-      if (!editing) return;
-      const el = event.target.closest ? event.target.closest("[data-copy]") : null;
-      if (!el) return;
-      const key = el.getAttribute("data-copy");
-      const next = el.textContent;
-      fields().forEach((other) => {
-        if (other !== el && other.getAttribute("data-copy") === key) other.textContent = next;
-      });
-    });
-  }
-
-  async function start() {
-    let loaded = false;
-    if (global.HuashanhuCloud && global.HuashanhuCloud.configured()) {
-      const listed = await global.HuashanhuCloud.listCopy();
-      if (listed.ok && listed.data && listed.data.copies) {
-        loaded = true;
-        Object.keys(listed.data.copies).forEach((key) => {
-          if (typeof listed.data.copies[key] === "string") copies[key] = listed.data.copies[key];
-        });
-        apply();
-      }
-    }
-    const session = global.HuashanhuAuth && global.HuashanhuAuth.session();
-    if (!session || !global.HuashanhuCloud) return;
-    const who = await global.HuashanhuCloud.whoami();
-    if (!who.ok || !who.data || who.data.role !== "founder") return;
-    mount(loaded ? "" : "还没读到已保存的文本。现在按确定，会把页面上的文字写到 CloudBase。");
-  }
-
-  global.HuashanhuCopy = { text: text, apply: apply };
-  start();
+  } catch (e) {}
 })(window);

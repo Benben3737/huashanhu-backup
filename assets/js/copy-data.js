@@ -1,0 +1,1 @@
+window.__HSH_COPY__={"copies":{"auto.points.1nejpd5.1":"发布你会的，赚分；开始学别人的课，花 1 分，永久可看这一门课的全部内容。积分只在站内课程学习里用。"},"hidden":["about.13","about.12","about.21","site.device-note","auto.points.1hg1kx9.1"],"version":1798729007256};

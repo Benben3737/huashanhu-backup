@@ -53,7 +53,7 @@
     }
   }
 
-  async function prepareLogin() {
+  async function prepareLogin(loginHint) {
     const verifier = randomUrl(32);
     const state = randomUrl(16);
     const nonce = randomUrl(16);
@@ -68,11 +68,12 @@
     url.searchParams.set("nonce", nonce);
     url.searchParams.set("code_challenge", challenge);
     url.searchParams.set("code_challenge_method", "S256");
+    if (loginHint) url.searchParams.set("login_hint", loginHint);
     return url.toString();
   }
 
-  function startLogin() {
-    return prepareLogin().then((url) => {
+  function startLogin(loginHint) {
+    return prepareLogin(loginHint).then((url) => {
       location.assign(url);
     });
   }

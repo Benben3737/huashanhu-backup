@@ -175,7 +175,7 @@
     });
   }
 
-  function renderList() {
+  function renderList() { if(!list) return;
     list.replaceChildren();
     if (!drafts.length) {
       list.append(h("li", { class: "empty-note", text: "这台设备上还没有草稿。" }));
@@ -244,7 +244,7 @@
     return true;
   }
 
-  root.querySelectorAll("[data-pick-template]").forEach((button) => {
+  if(form) root.querySelectorAll("[data-pick-template]").forEach((button) => {
     button.addEventListener("click", () => {
       const template = button.getAttribute("data-pick-template");
       if (!TEMPLATES[template]) return;
@@ -252,29 +252,29 @@
       publishNote.hidden = true;
       preview.hidden = true;
       syncForm();
-      root.querySelectorAll("[data-pick-template]").forEach((item) => {
+      if(form) root.querySelectorAll("[data-pick-template]").forEach((item) => {
         item.setAttribute("aria-pressed", String(item === button));
       });
       say(TEMPLATES[template].label + "模板已准备好。结构和其他模板不同，还没有保存。");
     });
   });
 
-  root.querySelector("[data-add-chapter]").addEventListener("click", () => {
+  if(form) root.querySelector("[data-add-chapter]").addEventListener("click", () => {
     current.chapters.push({ id: uid(), heading: "新的一节", body: "" });
     renderChapterEditors();
   });
 
-  form.addEventListener("submit", (event) => {
+  if(form) form.addEventListener("submit", (event) => {
     event.preventDefault();
     if (saveCurrent()) say("已保存在这台浏览器。其他人看不到，也没有公开，积分没有变化。");
   });
 
-  root.querySelector("[data-preview]").addEventListener("click", () => {
+  if(form) root.querySelector("[data-preview]").addEventListener("click", () => {
     renderPreview();
     say("这是当前表单的预览，还在这台设备上。");
   });
 
-  root.querySelector("[data-local-preview]").addEventListener("click", async () => {
+  if(form) root.querySelector("[data-local-preview]").addEventListener("click", async () => {
     const result = await window.HuashanhuApi.publishCourse();
     if (result.ok) {
       say("后台返回了意外的成功状态。本页不会把它当成已经公开。");
@@ -286,7 +286,7 @@
     say("只标成仅本机预览，待上线。没有发给其他人，没有进入社区，也没有增加积分。");
   });
 
-  root.querySelector("[data-print-current]").addEventListener("click", () => {
+  if(form) root.querySelector("[data-print-current]").addEventListener("click", () => {
     if (!saveCurrent()) return;
     window.location.href = "print.html?kind=draft&id=" + encodeURIComponent(current.id);
   });
@@ -310,25 +310,34 @@
     const qs = params.toString();
     const nextHash = hash === undefined ? location.hash : hash;
     history.pushState({}, "", location.pathname + (qs ? "?" + qs : "") + (nextHash || ""));
-    applyExamples();
+    applyFilter();
   }
 
-  function directExamples(section) {
-    const body = section.querySelector(":scope > .entry-body");
-    return body ? Array.from(body.querySelectorAll("[data-example]")) : [];
-  }
-
-  function entryOpened(domain, sub, note) {
-    if (!domain) return false;
-    const subHost = note.closest("[data-tax-sub]");
-    if (subHost) {
-      return subHost.getAttribute("data-domain") === domain && (!sub || subHost.getAttribute("data-sub") === sub);
+  // 全部项目折叠:默认展开,选分类时自动展开
+  let allOpen = true;
+  function setAllOpen(open) {
+    allOpen = open;
+    const body = root.querySelector("#all-projects-body");
+    const toggle = root.querySelector("[data-collapse-toggle]");
+    if (body) body.hidden = !open;
+    if (toggle) {
+      toggle.setAttribute("aria-expanded", String(open));
+      const label = toggle.querySelector("[data-collapse-label]");
+      if (label) label.textContent = open ? "折叠" : "展开";
     }
-    const projectHost = note.closest("[data-tax-project]");
-    return Boolean(projectHost && projectHost.getAttribute("data-tax-project") === domain && !sub && !projectHost.querySelector("[data-tax-sub]"));
   }
 
-  function applyExamples() {
+  function setPanelOpen(side, open) {
+    const panel = root.querySelector('[data-side-panel="' + side + '"]');
+    if (!panel) return;
+    const list = panel.querySelector(".classifier-list");
+    const head = panel.querySelector("[data-side-toggle]");
+    if (list) list.hidden = !open;
+    if (head) head.setAttribute("aria-expanded", String(open));
+    panel.classList.toggle("is-open", open);
+  }
+
+  function applyFilter() {
     const raw = readFilter();
     let side = raw.side;
     let domain = raw.domain;
@@ -336,13 +345,11 @@
     const kind = raw.kind;
     const q = raw.q.trim().toLowerCase();
     let note = "";
-    let jump = false;
 
     if (!domain && side && !taxonomy.sides.some((item) => item.id === side)) {
-      note = "这个链接没有对应的一侧，下面仍是全部目录。";
+      note = "这个链接没有对应的一侧，下面仍是全部项目。";
       side = "";
     }
-
     const mapped = taxonomy.alias(domain);
     if (mapped) {
       domain = mapped.domain;
@@ -353,16 +360,15 @@
       if (sub) params.set("sub", sub);
       else params.delete("sub");
       params.delete("side");
-      const hash = sub ? "#sub-" + domain + "-" + sub : "#domain-" + domain;
-      history.replaceState({}, "", location.pathname + "?" + params.toString() + hash);
-      jump = true;
+      history.replaceState({}, "", location.pathname + "?" + params.toString() +
+        "#sub-" + domain + "-" + sub);
     } else if (domain && !taxonomy.project(domain)) {
-      note = "这个链接没有对应的项目，下面仍是全部目录。";
+      note = "这个链接没有对应的模块，下面仍是全部项目。";
       domain = "";
       sub = "";
       side = "";
     } else if (domain && sub && !taxonomy.childOf(domain, sub)) {
-      note = "这个子项目链接已经不在目录里，打开的是上一级项目。";
+      note = "这个子模块链接已经不在目录里，打开的是上一级模块。";
       sub = "";
     }
 
@@ -371,107 +377,132 @@
       const owner = taxonomy.sideOf(domain);
       filterSide = owner ? owner.id : "";
     }
-    const narrowing = Boolean(kind || q);
+    const filtering = Boolean(domain || filterSide);
+
+    // 分类面板:选中哪一侧就展开哪一侧的一列
+    taxonomy.sides.forEach((item) => {
+      const panel = root.querySelector('[data-side-panel="' + item.id + '"]');
+      if (!panel) return;
+      panel.classList.toggle("is-selected", filtering && filterSide === item.id);
+      if (filtering && filterSide === item.id) setPanelOpen(item.id, true);
+    });
+    root.querySelectorAll("[data-filter-side]").forEach((row) => {
+      const on = !domain && filterSide === row.getAttribute("data-filter-side");
+      row.setAttribute("aria-pressed", String(on));
+      row.classList.toggle("is-current", on);
+    });
+    root.querySelectorAll("[data-filter-domain]").forEach((row) => {
+      const on = domain === row.getAttribute("data-filter-domain") &&
+        sub === (row.getAttribute("data-filter-sub") || "");
+      row.setAttribute("aria-pressed", String(on));
+      row.classList.toggle("is-current", on);
+    });
+    const clear = root.querySelector("[data-clear-filter]");
+    if (clear) clear.hidden = !filtering && !kind && !q;
 
     const query = root.querySelector("[data-example-q]");
     if (query && document.activeElement !== query) query.value = raw.q;
     root.querySelectorAll("[data-set-kind]").forEach((button) => {
       button.setAttribute("aria-pressed", String((button.getAttribute("data-set-kind") || "") === kind));
     });
-    root.querySelectorAll("[data-tax-link]").forEach((link) => {
-      const linkDomain = link.getAttribute("data-domain") || "";
-      const linkSub = link.getAttribute("data-sub") || "";
-      const linkSide = link.getAttribute("data-side") || "";
-      let current = false;
-      if (linkSub) current = domain === linkDomain && sub === linkSub;
-      else if (linkDomain) current = domain === linkDomain && !sub;
-      else if (linkSide) current = !domain && filterSide === linkSide;
-      else current = !domain && !filterSide;
-      link.setAttribute("aria-current", current ? "page" : "false");
-    });
-
-    root.querySelectorAll("[data-example]").forEach((card) => {
-      const hay = (card.getAttribute("data-search") || "").toLowerCase();
-      card.hidden = Boolean((kind && card.getAttribute("data-kind") !== kind) || (q && !hay.includes(q)));
-    });
-
-    root.querySelectorAll("[data-tax-sub]").forEach((section) => {
-      const sectionDomain = section.getAttribute("data-domain");
-      const sectionSub = section.getAttribute("data-sub");
-      let show = !domain || sectionDomain === domain;
-      if (sub) show = sectionDomain === domain && sectionSub === sub;
-      const selected = domain === sectionDomain && sub === sectionSub;
-      if (show && narrowing && !selected && !directExamples(section).some((card) => !card.hidden)) show = false;
-      section.hidden = !show;
-    });
-
-    root.querySelectorAll("[data-tax-project]").forEach((section) => {
-      const sectionDomain = section.getAttribute("data-tax-project");
-      let show = !domain || sectionDomain === domain;
-      if (show && !domain && filterSide) show = taxonomy.sideOf(sectionDomain) && taxonomy.sideOf(sectionDomain).id === filterSide;
-      const selected = domain === sectionDomain;
-      if (show && narrowing && !selected) {
-        const own = directExamples(section).some((card) => !card.hidden);
-        const child = Array.from(section.querySelectorAll(":scope > [data-tax-sub]")).some((item) => !item.hidden);
-        if (!own && !child) show = false;
-      }
-      section.hidden = !show;
-    });
-
-    root.querySelectorAll("[data-tax-side]").forEach((section) => {
-      const id = section.getAttribute("data-tax-side");
-      let show = !filterSide || id === filterSide;
-      if (show && narrowing && !domain) {
-        show = Array.from(section.querySelectorAll("[data-tax-project]")).some((item) => !item.hidden);
-      }
-      section.hidden = !show;
-    });
-
-    root.querySelectorAll("[data-entry-empty]").forEach((empty) => {
-      empty.hidden = !entryOpened(domain, sub, empty);
-    });
 
     let visible = 0;
-    root.querySelectorAll("[data-example]").forEach((card) => {
-      if (!card.hidden && !card.closest("[hidden]")) visible += 1;
+    root.querySelectorAll("[data-filter-card]").forEach((card) => {
+      const hay = ((card.getAttribute("data-search") || "") + " " + card.textContent).toLowerCase();
+      const cardDomain = card.getAttribute("data-domain") || "";
+      const cardSub = card.getAttribute("data-sub") || "";
+      const owner = taxonomy.sideOf(cardDomain);
+      card.hidden = Boolean(
+        (kind && card.getAttribute("data-kind") !== kind) ||
+        (q && !hay.includes(q)) ||
+        (domain && cardDomain !== domain) ||
+        (sub && cardSub !== sub) ||
+        (!domain && filterSide && (!owner || owner.id !== filterSide))
+      );
+      if (!card.hidden) visible += 1;
     });
-    const scopeHasExamples = Array.from(root.querySelectorAll("[data-example]")).some((card) => {
-      if (!domain) return true;
-      if ((card.getAttribute("data-domain") || "") !== domain) return false;
-      if (sub && (card.getAttribute("data-sub") || "") !== sub) return false;
-      return true;
-    });
+
+    const empty = root.querySelector("[data-wall-empty]");
+    if (empty) empty.hidden = visible !== 0;
+
+    const scopeLabel = domain ? taxonomy.label(domain, sub)
+      : filterSide ? (taxonomy.sides.find((item) => item.id === filterSide) || {}).label : "";
+    const status = root.querySelector("[data-filter-status]");
+    if (status) {
+      if (filtering) {
+        status.hidden = false;
+        status.textContent = "正在看：" + ((filterSide && domain)
+          ? (taxonomy.sides.find((item) => item.id === filterSide) || {}).label + " / " + scopeLabel
+          : scopeLabel) + "，共 " + visible + " 项。";
+      } else {
+        status.hidden = true;
+        status.textContent = "";
+      }
+    }
+
     const count = root.querySelector("[data-example-count]");
     if (count) {
       const prefix = note ? note + " " : "";
-      if (!domain && note) count.textContent = note;
-      else if (visible) count.textContent = prefix + "当前显示 " + visible + " 条示例。它们不是真实用户刚刚发布的内容。";
-      else if (domain && !scopeHasExamples) count.textContent = note || "这里还没有内容。";
-      else if (kind || q) count.textContent = prefix + "没有匹配的示例。";
-      else if (domain) count.textContent = note || "这里还没有内容。";
-      else count.textContent = "当前显示 0 条示例。它们不是真实用户刚刚发布的内容。";
-    }
-    if (jump && location.hash) {
-      const target = document.querySelector(location.hash);
-      if (target) target.scrollIntoView({ block: "start" });
+      if (!filtering && note) count.textContent = note;
+      else if (visible) count.textContent = prefix + "当前显示 " + visible + " 项。";
+      else if (kind || q) count.textContent = prefix + "没有匹配的内容。";
+      else count.textContent = prefix + "这一类还没有内容。";
     }
   }
+
+  root.querySelectorAll("[data-side-toggle]").forEach((head) => {
+    head.addEventListener("click", () => {
+      const side = head.getAttribute("data-side-toggle");
+      const panel = root.querySelector('[data-side-panel="' + side + '"]');
+      const list = panel && panel.querySelector(".classifier-list");
+      const willOpen = Boolean(list && list.hidden);
+      // 点开一侧:落下一列模块,并先按这一侧筛选;再点收起这一列(筛选保留)
+      setPanelOpen(side, willOpen);
+      if (willOpen) {
+        const currentFilter = readFilter();
+        writeFilter({ side: side, domain: "", sub: "", kind: currentFilter.kind, q: currentFilter.q },
+          "#side-" + side);
+        setAllOpen(true);
+      }
+    });
+  });
+  root.querySelectorAll("[data-filter-side]").forEach((row) => {
+    row.addEventListener("click", () => {
+      const currentFilter = readFilter();
+      writeFilter({ side: row.getAttribute("data-filter-side"), domain: "", sub: "",
+        kind: currentFilter.kind, q: currentFilter.q }, "#side-" + row.getAttribute("data-filter-side"));
+      setAllOpen(true);
+      scrollToAll();
+    });
+  });
+  root.querySelectorAll("[data-filter-domain]").forEach((row) => {
+    row.addEventListener("click", () => {
+      const currentFilter = readFilter();
+      const domain = row.getAttribute("data-filter-domain");
+      const sub = row.getAttribute("data-filter-sub") || "";
+      writeFilter({ side: "", domain: domain, sub: sub,
+        kind: currentFilter.kind, q: currentFilter.q },
+        sub ? "#sub-" + domain + "-" + sub : "#domain-" + domain);
+      setAllOpen(true);
+      scrollToAll();
+    });
+  });
+  function scrollToAll() {
+    const target = root.querySelector(".all-projects");
+    if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  const clearBtn = root.querySelector("[data-clear-filter]");
+  if (clearBtn) clearBtn.addEventListener("click", () => {
+    writeFilter({ side: "", domain: "", sub: "", kind: "", q: "" }, "");
+    setAllOpen(true);
+  });
+  const collapseBtn = root.querySelector("[data-collapse-toggle]");
+  if (collapseBtn) collapseBtn.addEventListener("click", () => setAllOpen(!allOpen));
 
   root.querySelector("[data-example-form]").addEventListener("submit", (event) => event.preventDefault());
   root.querySelector("[data-example-q]").addEventListener("input", (event) => {
     const currentFilter = readFilter();
     writeFilter(Object.assign({}, currentFilter, { q: event.target.value.trim() }));
-  });
-  root.querySelectorAll("[data-tax-link]").forEach((link) => {
-    link.addEventListener("click", (event) => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
-      event.preventDefault();
-      const url = new URL(link.href, location.href);
-      history.pushState({}, "", url.pathname + url.search + url.hash);
-      applyExamples();
-      const target = url.hash ? document.querySelector(url.hash) : document.getElementById("catalog");
-      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
   });
   root.querySelectorAll("[data-set-kind]").forEach((button) => {
     button.addEventListener("click", () => {
@@ -485,7 +516,8 @@
       });
     });
   });
-  window.addEventListener("popstate", applyExamples);
+  window.addEventListener("popstate", applyFilter);
+  document.addEventListener("huashanhu-catalog-loaded", applyFilter);
 
   const initial = root.querySelector("[data-pick-template='text']");
   if (initial) initial.setAttribute("aria-pressed", "true");
@@ -499,13 +531,10 @@
     renderList();
   });
 
-  domainBinder = taxonomy.bindDomainSelect(form.elements.domain, form.elements.sub);
-  readStore();
-  syncForm();
-  renderList();
-  applyExamples();
+  if (form) { domainBinder = taxonomy.bindDomainSelect(form.elements.domain, form.elements.sub); readStore(); syncForm(); renderList(); }
+  applyFilter();
   if (location.hash === "#works") {
     history.replaceState({}, "", location.pathname + "?kind=work#catalog");
-    applyExamples();
+    applyFilter();
   }
 })();
