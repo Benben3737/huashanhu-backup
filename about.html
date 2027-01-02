@@ -9,7 +9,45 @@
   <title>关于 · 化山湖</title>
   <link rel="icon" href="favicon.svg?v=n3-20261225" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/img/logo-square.png?v=n3-20261225">
-  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/site.css?v=mobilemenu20270101">
+  <script src="assets/js/copy-data.js"></script>
+  <script>
+  (function(){try{var d=window.__HSH_COPY__||{copies:{},hidden:[],version:0};
+  try{var c=JSON.parse(localStorage.getItem("hsh.copy.v1")||"null");if(c&&(c.version||0)>(d.version||0))d=c;}catch(e){}
+  window.__HSH_COPY__=d;var hidden={};(d.hidden||[]).forEach(function(k){hidden[k]=1;});
+  function applyOne(el){var k=el.getAttribute("data-copy");if(!k)return;
+  if(hidden[k]){el.style.display="none";return;}
+  if(Object.prototype.hasOwnProperty.call(d.copies||{},k))el.textContent=d.copies[k];}
+  window.__HSH_APPLY_COPY__=function(root){(root.querySelectorAll?root.querySelectorAll("[data-copy]"):[]).forEach(applyOne);};
+  if((d.version||0)>0&&window.MutationObserver){var ob=new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.hasAttribute&&n.hasAttribute("data-copy"))applyOne(n);if(n.querySelectorAll)n.querySelectorAll("[data-copy]").forEach(applyOne);});});});
+  ob.observe(document.documentElement,{childList:true,subtree:true});window.__HSH_COPY_OBSERVER__=ob;}
+  
+  /* 登录身份首屏同步:解析期就把欢迎/身份写好,不等异步脚本,刷新不闪不卡 */
+  var sess=null;try{sess=JSON.parse(sessionStorage.getItem("huashanhu.authing.session")||"null");if(sess&&(!sess.exp||sess.exp*1000<=Date.now()))sess=null;}catch(e){sess=null;}
+  var isAdmin=false;try{isAdmin=!!(sess&&sess.email&&localStorage.getItem("hsh.admin.v1")===sess.email);}catch(e){}
+  if(sess){
+    var who=sess.name||(sess.email||"").split("@")[0]||"受邀成员";
+    var role=isAdmin?"站主 · 管理员":"受邀成员";
+    window.__HSH_IDENTITY__={who:who,email:sess.email||"",role:role,isAdmin:isAdmin};
+    var paintId=function(n){
+      if(!n||n.nodeType!==1)return;
+      var banner=n.classList&&n.classList.contains("proto-banner")?n:(n.querySelector?n.querySelector(".proto-banner"):null);
+      if(banner&&!banner.hasAttribute("data-id-done")){banner.setAttribute("data-id-done","1");banner.removeAttribute("data-copy");banner.textContent="欢迎你，"+who+(sess.email?"（"+sess.email+"）":"")+" · "+role;}
+      var login=n.querySelector?n.querySelector('.header-actions a[href="invite.html"]'):null;
+      if(login&&!login.hasAttribute("data-id-done")){login.setAttribute("data-id-done","1");login.removeAttribute("data-copy");login.textContent=who;login.title=(sess.email||who)+" · "+role;login.href="notes.html";}
+      if(isAdmin){
+        var nav=n.querySelector?n.querySelector("#site-nav"):null;
+        if(nav&&!nav.querySelector("[data-admin-nav]")){var a=document.createElement("a");a.href="admin.html";a.textContent="监控";a.setAttribute("data-admin-nav","");if(/admin\.html$/.test(location.pathname))a.setAttribute("aria-current","page");nav.appendChild(a);}
+        var acts=n.querySelector?n.querySelector(".header-actions"):null;
+        if(acts&&!acts.querySelector("[data-admin-edit-toggle]")){var b=document.createElement("button");b.type="button";b.className="text-btn";b.textContent="编辑文字";b.setAttribute("data-admin-edit-toggle","");acts.appendChild(b);}
+      }
+    };
+    var io2=null;if(window.MutationObserver){io2=new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(paintId);});});io2.observe(document.documentElement,{childList:true,subtree:true});}
+    document.addEventListener("DOMContentLoaded",function(){paintId(document.body);if(io2)io2.disconnect();});
+  }
+}catch(e){}})();
+  </script>
+<link rel="stylesheet" href="assets/css/mobile.css?v=mobiledensity20270101">
 </head>
 <body>
   <a class="skip" href="#content" data-copy="site.skip">跳到主要内容</a>
@@ -27,32 +65,32 @@
   </div>
   <div data-inert-root>
     <header class="site-header">
-      <a class="brand" href="index.html" aria-label="化山湖，技能学习空间">
-        <img src="assets/img/mark.svg?v=n3t-20261228" alt="" width="56" height="56">
-        <span><strong data-copy="site.brand">化山湖</strong><small data-copy="site.tagline">技能学习空间</small></span>
+      <a class="brand" href="index.html" aria-label="化山湖，技能交流空间">
+        <img src="assets/img/mark.svg?v=polish20261231" alt="" width="68" height="68">
+        <span><strong data-copy="site.brand">化山湖</strong><small data-copy="site.tagline">技能交流空间</small></span>
       </a>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="打开菜单"><span data-menu-label>菜单</span></button>
-      <nav id="site-nav" class="site-nav" aria-label="主导航"><a href="index.html" data-copy="site.nav.home">首页</a><a href="community.html" data-copy="site.nav.community">社区课程作品</a><a href="notes.html" data-copy="site.nav.notes">学习笔记</a><a href="points.html" data-copy="site.nav.points">积分</a><a href="about.html" aria-current="page" data-copy="site.nav.about">关于</a></nav>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="菜单"><span class="menu-bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
+      <nav id="site-nav" class="site-nav" aria-label="主导航"><a href="index.html" data-copy="site.nav.home">首页</a><a href="community.html" data-copy="site.nav.community">社区·技能</a><a href="notes.html" data-copy="site.nav.notes">我的学习</a><a href="points.html" data-copy="site.nav.points">积分</a><a href="about.html" aria-current="page" data-copy="site.nav.about">关于</a></nav>
       <div class="header-actions">
         <a class="text-btn" href="invite.html" data-copy="site.nav.login">邀请登录</a>
       </div>
     </header>
-    <p class="proto-banner" data-copy="site.banner">标成「示例」的课程、作者和评价不是真实用户内容。你写下的内容只在这台浏览器里，默认不共享。</p>
+    <p class="proto-banner" data-copy="site.banner">欢迎</p>
     <main id="content" class="shell">
       <header class="page-head">
         <p class="kicker" data-copy="about.01">关于</p>
-        <h1 data-copy="about.02">化山湖是一个技能社区。</h1>
-        <p class="lede" data-copy="about.03">它不是某一个人的履历。名字和山湖图形用来识别这个空间：大家在这里分享会的技能，也学习别人分享的东西。</p>
+        <h1 data-copy="about.02">「化山湖」</h1>
+        <p class="lede" data-copy="about.03">山喻人之心、根基、立场；湖映人之觉、心胸、接纳能力；本心有定，不随外境飘摇；心胸能涵，接纳一切际遇，让经历在心中自然运化，不攀附、不执着。定而不僵，容而不迷。</p>
       </header>
       <section class="info-grid">
         <article class="quiet-card"><h2 data-copy="about.04">做什么</h2><p data-copy="about.05">让人把一门技能整理成课程、心得或作品，也让别人按领域找到这些内容，留下自己的学习笔记。</p></article>
         <article class="quiet-card"><h2 data-copy="about.06">适合谁</h2><p data-copy="about.07">愿意把经验说清楚的人，以及想跟着别人的分享来学的人。一个人可以同时是分享者和学习者。</p></article>
-        <article class="quiet-card"><h2 data-copy="about.08">如何分享</h2><p data-copy="about.09">在社区课程作品里选一种模板，把章节写完，先保存在本机。真正让其他人看见，要等账号和发布后台接通。</p></article>
-        <article class="quiet-card"><h2 data-copy="about.10">如何学习</h2><p data-copy="about.11">先看标成示例或将来由别人公开的内容，再在学习笔记里写下进度和感悟。进度默认只有自己可见。</p></article>
+        <article class="quiet-card"><h2 data-copy="about.08">如何分享</h2><p data-copy="about.09">在社区技能模块里选一种模板，把章节写完，先保存在本机。真正让其他人看见，要等账号和发布后台接通。</p></article>
+        <article class="quiet-card"><h2 data-copy="about.10">如何学习</h2><p data-copy="about.11">先看标成示例或将来由别人公开的内容，再在我的学习里写下进度和感悟。进度默认只有自己可见。</p></article>
       </section>
       <section class="section" id="boundaries">
         <h2 data-copy="about.12">内容和社区边界</h2>
-        <p data-copy="about.13">不把未配置的外链假装成可以打开的资源。不把示例作者、示例评价写成真实用户。社区按邀请打开具体课程：站主在 Authing 添加邮箱并关闭自行注册。能完成登录才表示已被邀请。首页、本页和社区课程目录可以先看。站主账号已完成实名认证，受邀邮箱可正常收验证码登录。登录也不会接通积分发放或课程发布。</p>
+        <p data-copy="about.13">不把未配置的外链假装成可以打开的资源。不把示例作者、示例评价写成真实用户。社区按邀请打开具体课程：站主在 Authing 添加邮箱并关闭自行注册。能完成登录才表示已被邀请。首页、本页和社区技能目录可以先看。站主账号已完成实名认证，受邀邮箱可正常收验证码登录。登录也不会接通积分发放或课程发布。</p>
         <p><span data-copy="about.15">更细的数据与权限约定写在 </span><a href="backend.html" data-copy="about.14">后台接入说明</a><span data-copy="about.16">。</span></p>
       </section>
       <section class="section" id="thanks">
@@ -70,7 +108,7 @@
       </section>
     </main>
     <footer class="site-footer">
-      <p data-copy="site.footer">化山湖 · 技能学习空间。邀请登录和社区提交已经可以使用。学习笔记和本机草稿默认只留在这台设备上。示例课程的视频和外链还没有配置。</p>
+      <p data-copy="site.footer">化山湖 · 技能交流空间。邀请登录和社区提交已经可以使用。我的学习心得默认只留在自己账户，未同意不公开。示例课程的视频和外链还没有配置。</p>
       <p class="device-note" data-copy="site.device-note">如果这是共用电脑，离开前请清除本机数据。</p>
       <p><button class="text-btn" type="button" data-clear-local data-copy="site.clear">清除这台设备上的本机数据</button> <span data-clear-status aria-live="polite"></span></p>
     </footer>
@@ -78,11 +116,12 @@
   <script src="assets/js/store.js"></script>
   <script src="assets/js/api.js"></script>
   <script src="assets/js/links.js"></script>
-  <script src="assets/js/site.js"></script>
+  <script src="assets/js/site.js?v=menu20261231"></script>
   <script src="assets/js/auth-config.js"></script>
   <script src="assets/js/authing.js"></script>
   <script src="assets/js/cloudbase-config.js"></script>
-  <script src="assets/js/cloudbase-api.js"></script>
-  <script src="assets/js/copy.js"></script>
+  <script src="assets/js/cloudbase-api.js?v=menu20261231"></script>
+  <script src="assets/js/copy.js?v=editfix20261231"></script>
+  <script src="assets/js/admin.js?v=editfix20261231"></script>
 </body>
 </html>

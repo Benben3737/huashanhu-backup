@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>基础音乐理论（乐理）· 化山湖</title>
+<meta name="description" content="按李重光《音乐理论基础》体系编写的基础乐理全十五章与附录：音与音高、记谱法、节奏节拍、音律、调式、五声调式、大小调、音程、和弦、速度力度、转调、调式变音与半音阶、移调、装饰音、旋律知识，其后设综合应用（和声功能与终止式、调性分析、视唱练耳、旋律写作与配和声、综合自测、学习路线），附简谱、工尺谱与常用术语，配谱例、发声与听辨自测互动。">
+<style>
+@font-face{font-family:"BravuraMusic";src:url("assets/fonts/Bravura-subset.woff2") format("woff2");font-display:swap;unicode-range:U+1D100-1D1FF,U+2669,U+266D-266F}
+.mus{font-family:"BravuraMusic",serif;font-size:1.9em;line-height:1;vertical-align:-.18em}
+td .mus{font-size:2.6em}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#1d2733;font:16px/1.75 "BravuraMusic",-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+a{color:#0b6e6e}.top{position:sticky;top:0;background:#fff;border-bottom:1px solid #e6ebef;padding:12px 18px;z-index:5}
+.wrap{max-width:920px;margin:auto;padding:22px 18px 70px}h1{font-size:clamp(28px,6vw,42px);line-height:1.2;margin:.3em 0}h2{margin-top:2.2em;border-bottom:2px solid #dcebe8;padding-bottom:.3em}h3{margin-top:1.6em}
+.lead{color:#465664;font-size:18px}.card{border:1px solid #e1e8ec;border-radius:14px;padding:16px 18px;margin:14px 0;background:#fcfefe}.warn{background:#fff8e8;border-color:#f0ddaa}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}th,td{border:1px solid #e1e8ec;padding:8px;text-align:left;vertical-align:top}th{background:#eef6f4}
+.toc{columns:2;column-gap:28px}.toc li{break-inside:avoid;margin:.25em 0}@media(max-width:640px){.toc{columns:1}table{font-size:14px}}
+button,select,input{font:inherit}button{background:#0b6e6e;color:#fff;border:0;border-radius:9px;padding:9px 16px;cursor:pointer;min-height:44px}button.ghost{background:#eef3f5;color:#17333a}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}.dots{display:flex;gap:10px;margin:14px 0}.dot{width:26px;height:26px;border-radius:50%;background:#dfe8eb;transition:.08s}.dot.on{background:#e8a33d;transform:scale(1.18)}.dot.accent.on{background:#c0392b}
+svg{max-width:100%;height:auto;display:block}.key{cursor:pointer}.key:active{opacity:.75}.small{color:#637381;font-size:14px}.tag{display:inline-block;background:#e7f3f1;border-radius:999px;padding:2px 10px;font-size:13px;margin-right:6px}
+details{border:1px solid #e1e8ec;border-radius:12px;padding:10px 14px;margin:10px 0;background:#fcfefe}details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}details p{margin:.5em 0}
+footer{border-top:1px solid #e6ebef;margin-top:50px;padding-top:16px;color:#637381;font-size:14px}
+</style><link rel="stylesheet" href="assets/css/mobile.css?v=mobiledensity20270101">
+</head><body>
+<div class="top"><a href="community.html">← 返回社区技能模块</a></div>
+<main class="wrap">
+<p class="tag">社区课程</p><p class="tag">基础乐理</p>
+<h1>基础音乐理论（乐理）</h1>
+<p class="lead">先听见音高，再读懂谱面，最后把时间数稳。本页按李重光《音乐理论基础》的体系写完全十五章与附录；为便于初学上手，把原书第九章「节奏·节拍」提前为本页第三章，其余章节与原书对应，第十章起依次讲速度与力度、转调、调式变音与半音阶、移调、装饰音与旋律知识；十五章之后另设「综合应用」一部分，把前面各章的音程、和弦、调式与旋律知识合起来用——讲和声功能与终止式、调性分析的步骤、视唱练耳的训练法、旋律写作与配和声入门，并给出带答案的综合自测与学习路线。</p>
+<div class="card"><strong>体系说明（不冒充原书顺序）：</strong>李重光《音乐理论基础》（人民音乐出版社，1962年初版，为中等音乐学校编写的“基本乐理”试用教材）全书十五章，依次为音及音高、音律、记谱法、调式总论、以五声音阶为基础的各种调式、大调式和小调式、音程、和弦、节奏·节拍、音乐的速度与力度、转调及交替调式、调式变音与半音阶、移调、装饰音、关于旋律的知识，另有简谱及工尺谱、常用音乐术语附录。本页教学顺序作一处调整：原书第九章「节奏·节拍」提前为本页第三章，原书第二章「音律」顺延为本页第四章，其余各章与原书同号对应，附录收简谱、工尺谱与常用术语。上海音乐学院等院校的基本乐理教学亦以五线谱乐理、记谱法、节奏节拍、音程和弦、调式调性为核心板块。</div>
+
+<h2>全程章节规划</h2>
+<ol class="toc">
+<li><a href="#ch1">第一章 音与音高</a></li>
+<li><a href="#ch2">第二章 记谱法</a></li>
+<li><a href="#ch3">第三章 节奏与节拍</a></li>
+<li><a href="#ch4">第四章 音律</a></li>
+<li><a href="#ch5">第五章 调式总论</a></li>
+<li><a href="#ch6">第六章 五声性调式</a></li>
+<li><a href="#ch7">第七章 大调式与小调式</a></li>
+<li><a href="#ch8">第八章 音程</a></li>
+<li><a href="#ch9">第九章 和弦</a></li>
+<li><a href="#ch10">第十章 音乐的速度与力度</a></li>
+<li><a href="#ch11">第十一章 转调及交替调式</a></li>
+<li><a href="#ch12">第十二章 调式变音与半音阶</a></li>
+<li><a href="#ch13">第十三章 移调</a></li>
+<li><a href="#ch14">第十四章 装饰音</a></li>
+<li><a href="#ch15">第十五章 关于旋律的知识</a></li>
+<li><a href="#applied">综合应用 和声功能、调性分析、视唱练耳与配和声</a></li>
+<li><a href="#appendix">附录 简谱、工尺谱与常用音乐术语</a></li>
+</ol>
+
+<h2 id="ch1">第一章 音与音高</h2>
+<h3>1. 音的四种性质</h3>
+<p>音由物体振动产生，经空气传播被人耳感知。音乐中主要讨论四种性质：<strong>高低</strong>由振动频率决定，频率越高音越高；<strong>强弱</strong>由振幅决定；<strong>长短</strong>由振动持续时间决定；<strong>音色</strong>由发音体的材料、形状与振动方式决定——同一音高，钢琴与小提琴听起来不同，差别主要在音色。</p>
+<p>振动规则、音高明确的音称<strong>乐音</strong>；振动不规则、音高不明确的音称<strong>噪音</strong>。打击乐中定音鼓有明确音高，锣、钹等则以噪音成分为主，但同样是音乐表现手段。</p>
+<h3>2. 乐音体系、音列与音级</h3>
+<p>音乐中使用的、有固定音高的乐音总和称<strong>乐音体系</strong>；体系中的各音按高低次序排列称<strong>音列</strong>；音列中的每一个音称<strong>音级</strong>。现代钢琴有 88 个键，音域为 A0–C8（科学音高记法），是乐音体系最直观的实物模型。</p>
+<p>基本音级有七个，音名用字母 <strong>C D E F G A B</strong> 表示，唱名依次为 <strong>do re mi fa sol la si</strong>。七个基本音级循环重复，每循环一次升高一个<strong>八度</strong>——八度音的频率恰为低音的两倍，例如 A4 = 440 Hz（现代国际标准音高），A5 = 880 Hz。</p>
+<h3>3. 半音、全音与十二平均律</h3>
+<p>相邻两个音级之间最小的距离称<strong>半音</strong>，两个半音构成<strong>全音</strong>。七个基本音级之间并非等距：E–F、B–C 之间是半音，其余相邻基本音级之间是全音。在全音之间插入一个变化音级，便得到每八度十二个半音。</p>
+<p>把八度平均分成十二个半音的律制称<strong>十二平均律</strong>，钢琴即按此调律。每个半音的频率比为 2 的 12 次方根（约 1.0595）。中央 C（C4）频率约为 261.63 Hz。十二平均律的优点是各调音高关系一致、便于转调；代价是除八度外各音程都与纯律的简单整数比略有偏差。五度相生律、纯律将在第四章展开。</p>
+<h3>4. 音的分组</h3>
+<p>为区分不同八度的同名音，我国乐理沿用分组记法：以中央 C 为 <strong>c¹</strong>（小字一组），向上依次小字二组 c²、小字三组 c³……；中央 C 以下为小字组 c，再下为大字组 C、大字一组 C₁、大字二组 C₂。钢琴最低音为大字二组的 A₂（A0），最高音为小字五组的 c⁵（C8）。</p>
+<table><tr><th>组别</th><th>记法示例</th><th>科学记法</th><th>位置</th></tr>
+<tr><td>大字二组</td><td>A₂ … B₂</td><td>A0–B0</td><td>钢琴最左端</td></tr>
+<tr><td>大字一组</td><td>C₁ … B₁</td><td>C1–B1</td><td>低音区</td></tr>
+<tr><td>大字组</td><td>C … B</td><td>C2–B2</td><td>低音区</td></tr>
+<tr><td>小字组</td><td>c … b</td><td>C3–B3</td><td>中低音区</td></tr>
+<tr><td>小字一组</td><td>c¹ … b¹</td><td>C4–B4</td><td>含中央 C</td></tr>
+<tr><td>小字二组起</td><td>c²、c³、c⁴、c⁵</td><td>C5–C8</td><td>高音区</td></tr></table>
+<h3>5. 音域与音区</h3>
+<p>某乐器或人声所能发出的最低音到最高音的范围称<strong>音域</strong>；音域内按音色与表现特点划分的段落称<strong>音区</strong>，通常分低、中、高三区。写作与演奏时，旋律落在哪个音区，直接决定明暗、松紧的听感。</p>
+
+<div class="card"><h3 style="margin-top:0">互动：点一点钢琴键盘（C4–C6）</h3>
+<p class="small">白键为基本音级，黑键为变化音级。点按发声；注意 E–F、B–C 之间没有黑键，因为它们本就是半音。</p>
+<svg id="piano" viewBox="0 0 760 220" role="img" aria-label="可点击的钢琴键盘"></svg>
+<p id="noteName" aria-live="polite">点一个键，看看它的音名与频率。</p></div>
+
+<h2 id="ch2">第二章 记谱法</h2>
+<h3>1. 音符与休止符：记录长短</h3>
+<p>记谱法是记录音乐的方法，现今通用的是<strong>五线谱</strong>。音的长短用音符形状表示，静默的长短用休止符表示，二者成对对应：</p>
+<table><tr><th>名称</th><th>音符</th><th>休止符</th><th>时值（以四分音符为 1 拍）</th></tr>
+<tr><td>全音符</td><td><span class="mus">𝅝</span></td><td><span class="mus">𝄻</span></td><td>4 拍</td></tr>
+<tr><td>二分音符</td><td><span class="mus">𝅗𝅥</span></td><td><span class="mus">𝄼</span></td><td>2 拍</td></tr>
+<tr><td>四分音符</td><td><span class="mus">𝅘𝅥</span></td><td><span class="mus">𝄽</span></td><td>1 拍</td></tr>
+<tr><td>八分音符</td><td><span class="mus">𝅘𝅥𝅮</span></td><td><span class="mus">𝄾</span></td><td>1/2 拍</td></tr>
+<tr><td>十六分音符</td><td><span class="mus">𝅘𝅥𝅯</span></td><td><span class="mus">𝄿</span></td><td>1/4 拍</td></tr>
+<tr><td>三十二分音符</td><td><span class="mus">𝅘𝅥𝅰</span></td><td><span class="mus">𝅀</span></td><td>1/8 拍</td></tr></table>
+<p>规律：每多一条符尾（连写时为一条符杠），时值减半。八分音符及更短的音符相邻时，符尾常连成符杠，便于按拍读谱。</p>
+<h3>2. 五线谱与谱号：记录高低</h3>
+<p>五条平行横线构成<strong>五线谱表</strong>，自下而上为第一线至第五线，线与线之间为间。音符在谱表上的位置决定音高：位置越高，音越高；超出谱表的音用<strong>加线</strong>（临时短线）记录。谱表左端的<strong>谱号</strong>决定每条线、每个间对应哪个音名：</p>
+<ul>
+<li><strong>高音谱号（G 谱号）<span class="mus">𝄞</span></strong>：螺旋中心环绕第二线，该线为 G4。自下而上五线为 E–G–B–D–F，四间为 F–A–C–E。</li>
+<li><strong>低音谱号（F 谱号）<span class="mus">𝄢</span></strong>：两点夹住第四线，该线为 F3。自下而上五线为 G–B–D–F–A，四间为 A–C–E–G。</li>
+<li><strong>中音谱号（C 谱号）</strong>：中心对准哪条线，哪条线就是中央 C；对准第三线称中音谱号（中提琴常用），对准第四线称次中音谱号（大提琴、巴松高音区常用）。</li>
+</ul>
+<p>钢琴谱用高、低音谱表联成<strong>大谱表</strong>，中央 C 位于两表之间，各加一短线。</p>
+<div class="card"><h3 style="margin-top:0">谱例：高音谱表上的 C 大调音阶（C4–C5）</h3>
+<svg viewBox="0 0 760 180" role="img" aria-label="高音谱表 C 大调音阶谱例">
+<g stroke="#333" stroke-width="1.4">
+<line x1="20" y1="50" x2="740" y2="50"/><line x1="20" y1="70" x2="740" y2="70"/><line x1="20" y1="90" x2="740" y2="90"/><line x1="20" y1="110" x2="740" y2="110"/><line x1="20" y1="130" x2="740" y2="130"/>
+<line x1="740" y1="50" x2="740" y2="130"/>
+</g>
+<text x="28" y="132" font-size="72" font-family="BravuraMusic">𝄞</text>
+<g id="scaleNotes"></g>
+</svg>
+<p class="small">自下而上：C（下加一线）、D（下加一线下方间）、E（第一线）、F（第一间）、G（第二线）、A（第二间）、B（第三线）、C（第三间）。音符在线、间上交替上行。</p></div>
+<h3>3. 增长时值的补充记号</h3>
+<ul>
+<li><strong>附点</strong>：记在音符右方，增长原时值的一半；两个附点再增四分之一。如附点四分音符 = 1 + 0.5 = 1.5 拍。</li>
+<li><strong>延音线（连音线）</strong>：连接两个相同音高的音符，时值相加，只奏一次。连接不同音高的是圆滑线，表示连贯演奏，时值不合并。</li>
+<li><strong>延音记号（自由延长）<span class="mus">𝄐</span></strong>：记在音符或休止符上方（或下方），表示延长，长度由演奏者按音乐需要决定。</li>
+</ul>
+<h3>4. 变音记号</h3>
+<table><tr><th>记号</th><th>名称</th><th>作用</th></tr>
+<tr><td>♯</td><td>升号</td><td>升高半音</td></tr>
+<tr><td>♭</td><td>降号</td><td>降低半音</td></tr>
+<tr><td>♮</td><td>还原号</td><td>取消先前的升、降</td></tr>
+<tr><td><span class="mus">𝄪</span></td><td>重升号</td><td>升高两个半音（全音）</td></tr>
+<tr><td><span class="mus">𝄫</span></td><td>重降号</td><td>降低两个半音（全音）</td></tr></table>
+<p>记在音符前的变音记号称<strong>临时变音记号</strong>，只对本小节内同音高的音有效；记在谱号后、每行开头的是<strong>调号</strong>，对全曲同名音持续有效（第七章展开）。音高相同、记法不同的音称<strong>等音</strong>，如 ♯F 与 ♭G 在十二平均律钢琴上是同一个键。</p>
+<h3>5. 省略与演奏法记号（要点）</h3>
+<p>反复记号（<span class="mus">𝄆</span> <span class="mus">𝄇</span>）指示重复演奏段落；一房、二房记号（反复跳跃记号）处理两种结尾；D.C.（从头反复）、D.S.（从记号处反复）配合 Fine、Coda 组织曲式。演奏法记号包括断音点（staccato）、重音记号（&gt;）、保持音记号（—）、琶音记号等，指示奏法而非音高时值。</p>
+
+<h2 id="ch3">第三章 节奏与节拍</h2>
+<h3>1. 节奏、节拍与拍子</h3>
+<p><strong>节奏</strong>是音的长短与强弱有组织地交替；<strong>节拍</strong>是强拍与弱拍有规律地循环；把节拍用固定的音符时值单位表示，就是<strong>拍子</strong>。打个比方：节拍是心跳的框架，节奏是框架里具体的长短花样。</p>
+<p>拍号写在谱号（及调号）之后，如 3/4：分母表示以几分音符为一拍，分子表示每小节有几拍。3/4 即以四分音符为一拍、每小节三拍。小节线划分小节，终止线结束全曲。</p>
+<h3>2. 拍子的类别与强弱规律</h3>
+<table><tr><th>类别</th><th>常见拍号</th><th>强弱规律</th><th>说明</th></tr>
+<tr><td>单拍子</td><td>2/4、3/4、2/2、3/8</td><td>2/4：强–弱；3/4：强–弱–弱</td><td>每小节一个强拍</td></tr>
+<tr><td>复拍子</td><td>4/4、6/8、9/8、12/8</td><td>4/4：强–弱–次强–弱；6/8：强–弱–弱–次强–弱–弱</td><td>由相同单拍子复合，强拍外还有次强拍</td></tr>
+<tr><td>混合拍子</td><td>5/4、7/8</td><td>如 5/4 = 3+2 或 2+3</td><td>由不同单拍子组合，组合方式决定重音位置</td></tr>
+<tr><td>变换拍子</td><td>乐曲中途更换拍号</td><td>随拍号而变</td><td>常见于民歌与现代作品</td></tr></table>
+<p>6/8 与 3/4 都是每小节六个八分音符时值，但重音分组不同：6/8 分两组（3+3），律动是“大拍”两下；3/4 分三组（2+2+2），是三拍子。听重音落在哪里，就能分清。</p>
+<h3>3. 音值组合与常见节奏型</h3>
+<ul>
+<li><strong>附点节奏</strong>：附点音符后跟短音，如附点八分 + 十六分，长短对比鲜明。</li>
+<li><strong>切分音</strong>：弱拍或弱位上的音延续到强拍（或用休止、重音造成），使重音移位，是爵士、拉格泰姆等风格的命脉。典型写法：八分–四分–八分，中间的四分跨过拍点。</li>
+<li><strong>三连音</strong>：在两拍（或一拍）时值内平均奏三个音，记数字 3。如四分音符三连音占两拍，每音为 2/3 拍。</li>
+<li><strong>弱起小节</strong>：旋律从弱拍开始，第一小节不完整，末小节补足。</li>
+</ul>
+<p>音值组合的基本原则：让拍子的结构一眼可读——强拍、次强拍的位置尽量清楚，跨拍的长音多用延音线拆开书写（切分等有意为之的节奏型除外）。</p>
+<h3>4. 速度</h3>
+<p>速度决定每拍的实际快慢，常用节拍器标记，如 ♩=60 表示每分钟 60 个四分音符拍。意大利语速度术语如 Largo（广板）、Adagio（柔板）、Andante（行板）、Moderato（中板）、Allegro（快板）、Presto（急板）只给大致范围，精确速度以节拍器标记为准。速度与力度术语将在第十章系统整理。</p>
+
+<div class="card"><h3 style="margin-top:0">互动：节拍器——听重音，数拍子</h3>
+<div class="controls">
+<label>拍号 <select id="meter"><option value="2">2/4</option><option value="3">3/4</option><option value="4" selected>4/4</option><option value="6">6/8（以八分音符为一拍）</option></select></label>
+<label>速度 <input id="bpm" type="range" min="40" max="180" value="80"> <span id="bpmVal">♩=80</span></label>
+<button id="metroBtn">▶ 开始</button>
+</div>
+<div class="dots" id="dots" aria-live="polite"></div>
+<p class="small">红点与高音为强拍，橙点为次强拍（4/4 的第三拍、6/8 的第四拍），其余为弱拍。试着把 3/4 与 6/8 设到相近速度对比：一个是三拍循环，一个是两组三连的摇摆。</p></div>
+
+<h2 id="ch4">第四章 音律</h2>
+<p><strong>音律</strong>是乐音体系中各音高度的确定方法，也就是「一个音到底定多高」的规则。同一个音名 E，在不同律制中频率可以略有不同；差别常只有几音分到十几音分（<strong>音分</strong> cent：一个八度 = 1200 音分，十二平均律半音 = 100 音分），却会影响和声是否「纯」、转调是否方便。历史上最重要的是五度相生律、纯律与十二平均律。</p>
+<h3>1. 五度相生律</h3>
+<p>由一个音出发，连续按纯五度（频率比 3∶2）向上生成，再把超出八度的音折回一个八度以内，便得到各音。例如以 C 为起点：C → G → D → A → E → B → F♯……。中国古代的<strong>三分损益法</strong>与之原理相通：弦长三分损一（缩短 1/3）得上方纯五度，三分益一（加长 1/3）得下方纯四度，交替生成宫、徵、商、羽、角五音。</p>
+<p>五度相生律的纯五度非常协和，旋律音程自然；但连续生律十二次回到近似原音时并不重合，差约 23.46 音分，称<strong>毕达哥拉斯音差</strong>。这意味着它不能在所有调上无差别地循环使用，某些远关系调会出现明显不纯的音程。</p>
+<h3>2. 纯律</h3>
+<p><strong>纯律</strong>以简单整数频率比定音：八度 2∶1、纯五度 3∶2、纯四度 4∶3、大三度 5∶4、小三度 6∶5。以 C 为主音的纯律大调音阶频率比为 1、9/8、5/4、4/3、3/2、5/3、15/8、2。其三和弦（1、5/4、3/2，即 4∶5∶6）极其纯净，无拍频般的粗糙感；但音高依附于所选主音，换调便需重新定音，固定音高乐器难以兼顾所有调。无伴奏合唱、弦乐重奏在实际演奏中常不自觉地向纯律靠拢。</p>
+<h3>3. 十二平均律与等音</h3>
+<p><strong>十二平均律</strong>把八度平均分成十二个半音（第一章已述）：除八度外每个音程都略偏离纯律，但各调结构完全一致，钢琴等键盘乐器因此可以自由转调。它是折中方案：纯五度只比纯律窄约 1.96 音分，几乎听不出；大三度比纯律宽约 13.69 音分，是最容易被听出的「不纯」。</p>
+<table><tr><th>音程（以 C 为低音）</th><th>纯律频率比</th><th>纯律音分</th><th>十二平均律音分</th><th>平均律偏差</th></tr>
+<tr><td>纯五度 C–G</td><td>3∶2</td><td>701.96</td><td>700</td><td>窄 1.96 音分</td></tr>
+<tr><td>纯四度 C–F</td><td>4∶3</td><td>498.04</td><td>500</td><td>宽 1.96 音分</td></tr>
+<tr><td>大三度 C–E</td><td>5∶4</td><td>386.31</td><td>400</td><td>宽 13.69 音分</td></tr>
+<tr><td>小三度 C–E♭</td><td>6∶5</td><td>315.64</td><td>300</td><td>窄 15.64 音分</td></tr></table>
+<p>在十二平均律中，音高相同而记法与意义不同的音称<strong>等音</strong>，如 F♯ 与 G♭、B♯ 与 C、E♯ 与 F。等音只在平均律的键盘上是同一个键；在调式语境中二者功能不同——在 G 大调中 F♯ 是导音、在 D♭ 大调中 G♭ 是下属音，不能随意互换书写。由等音构成的等音程、等和弦将在第八、九章见到。</p>
+<div class="card"><h3 style="margin-top:0">互动：听一听律制的差别</h3>
+<p class="small">以 C4（261.63 Hz）为低音同时发两音。先听大三度：纯律版安静纯净，平均律版有轻微的「晃动」；再听纯五度，两版几乎无差别。</p>
+<div class="controls">
+<button data-temper="pure3">纯律大三度 C–E（5∶4）</button>
+<button data-temper="equal3" class="ghost">平均律大三度 C–E（400 音分）</button>
+<button data-temper="pure5">纯律纯五度 C–G（3∶2）</button>
+<button data-temper="equal5" class="ghost">平均律纯五度 C–G（700 音分）</button>
+</div><p id="temperMsg" aria-live="polite">点一个按钮对比听。</p></div>
+<p class="small">视频讲解（平台搜索页，自行挑选播放量与出处可靠者）：<a href="https://search.bilibili.com/all?keyword=十二平均律%20五度相生律%20纯律%20乐理" target="_blank" rel="noopener">B站搜索「十二平均律 五度相生律 纯律」</a>。</p>
+
+<h2 id="ch5">第五章 调式总论</h2>
+<h3>1. 什么是调式</h3>
+<p>若干音按照一定的音高关系组织起来，以一个音为中心（<strong>主音</strong>），形成完整的体系，称<strong>调式</strong>。把调式中的音从主音起按高低次序排列到上方八度主音，称<strong>音阶</strong>（调式音列）。调式决定三件事：用哪些音、各音之间是什么音程关系、哪个音是归宿。</p>
+<p><strong>调性</strong>则是调式类别加上主音的绝对高度，如「C 大调」「a 小调」「G 徵调式」。说「大调式」只讲结构，说「C 大调」才落到具体的音。</p>
+<h3>2. 稳定音级与不稳定音级</h3>
+<p>调式中各音的地位不平等。主音最稳定；与主音构成主和弦的音（大调中的 I、III、V 级）也较稳定，称<strong>稳定音级</strong>。其余音级不稳定，有向相邻稳定音级靠拢的倾向，称<strong>不稳定音级</strong>，其进行方向称<strong>倾向性</strong>、靠拢的动作称<strong>解决</strong>。最典型的例子是大调 VII 级（导音）强烈倾向于上行半音解决到主音，IV 级倾向于下行解决到 III 级。旋律的张弛、乐句的未完与收束，很大程度来自这套稳定—不稳定的动力。</p>
+<table><tr><th>级数</th><th>I</th><th>II</th><th>III</th><th>IV</th><th>V</th><th>VI</th><th>VII</th></tr>
+<tr><td>名称</td><td>主音</td><td>上主音</td><td>中音</td><td>下属音</td><td>属音</td><td>下中音</td><td>导音</td></tr>
+<tr><td>C 大调</td><td>C</td><td>D</td><td>E</td><td>F</td><td>G</td><td>A</td><td>B</td></tr>
+<tr><td>稳定性</td><td>最稳定</td><td>不稳定</td><td>稳定</td><td>不稳定</td><td>稳定</td><td>不稳定</td><td>不稳定（倾向最强）</td></tr></table>
+<h3>3. 调式音列的种类（总览）</h3>
+<ul>
+<li><strong>五声音阶调式</strong>：每八度五音，无半音，如中国民族调式宫、商、角、徵、羽（第六章）。</li>
+<li><strong>七声音阶调式</strong>：每八度七音。西方大小调（第七章）与中国清乐、雅乐、燕乐七声都属此类，区别在半音位置。</li>
+<li><strong>六声音阶</strong>：五声加一个偏音（第六章）；另有全音阶、半音阶等特殊音列（第十二章展开）。</li>
+</ul>
+<p>判断一个调式，先找主音（旋律的归宿、终止音），再看音列的音程结构。只看用了哪些音不够：同一组音，以不同音为主音，就是不同调式——这正是第六章五声调式与第七章关系大小调的共同原理。</p>
+<div class="card"><h3 style="margin-top:0">互动：听稳定与解决</h3>
+<p class="small">先听 C 大调音阶，再听导音 B 解决到 C、IV 级 F 解决到 E；最后听一个停在导音上的乐句——是不是明显「没说完」？</p>
+<div class="controls">
+<button data-mode="scale">C 大调音阶上行</button>
+<button data-mode="resolve" class="ghost">B→C、F→E 解决</button>
+<button data-mode="unfinished" class="ghost">停在导音的乐句</button>
+<button data-mode="finished" class="ghost">回到主音的乐句</button>
+</div></div>
+<p class="small">视频讲解（平台搜索页）：<a href="https://search.bilibili.com/all?keyword=调式%20主音%20稳定音级%20乐理" target="_blank" rel="noopener">B站搜索「调式 主音 稳定音级」</a>。</p>
+
+<h2 id="ch6">第六章 以五声音阶为基础的各种调式</h2>
+<h3>1. 五声音阶：宫、商、角、徵、羽</h3>
+<p>中国民族调式以五声音阶为基础，五音名为<strong>宫、商、角、徵（zhǐ）、羽</strong>。以 C 为宫：C（宫）、D（商）、E（角）、G（徵）、A（羽）。相邻音程依次为全音、全音、小三度、全音、小三度——<strong>没有半音，也没有三全音</strong>，这是五声旋律听感平和、流畅的根本原因；任何两音叠在一起也不易产生尖锐冲突。</p>
+<div class="card"><h3 style="margin-top:0">谱例：C 宫五声音阶</h3>
+<svg class="staff" data-notes="C4 D4 E4 G4 A4 C5" viewBox="0 0 760 190" role="img" aria-label="C 宫五声音阶谱例"></svg>
+<p class="small">宫—商—角—徵—羽—高八度宫。注意角与徵、羽与宫之间各隔一个音（小三度）。</p></div>
+<h3>2. 五种调式：同音列、不同主音</h3>
+<p>同一五声音列，以五音中任何一音为主音（终止音），便构成一种调式，调式名由主音的音名加主音的阶名组成，如「C 宫调式」「D 商调式」：</p>
+<table><tr><th>调式</th><th>音列（主音起）</th><th>相邻音程</th><th>听感要点</th></tr>
+<tr><td>C 宫调式</td><td>C D E G A C</td><td>全 全 小三 全 小三</td><td>明亮稳定，近似大调色彩</td></tr>
+<tr><td>D 商调式</td><td>D E G A C D</td><td>全 小三 全 小三 全</td><td>较为开阔、带叙事感</td></tr>
+<tr><td>E 角调式</td><td>E G A C D E</td><td>小三 全 小三 全 全</td><td>柔和，民歌中较少单独使用</td></tr>
+<tr><td>G 徵调式</td><td>G A C D E G</td><td>全 小三 全 全 小三</td><td>昂扬，西北民歌多见</td></tr>
+<tr><td>A 羽调式</td><td>A C D E G A</td><td>小三 全 全 小三 全</td><td>柔婉，近似小调色彩</td></tr></table>
+<p>换一个宫音，整套五音随之移高移低，如以 D 为宫则五音为 D、E、F♯、A、B，再由此构成 D 宫、E 商、F♯ 角、A 徵、B 羽五种调式。分析民歌调式的方法：先收集全曲用音定宫音系统，再看终止音（及乐句落音）定调式——终止音是什么阶名，就是什么调式。</p>
+<h3>3. 偏音、六声与七声</h3>
+<p>五正音之外加入的音称<strong>偏音</strong>，主要有四个：<strong>清角</strong>（宫上方纯四度，如 C 宫中的 F）、<strong>变徵</strong>（徵下方半音、清角升高半音，如 F♯）、<strong>变宫</strong>（宫下方半音，如 B）、<strong>闰</strong>（降变宫，如 B♭）。五声加一个偏音成<strong>六声音阶</strong>；加两个偏音成<strong>七声音阶</strong>，中国传统有三种：</p>
+<table><tr><th>七声种类</th><th>音列（以 C 为宫）</th><th>偏音</th><th>与西方调式对照</th></tr>
+<tr><td>雅乐音阶</td><td>C D E F♯ G A B</td><td>变徵、变宫</td><td>同 C 利底亚（#IV）音列</td></tr>
+<tr><td>清乐音阶</td><td>C D E F G A B</td><td>清角、变宫</td><td>同 C 自然大调音列</td></tr>
+<tr><td>燕乐音阶</td><td>C D E F G A B♭</td><td>清角、闰</td><td>同 C 混合利底亚（♭VII）音列</td></tr></table>
+<p>注意：音列相同不等于调式相同。清乐音阶以宫为主音时音列恰同大调，但民族音乐的旋法、落音与和声处理仍自成体系；同一清乐音列以羽为主音（A 羽七声）则音列同 a 自然小调。</p>
+<div class="card"><h3 style="margin-top:0">互动：五种调式轮流听</h3>
+<p class="small">同一组音 C D E G A，只换主音与终止音。点按钮听上行音列并停在主音上，对比色彩。</p>
+<div class="controls">
+<button data-penta="C">C 宫</button><button data-penta="D" class="ghost">D 商</button><button data-penta="E" class="ghost">E 角</button><button data-penta="G" class="ghost">G 徵</button><button data-penta="A" class="ghost">A 羽</button>
+</div><p id="pentaMsg" aria-live="polite"></p></div>
+<p class="small">视频讲解（平台搜索页）：<a href="https://search.bilibili.com/all?keyword=五声调式%20宫商角徵羽%20民族调式" target="_blank" rel="noopener">B站搜索「五声调式 宫商角徵羽」</a>。</p>
+
+<h2 id="ch7">第七章 大调式与小调式</h2>
+<h3>1. 大调式</h3>
+<p><strong>自然大调</strong>音阶的音程结构为：全—全—半—全—全—全—半（半音在 III–IV、VII–I 之间）。以 C 为主音得 C 大调：C D E F G A B C，无升降号。把这一结构移到任何主音上，就得到该主音的大调；为保持结构而需要的升降号，集中写在谱号之后，称<strong>调号</strong>。</p>
+<h3>2. 小调式：自然、和声、旋律三种</h3>
+<p><strong>自然小调</strong>结构为：全—半—全—全—半—全—全（半音在 II–III、V–VI 之间）。以 A 为主音得 a 小调：A B C D E F G A，同样无升降号。</p>
+<ul>
+<li><strong>和声小调</strong>：升高 VII 级，使其成为导音、加强向主音的倾向，并使属和弦成为大三和弦。a 和声小调：A B C D E F G♯ A。代价是 VI–VII 之间出现增二度（F–G♯），旋律上略显生硬。</li>
+<li><strong>旋律小调</strong>：上行时同时升高 VI、VII 级以平顺旋律（A B C D E F♯ G♯ A），下行时还原为自然小调（A G F E D C B A）。</li>
+</ul>
+<div class="card"><h3 style="margin-top:0">谱例：a 和声小调音阶（注意升高的导音 G♯）</h3>
+<svg class="staff" data-notes="A4 B4 C5 D5 E5 F5 G#5 A5" viewBox="0 0 760 190" role="img" aria-label="a 和声小调音阶谱例"></svg>
+<p class="small">G♯ 是临时变音记号，不进调号；它与主音 A 只差半音，倾向性极强。</p></div>
+<h3>3. 调号与五度圈</h3>
+<p>升号调按五度向上递增：升号出现顺序固定为 F♯、C♯、G♯、D♯、A♯、E♯、B♯；降号调按五度向下递增，顺序为 B♭、E♭、A♭、D♭、G♭、C♭、F♭。记住顺序，调号便可推导：最后一个升号的上方半音即大调主音；倒数第二个降号即大调主音（F 大调一降除外）。</p>
+<table><tr><th>调号</th><th>大调</th><th>关系小调</th><th>调号</th><th>大调</th><th>关系小调</th></tr>
+<tr><td>无升降</td><td>C</td><td>a</td><td>1 降 B♭</td><td>F</td><td>d</td></tr>
+<tr><td>1 升 F♯</td><td>G</td><td>e</td><td>2 降 B♭ E♭</td><td>B♭</td><td>g</td></tr>
+<tr><td>2 升 F♯ C♯</td><td>D</td><td>b</td><td>3 降 B♭ E♭ A♭</td><td>E♭</td><td>c</td></tr>
+<tr><td>3 升 F♯ C♯ G♯</td><td>A</td><td>f♯</td><td>4 降 B♭ E♭ A♭ D♭</td><td>A♭</td><td>f</td></tr>
+<tr><td>4 升 …D♯</td><td>E</td><td>c♯</td><td>5 降 …D♭ G♭</td><td>D♭</td><td>b♭</td></tr>
+<tr><td>5 升 …A♯</td><td>B</td><td>g♯</td><td>6 降 …G♭ C♭</td><td>G♭</td><td>e♭</td></tr>
+<tr><td>6 升 …E♯</td><td>F♯</td><td>d♯</td><td>7 降 …C♭ F♭</td><td>C♭</td><td>a♭</td></tr>
+<tr><td>7 升 …B♯</td><td>C♯</td><td>a♯</td><td colspan="3">F♯ 大调与 G♭ 大调、C♯ 与 D♭ 等为等音调</td></tr></table>
+<h3>4. 关系大小调、同主音大小调与调的明确法</h3>
+<p>调号相同、主音相差小三度的一对大小调称<strong>关系大小调</strong>（如 C 大调与 a 小调）；主音相同、调号不同的称<strong>同主音大小调</strong>（如 C 大调与 c 小调，后者三降）。</p>
+<p><strong>调的明确法</strong>（判断一首乐曲的调）：①由调号定出候选的一对关系大小调；②看终止音与终止和弦，多落在主音或主和弦上；③看临时变音——小调常出现升高的 VII 级（导音），如调号一升的乐曲频繁出现 D♯ 并终止于 E，多半是 e 小调而非 G 大调；④看旋律的落音与重音位置。只看最后一个音不可靠，须综合判断。</p>
+<div class="card"><h3 style="margin-top:0">互动：四种音阶对比听</h3>
+<div class="controls">
+<button data-scale7="major">C 自然大调</button>
+<button data-scale7="natminor" class="ghost">a 自然小调</button>
+<button data-scale7="harminor" class="ghost">a 和声小调</button>
+<button data-scale7="melminor" class="ghost">a 旋律小调（上行升 VI、VII，下行还原）</button>
+</div></div>
+<p class="small">视频讲解（平台搜索页）：<a href="https://search.bilibili.com/all?keyword=大调小调%20调号%20五度圈%20和声小调" target="_blank" rel="noopener">B站搜索「大调小调 调号 五度圈」</a>。</p>
+
+<h2 id="ch8">第八章 音程</h2>
+<h3>1. 度数与音数</h3>
+<p>两个音之间的高低关系称<strong>音程</strong>。先后发声的称<strong>旋律音程</strong>，同时发声的称<strong>和声音程</strong>；八度以内的称<strong>单音程</strong>，超过八度的称<strong>复音程</strong>（如大九度 = 八度 + 大二度）。</p>
+<p>音程的命名由两个量共同决定：<strong>度数</strong>——两音之间包含的音名个数（含两端），只数线间位置，与升降号无关：C 到 F 是四度（C D E F），C 到 F♯ 仍是四度。<strong>音数</strong>——两音之间包含的半音个数（或全音数），决定音程的宽窄性质。度数定「几度」，音数定「大、小、纯、增、减」。</p>
+<table><tr><th>度数</th><th>性质与半音数</th><th>以 C 为低音的例子</th></tr>
+<tr><td>一度</td><td>纯一 0；增一 1</td><td>C–C；C–C♯</td></tr>
+<tr><td>二度</td><td>小二 1；大二 2；增二 3</td><td>C–D♭；C–D；C–D♯</td></tr>
+<tr><td>三度</td><td>减三 2；小三 3；大三 4；增三 5</td><td>C–E<span class="mus">𝄫</span>；C–E♭；C–E；C–E♯</td></tr>
+<tr><td>四度</td><td>减四 4；纯四 5；增四 6</td><td>C–F♭；C–F；C–F♯</td></tr>
+<tr><td>五度</td><td>减五 6；纯五 7；增五 8</td><td>C–G♭；C–G；C–G♯</td></tr>
+<tr><td>六度</td><td>小六 8；大六 9；增六 10</td><td>C–A♭；C–A；C–A♯</td></tr>
+<tr><td>七度</td><td>减七 9；小七 10；大七 11</td><td>C–B<span class="mus">𝄫</span>；C–B♭；C–B</td></tr>
+<tr><td>八度</td><td>减八 11；纯八 12；增八 13</td><td>C–C♭；C–c；C–C♯（高八度）</td></tr></table>
+<p>规律：一、四、五、八度是「纯」类，只有纯、增、减，没有大、小；二、三、六、七度是「大—小」类，大比小宽一个半音，增比大（或纯）宽一个半音，减比小（或纯）窄一个半音。其中增四度与减五度同为六个半音，称<strong>三全音</strong>，是调式中倾向最强的音程（如 C 大调的 F–B）。等音程如 C–F♯（增四）与 C–G♭（减五）键盘上相同，名称与解决方向却不同。</p>
+<div class="card"><h3 style="margin-top:0">谱例：以 C4 为低音的常用音程</h3>
+<svg class="staff" data-notes="C4+E4 C4+F4 C4+F#4 C4+G4 C4+A4 C4+B4 C4+C5" viewBox="0 0 760 190" role="img" aria-label="常用音程谱例"></svg>
+<p class="small">依次为大三度、纯四度、增四度（三全音）、纯五度、大六度、大七度、纯八度。</p></div>
+<h3>2. 协和与不协和</h3>
+<table><tr><th>类别</th><th>音程</th><th>听感</th></tr>
+<tr><td>极完全协和</td><td>纯一度、纯八度</td><td>融合为一，无紧张</td></tr>
+<tr><td>完全协和</td><td>纯四度、纯五度</td><td>空净稳定（纯四度在二声部对位中按不协和处理，需解决）</td></tr>
+<tr><td>不完全协和</td><td>大、小三度，大、小六度</td><td>丰满柔和，三和弦的骨架</td></tr>
+<tr><td>不协和</td><td>大、小二度，大、小七度及一切增、减音程</td><td>紧张，需向协和音程解决</td></tr></table>
+<h3>3. 音程转位</h3>
+<p>把音程的低音移高八度（或高音移低八度），称<strong>音程转位</strong>。转位前后：度数之和为 9；纯仍为纯，大变小、小变大，增变减、减变增。例如大三度 C–E 转位为小六度 E–C（3+6=9）；增四度 F–B 转位为减五度 B–F。三全音的两种形态互为转位，解决方向相反：增四度向外扩张解决到六度，减五度向内收缩解决到三度。</p>
+<div class="card"><h3 style="margin-top:0">听辨自测：这是什么音程？</h3>
+<p class="small">以 C4 为低音，先后（旋律）再同时（和声）播放一个音程，从四个选项中选出名称。答对计 1 分，可反复练。</p>
+<div class="controls"><button id="intPlay">▶ 播放一个音程</button><span id="intScore">得分 0 / 0</span></div>
+<div class="controls" id="intOpts"></div>
+<p id="intMsg" aria-live="polite"></p></div>
+<p class="small">视频讲解（平台搜索页）：<a href="https://search.bilibili.com/all?keyword=音程%20度数%20音数%20转位%20乐理" target="_blank" rel="noopener">B站搜索「音程 度数 音数 转位」</a>。</p>
+
+<h2 id="ch9">第九章 和弦</h2>
+<h3>1. 三和弦的构成与种类</h3>
+<p>三个或三个以上的音按三度关系叠置，称<strong>和弦</strong>。三音和弦称<strong>三和弦</strong>：最下音为<strong>根音</strong>，其上三度为<strong>三音</strong>，再上三度（根音上方五度）为<strong>五音</strong>。按三音与五音的性质分四种：</p>
+<table><tr><th>种类</th><th>结构（根音起半音数）</th><th>构成音程</th><th>例子</th><th>色彩</th></tr>
+<tr><td>大三和弦</td><td>0–4–7</td><td>大三度 + 小三度</td><td>C–E–G</td><td>明亮、稳定</td></tr>
+<tr><td>小三和弦</td><td>0–3–7</td><td>小三度 + 大三度</td><td>C–E♭–G</td><td>柔和、暗淡</td></tr>
+<tr><td>增三和弦</td><td>0–4–8</td><td>大三度 + 大三度</td><td>C–E–G♯</td><td>扩张、不安</td></tr>
+<tr><td>减三和弦</td><td>0–3–6</td><td>小三度 + 小三度</td><td>C–E♭–G♭</td><td>收缩、紧张</td></tr></table>
+<p>在调式中，以各音级为根音构成的三和弦用罗马数字标记：大调中 I、IV、V 为大三和弦，ii、iii、vi 为小三和弦，vii° 为减三和弦。I（主）、IV（下属）、V（属）是调式和声的三大功能支柱。</p>
+<div class="card"><h3 style="margin-top:0">谱例：四种三和弦（根音 C）与转位</h3>
+<svg class="staff" data-notes="C4+E4+G4 C4+Eb4+G4 C4+E4+G#4 C4+Eb4+Gb4 E4+G4+C5 G4+C5+E5" viewBox="0 0 760 190" role="img" aria-label="三和弦种类与转位谱例"></svg>
+<p class="small">前四个为大、小、增、减三和弦（原位）；后两个为 C 大三和弦的第一转位（E 在低音）与第二转位（G 在低音）。</p></div>
+<h3>2. 三和弦转位</h3>
+<p>根音在低音称<strong>原位</strong>；三音在低音称<strong>第一转位</strong>（六和弦，标记 6）；五音在低音称<strong>第二转位</strong>（四六和弦，标记 6/4）。转位不改变和弦的根音与性质，只改变低音与音响的稳定程度：原位最稳定，第二转位最不稳定，常出现在终止式的属功能位置（终止四六和弦）。</p>
+<h3>3. 七和弦</h3>
+<p>在三和弦上再叠置一个三度（根音上方七度），得<strong>七和弦</strong>，四音依次为根音、三音、五音、七音。常见种类：</p>
+<table><tr><th>种类</th><th>结构（半音数）</th><th>例子</th><th>常见位置</th></tr>
+<tr><td>大七和弦</td><td>0–4–7–11</td><td>C–E–G–B</td><td>大调 I、IV 级</td></tr>
+<tr><td>大小七和弦（属七）</td><td>0–4–7–10</td><td>G–B–D–F</td><td>大调 V 级，功能最强</td></tr>
+<tr><td>小七和弦</td><td>0–3–7–10</td><td>D–F–A–C</td><td>大调 ii、iii、vi 级</td></tr>
+<tr><td>小大七和弦</td><td>0–3–7–11</td><td>C–E♭–G–B</td><td>旋律小调 I 级</td></tr>
+<tr><td>半减七和弦</td><td>0–3–6–10</td><td>B–D–F–A</td><td>大调 vii 级、小调 ii 级</td></tr>
+<tr><td>减七和弦</td><td>0–3–6–9</td><td>B–D–F–A♭</td><td>和声小调 vii 级</td></tr></table>
+<p>七和弦转位依次为：原位（7）、第一转位（6/5，三音在低音）、第二转位（4/3，五音在低音）、第三转位（2，七音在低音）。七音是不协和音，原则上向下级进解决；属七和弦 V7 的三音是导音向上解决、七音向下解决，如 C 大调 G–B–D–F → C–E–G，B→C、F→E，这是终止式最核心的动力。</p>
+<div class="card"><h3 style="margin-top:0">互动：听和弦与属七解决</h3>
+<div class="controls">
+<button data-chord="maj">大三和弦 C</button>
+<button data-chord="min" class="ghost">小三和弦 Cm</button>
+<button data-chord="aug" class="ghost">增三和弦 C+</button>
+<button data-chord="dim" class="ghost">减三和弦 C°</button>
+<button data-chord="dom7" class="ghost">属七 G7 → 主和弦 C</button>
+</div></div>
+<div class="card"><h3 style="margin-top:0">听辨自测：这是什么三和弦？</h3>
+<p class="small">随机播放一个以 C 为根音的三和弦（先琶音、后柱式），选出种类。</p>
+<div class="controls"><button id="chordPlay">▶ 播放一个和弦</button><span id="chordScore">得分 0 / 0</span></div>
+<div class="controls" id="chordOpts"></div>
+<p id="chordMsg" aria-live="polite"></p></div>
+<p class="small">视频讲解（平台搜索页）：<a href="https://search.bilibili.com/all?keyword=三和弦%20七和弦%20转位%20乐理" target="_blank" rel="noopener">B站搜索「三和弦 七和弦 转位」</a>。</p>
+
+
+<h2 id="ch10">第十章 音乐的速度与力度</h2>
+<p class="small">本章按李重光《音乐理论基础》第十章「音乐的速度与力度」的体系展开：先认速度标记，再认力度标记，最后看二者怎样共同塑造音乐形象。</p>
+<h3>1. 速度的标记</h3>
+<p><strong>速度</strong>是演奏或演唱的快慢。最精确的标记是<strong>节拍器标记</strong>，如 ♩=72，表示每分钟奏 72 个四分音符拍；标记也可以用二分音符、八分音符为单位，如 <span class="mus">𝅗𝅥</span>=60、<span class="mus">𝅘𝅥𝅮</span>=120，读的时候先看单位音符，再看数字。</p>
+<p>乐谱开头还常用意大利语速度术语给出大方向。术语只定范围、定性格，不定死数字；同一术语在不同时代、不同作曲家笔下快慢可以相差不少。下表数字是现代教学中常见的参考范围，不是硬性规定。</p>
+<table><tr><th>术语</th><th>中文</th><th>参考速度（♩/分钟）</th><th>性格</th></tr>
+<tr><td>Grave</td><td>庄板</td><td>约 40 以下</td><td>极慢而庄严沉重</td></tr>
+<tr><td>Largo</td><td>广板</td><td>约 40–60</td><td>宽广舒展</td></tr>
+<tr><td>Lento</td><td>慢板</td><td>约 45–60</td><td>缓慢安静</td></tr>
+<tr><td>Adagio</td><td>柔板</td><td>约 66–76</td><td>从容柔和</td></tr>
+<tr><td>Andante</td><td>行板</td><td>约 76–108</td><td>如步行般流动</td></tr>
+<tr><td>Moderato</td><td>中板</td><td>约 108–120</td><td>适中</td></tr>
+<tr><td>Allegretto</td><td>小快板</td><td>约 112–120</td><td>稍快而轻巧</td></tr>
+<tr><td>Allegro</td><td>快板</td><td>约 120–156</td><td>快速明朗</td></tr>
+<tr><td>Vivace</td><td>活泼的快板</td><td>约 156–176</td><td>生气勃勃</td></tr>
+<tr><td>Presto</td><td>急板</td><td>约 168–200</td><td>极快</td></tr>
+<tr><td>Prestissimo</td><td>最急板</td><td>约 200 以上</td><td>尽可能快</td></tr></table>
+<p>速度变化的术语也要认：<strong>accel.</strong>（accelerando，渐快）、<strong>rit.</strong>（ritardando，渐慢）、<strong>rall.</strong>（rallentando，渐慢并放松）、<strong>a tempo</strong>（回原速）、<strong>tempo primo</strong>（回最初速度）、<strong>rubato</strong>（自由速度，借拍还拍的弹性处理）、<strong><span class="mus">𝄐</span></strong>（延音记号，自由延长）。渐快渐慢是过程，回原速是落点，读谱时要把二者配对看。</p>
+<h3>2. 速度在音乐表现中的意义</h3>
+<p>同一串音，速度一变，形象就变：慢下来显得沉思、宽广、沉重，快起来显得兴奋、轻巧、急切。速度还直接影响句法——太快，乐句的呼吸会被压扁；太慢，旋律的线条会松散断裂。选速度时要同时看三件事：术语与节拍器标记、乐曲的体裁与性格（如舞曲有其步态速度）、演奏者的技术与声学空间。练习时先用节拍器定住，再谈自由处理；没有稳定拍感的 rubato，只是忽快忽慢。</p>
+<h3>3. 力度标记</h3>
+<p><strong>力度</strong>是音的强弱。基本力度记号由弱到强排列如下，字母来自意大利语 piano（弱）与 forte（强），m 是 mezzo（中等），p、f 叠得越多越极端。</p>
+<table><tr><th>记号</th><th>名称</th><th>记号</th><th>名称</th></tr>
+<tr><td>ppp</td><td>极弱</td><td>mf</td><td>中强</td></tr>
+<tr><td>pp</td><td>很弱</td><td>f</td><td>强</td></tr>
+<tr><td>p</td><td>弱</td><td>ff</td><td>很强</td></tr>
+<tr><td>mp</td><td>中弱</td><td>fff</td><td>极强</td></tr></table>
+<p>力度的变化有两种写法：一是文字缩写 <strong>cresc.</strong>（crescendo，渐强）、<strong>dim.</strong> 或 <strong>decresc.</strong>（diminuendo，渐弱）；二是发夹形记号——开口向右的 <strong>&lt;</strong> 渐强、开口向左的 <strong>&gt;</strong> 渐弱，记号的长短就是变化过程的长短。突然的强弱对比另有记号：<strong>sfz</strong>（sforzando，突强）、<strong>fp</strong>（强后立即弱）、<strong>sfp</strong>（突强后弱）。</p>
+<p>单个音的强调记号常与力度配合：<strong>&gt;</strong> 重音、<strong>^</strong> 尖重音（marcato）、<strong>—</strong> 保持音（tenuto，奏满时值并稍强调）、<strong>·</strong> 断音（staccato，短促分离）。注意重音的 &gt; 与渐弱的发夹形同而义异：前者短小、只管一个音，后者拉长、管一串音，看长度与位置分辨。</p>
+<div class="card"><h3 style="margin-top:0">谱例：同一旋律线上的渐强与渐弱</h3>
+<svg class="staff" data-notes="C4 E4 G4 C5 G4 E4 C4" viewBox="0 0 760 190" role="img" aria-label="渐强渐弱旋律谱例"></svg>
+<svg viewBox="0 0 760 70" role="img" aria-label="力度发夹记号示意">
+<text x="120" y="30" font-size="20" font-style="italic">p</text>
+<line x1="150" y1="24" x2="370" y2="10" stroke="#333" stroke-width="1.6"/><line x1="150" y1="24" x2="370" y2="38" stroke="#333" stroke-width="1.6"/>
+<text x="385" y="30" font-size="20" font-style="italic">f</text>
+<line x1="420" y1="10" x2="640" y2="24" stroke="#333" stroke-width="1.6"/><line x1="420" y1="38" x2="640" y2="24" stroke="#333" stroke-width="1.6"/>
+<text x="652" y="30" font-size="20" font-style="italic">p</text>
+</svg>
+<p class="small">上行到高点渐强（发夹开口向右），下行渐弱（开口向左）。力度走向常与旋律起伏、和声紧张度同向，但也可以反向制造意外。</p></div>
+<h3>4. 力度在音乐表现中的意义</h3>
+<p>力度不只是音量大小，它决定音乐的距离感与戏剧性：弱奏像耳语，强奏像宣告；渐强积累期待，突强制造惊吓，渐弱把听众带回安静。合奏中力度还是层次工具——主旋律、伴奏、低音各有力度层级，谱面上的 f 只表示相对强度，要结合声部角色理解。读谱习惯：先圈出全曲最强与最弱处，再看渐强渐弱的起止点，力度结构就清楚了。</p>
+<p>表情术语常与速度、力度写在一起，如 <strong>dolce</strong>（柔美地）、<strong>espressivo</strong>（有表情地）、<strong>cantabile</strong>（如歌地）、<strong>leggiero</strong>（轻巧地）、<strong>maestoso</strong>（庄严地）、<strong>con moto</strong>（有动势地）。它们不给数字，给的是奏法与气质。</p>
+<div class="card"><h3 style="margin-top:0">互动：同一旋律，换速度与力度</h3>
+<p class="small">旋律 C–E–G–C′–G–E–C 不变，只改变快慢与强弱走向，听形象怎样变。</p>
+<div class="controls">
+<button data-dyn="slow">慢板弱奏（Adagio · p）</button>
+<button data-dyn="fast" class="ghost">快板强奏（Allegro · f）</button>
+<button data-dyn="cresc" class="ghost">渐强 cresc.</button>
+<button data-dyn="decresc" class="ghost">渐弱 dim.</button>
+<button data-dyn="sfz" class="ghost">突强 sfz 后弱</button>
+</div><p id="dynMsg" aria-live="polite"></p></div>
+<p class="small">视频讲解（平台搜索页，自行挑选播放量与出处可靠者）：<a href="https://search.bilibili.com/all?keyword=乐理%20速度%20力度%20术语%20李重光" target="_blank" rel="noopener">B站搜索「乐理 速度 力度 术语」</a>。</p>
+
+<h2 id="ch11">第十一章 转调及交替调式</h2>
+<p class="small">本章按李重光《音乐理论基础》第十一章「转调及交替调式」的体系展开：转调的概念与类别、调的关系、交替调式。</p>
+<h3>1. 转调的总概念</h3>
+<p>乐曲从一个调转入另一个调，并以新调的主音（主和弦）作为新的归宿，称<strong>转调</strong>。转调的标志是新调导音（或特征音级）的出现与新主音的确认——只出现一个临时升降号还不算转调，那可能只是<strong>离调</strong>：短暂借用邻调的属和弦，随即回到原调，如 C 大调中短暂出现 D 大三和弦（V/V）又解决回 G、C。停留多久、是否在新调上收束，是区分离调与转调的关键。</p>
+<p>转调的意义在于打破单一调性的色彩：属调方向明亮推进，下属方向柔和回望，远关系调则带来突兀的新鲜感。奏鸣曲式、回旋曲式等大型结构，正是靠转调组织段落的远近关系。</p>
+<h3>2. 转调的类别</h3>
+<table><tr><th>类别</th><th>做法</th><th>例子（自 C 大调出发）</th></tr>
+<tr><td>共同和弦转调</td><td>用两调共有的和弦作枢纽，前后功能不同，平滑过渡</td><td>C 大调的 I（C–E–G）同时是 G 大调的 IV，再经 D 大三和弦（G 的 V）到 G</td></tr>
+<tr><td>共同音转调</td><td>以两调共同音为桥梁，旋律保持、和声换义</td><td>保持 E 音，和声由 C 大调转入 a 小调或 A 大调</td></tr>
+<tr><td>直接转调（硬转）</td><td>无过渡，乐句或段落之间直接换调</td><td>副歌整体升高大二度或半音，流行歌曲常用</td></tr>
+<tr><td>半音转调</td><td>主音相差半音，靠等音或半音进行衔接</td><td>C 大调转 D♭ 大调，色彩陡变</td></tr>
+<tr><td>等音转调</td><td>把某和弦按等音重新解释，功能突变</td><td>减七和弦四音等距，可等音转入多个调；增六和弦与属七和弦等音互换</td></tr>
+<tr><td>模进转调</td><td>同一动机在不同音高上模进，逐步漂移调性</td><td>动机每两小节升高大二度重复，调性随之移动</td></tr></table>
+<h3>3. 调的关系</h3>
+<p>两调调号相差一个升降号以内的，称<strong>近关系调</strong>；相差更多的是<strong>远关系调</strong>。以 C 大调为例，近关系调有五个：属调 G 大调、下属调 F 大调、关系小调 a 小调、属调的关系小调 e 小调、下属调的关系小调 d 小调。近关系调共同音多、共同和弦多，转调自然；远关系调共同成分少，转过去对比强烈，需要更明确的衔接手法。</p>
+<p>主音相同、调式不同的大小调称<strong>同主音大小调</strong>（C 大调与 c 小调，调号差三个降号）；音列相同、调号相同的称<strong>关系大小调</strong>（C 大调与 a 小调）。民族调式同理：同一宫音系统内的宫、商、角、徵、羽互为近关系，换宫则相当于换调号系统。</p>
+<div class="card"><h3 style="margin-top:0">谱例：C 大调转入属调 G 大调</h3>
+<svg class="staff" data-notes="C4 E4 G4 E4 D4 F#4 G4 B4 G4" viewBox="0 0 760 190" role="img" aria-label="C 大调转 G 大调谱例"></svg>
+<p class="small">前四音在 C 大调；F♯ 是新调 G 大调的导音，它的出现宣告转调，旋律随即收束在 G 上。</p></div>
+<h3>4. 交替调式</h3>
+<p>同一乐曲中两个（或多个）调式交替出现、互不完全取代，称<strong>交替调式</strong>。最常见的是<strong>关系大小调交替</strong>：C 大调与 a 小调音列相同，乐句落音在 C 与 A 之间摇摆，色彩明暗交替。民族音乐中<strong>宫、羽调式交替</strong>（如同宫系统的 C 宫与 A 羽）是同类现象，许多民歌正靠这种交替获得柔婉多变的性格。<strong>同主音大小调交替</strong>则靠借用和弦实现，如 C 大调中借用 c 小调的 ♭VI、iv 和弦，音色骤然转暗，是浪漫派以后常用的色彩手段。</p>
+<p>分析交替调式的方法：逐乐句看落音与终止和弦，落音归谁、谁就是当下调式；全曲最终终止的调式，通常是主调式。</p>
+<div class="card"><h3 style="margin-top:0">互动：听转调与交替</h3>
+<div class="controls">
+<button data-mod="pivot">共同和弦转调 C → G</button>
+<button data-mod="direct" class="ghost">直接转调 C → D（升高大二度）</button>
+<button data-mod="alternate" class="ghost">关系大小调交替 C 大调 ↔ a 小调</button>
+<button data-mod="penta" class="ghost">宫羽交替 C 宫 ↔ A 羽</button>
+</div><p id="modMsg" aria-live="polite"></p></div>
+<p class="small">视频讲解（平台搜索页）：<a href="https://search.bilibili.com/all?keyword=转调%20交替调式%20近关系调%20乐理" target="_blank" rel="noopener">B站搜索「转调 交替调式 近关系调」</a>。</p>
+
+<h2 id="ch12">第十二章 调式变音与半音阶</h2>
+<p class="small">本章按李重光《音乐理论基础》第十二章「调式变音与半音阶」的体系展开：先讲调式内音级的升高降低，再讲半音阶的构成与写法。</p>
+<h3>1. 调式变音</h3>
+<p>在调式音列的基础上，把某个音级临时升高或降低半音（偶尔全音），称<strong>调式变音</strong>。变音不改变调式本身，却改变色彩与倾向：升高音级通常增强向上解决的倾向，降低音级通常增强向下解决的倾向。小调升高 VII 级成导音（第七章和声小调）就是最典型的调式变音。</p>
+<table><tr><th>变音</th><th>所在调式</th><th>作用</th></tr>
+<tr><td>升高 VII 级</td><td>小调</td><td>成导音，加强向主音的倾向；属和弦变大三和弦</td></tr>
+<tr><td>升高 VI 级</td><td>小调上行</td><td>避免增二度，旋律平顺（旋律小调）</td></tr>
+<tr><td>升高 IV 级（♯IV）</td><td>大调</td><td>多为离调信号，如 C 大调中 F♯ 指向 G（V/V 的三音）</td></tr>
+<tr><td>降低 VII 级（♭VII）</td><td>大调</td><td>色彩转柔和，近混合利底亚（燕乐）色彩，民歌与流行乐常用</td></tr>
+<tr><td>降低 II 级（♭II）</td><td>小调（亦见大调）</td><td>构成拿波里和弦（♭II 级大三和弦），强烈向下解决到属或主</td></tr>
+<tr><td>降低 VI 级（♭VI）</td><td>大调</td><td>借自同主音小调，色彩转暗</td></tr></table>
+<p>旋律中的变音多以<strong>经过音</strong>（连接两调式音的半音填充，如 C–C♯–D）与<strong>辅助音</strong>（在调式音上下半音环绕，如 E–D♯–E）形态出现。判断一个变音的身份，先看它解决到哪里：解决方向决定它的功能。</p>
+<h3>2. 自然半音与变化半音</h3>
+<p>由相邻音名构成的半音称<strong>自然半音</strong>，如 E–F、B–C、C–D♭；由同一音名变化而成的半音称<strong>变化半音</strong>，如 C–C♯、E–E♭，音程性质是增一度或减一度。这一区分是半音阶正确拼写的基础：拼写先服从音名逻辑，其次才是键盘位置。</p>
+<h3>3. 半音阶的构成与写法</h3>
+<p>由十二个半音依次排列构成的音阶称<strong>半音阶</strong>。它没有主音、没有稳定与不稳定之分，性格是流动与紧张，常作经过性、装饰性或戏剧性段落。写法有约定俗成的规则，以 C 大调半音阶为例：</p>
+<ul>
+<li><strong>上行</strong>多用升号：C C♯ D D♯ E F F♯ G G♯ A A♯ B C。调式音保持原样，级与级之间用升高下方音填充。</li>
+<li><strong>下行</strong>多用降号：C B B♭ A A♭ G G♭ F E E♭ D D♭ C。级与级之间用降低上方音填充。</li>
+<li>小调半音阶写法类似，但要保留小调特征音级（如升高 VII 级的导音在上下行中通常保留）。</li>
+<li>原则：每个音名尽量只出现一次变体，避免同小节内同一音名反复升降造成读谱困难；具体拼写服从调式与解决方向。</li>
+</ul>
+<div class="card"><h3 style="margin-top:0">谱例：C 大调半音阶上行（升号写法）</h3>
+<svg class="staff" data-notes="C4 C#4 D4 D#4 E4 F4 F#4 G4 G#4 A4 A#4 B4 C5" viewBox="0 0 760 190" role="img" aria-label="半音阶上行谱例"></svg>
+<p class="small">十二个半音一个不少。E–F、B–C 本是自然半音，中间不再插音。</p></div>
+<div class="card"><h3 style="margin-top:0">谱例：C 大调半音阶下行（降号写法）</h3>
+<svg class="staff" data-notes="C5 B4 Bb4 A4 Ab4 G4 Gb4 F4 E4 Eb4 D4 Db4 C4" viewBox="0 0 760 190" role="img" aria-label="半音阶下行谱例"></svg>
+<p class="small">与上行是同一串键盘音，拼写却不同：下行用降号，读谱时方向感更清楚。</p></div>
+<div class="card"><h3 style="margin-top:0">互动：听变音与半音阶</h3>
+<div class="controls">
+<button data-chroma="up">半音阶上行</button>
+<button data-chroma="down" class="ghost">半音阶下行</button>
+<button data-chroma="passing" class="ghost">半音经过音 C–C♯–D–D♯–E</button>
+<button data-chroma="neapolitan" class="ghost">a 小调拿波里和弦 ♭II → V → i</button>
+<button data-chroma="flat7" class="ghost">C 大调 ♭VII 色彩</button>
+</div><p id="chromaMsg" aria-live="polite"></p></div>
+<p class="small">视频讲解（平台搜索页）：<a href="https://search.bilibili.com/all?keyword=调式变音%20半音阶%20写法%20乐理" target="_blank" rel="noopener">B站搜索「调式变音 半音阶 写法」</a>。</p>
+
+<h2 id="ch13">第十三章 移调</h2>
+<p class="small">本章按李重光《音乐理论基础》第十三章「移调」的体系展开：移调的应用与方法。</p>
+<h3>1. 移调的应用</h3>
+<p>把乐曲整体移到另一个调上、音程关系与结构保持不变，称<strong>移调</strong>。它与转调的区别在于：转调是乐曲内部调性的变化，是作曲手法；移调是整首（或整段）乐曲换一个高度，是演奏与教学的实际需要。常见场合：为歌唱者调整音域、为乐器调整指法与音色区、管弦乐总谱中移调乐器的读谱、民歌采集后移到便于演唱的调。</p>
+<h3>2. 按音程移调的方法</h3>
+<ol>
+<li><strong>定音程</strong>：确定原调主音到新调主音的音程，如 C 大调移成 D 大调，是升高大二度。</li>
+<li><strong>换调号</strong>：写出新调调号，C 大调无升降，D 大调两升（F♯、C♯）。</li>
+<li><strong>逐音移动</strong>：每个音按同一音程移动，度数与半音数都要对：C→D、E→F♯、G→A，音名按度数推进，升降按半音数修正。</li>
+<li><strong>处理临时变音</strong>：原曲的临时升降号随音一起移，性质不变——原调升高 IV 级，移调后仍是新调升高 IV 级。</li>
+<li><strong>核对音域</strong>：移完检查最高音、最低音是否仍在人声或乐器可及范围内。</li>
+</ol>
+<div class="card"><h3 style="margin-top:0">谱例：旋律原调（C 大调）与移高大二度（D 大调）</h3>
+<svg class="staff" data-notes="C4 D4 E4 G4 A4 G4 E4 C4" viewBox="0 0 760 190" role="img" aria-label="原调旋律谱例"></svg>
+<svg class="staff" data-notes="D4 E4 F#4 A4 B4 A4 F#4 D4" viewBox="0 0 760 190" role="img" aria-label="移调后旋律谱例"></svg>
+<p class="small">每个音升高大二度（两个半音），调号由无升降变为两升，F 须写成 F♯ 才保持大调结构。</p></div>
+<h3>3. 借谱号移调</h3>
+<p>熟练者还可借<strong>谱号变换</strong>快速移调：把高音谱表按中音谱号、次中音谱号等读法重新读一遍，音高整体移动固定的度数，再按需要修正升降号。这一方法在总谱读谱与即兴伴奏中常用，原理仍是「度数先行、半音修正」，只是把逐音计算换成了换一种读法。</p>
+<h3>4. 移调乐器</h3>
+<p>有些管乐器的记谱音高与实际发声音高不一致，称<strong>移调乐器</strong>。总谱中它们按各自的调记谱，指挥与配器者须换算实际音高：</p>
+<table><tr><th>乐器</th><th>调性</th><th>记谱 C 的实际音高</th><th>换算</th></tr>
+<tr><td>单簧管、小号、次中音萨克斯</td><td>B♭ 调</td><td>B♭（低大二度）</td><td>实际音比记谱低大二度</td></tr>
+<tr><td>圆号、英国管</td><td>F 调</td><td>F（低纯五度）</td><td>实际音比记谱低纯五度</td></tr>
+<tr><td>中音萨克斯</td><td>E♭ 调</td><td>E♭（低大六度）</td><td>实际音比记谱低大六度</td></tr>
+<tr><td>短笛</td><td>高八度记谱</td><td>高八度</td><td>实际音比记谱高八度</td></tr>
+<tr><td>低音提琴、吉他</td><td>低八度记谱</td><td>低八度</td><td>实际音比记谱低八度</td></tr></table>
+<p>为移调乐器写分谱时反过来操作：先定实际音高，再按上表反向移调记谱。例如乐队实际演奏 C 大调，B♭ 调单簧管的分谱须写成 D 大调。</p>
+<div class="card"><h3 style="margin-top:0">互动：同一旋律移调听</h3>
+<p class="small">旋律 C–D–E–G–A–G–E–C，整体移动不同音程，结构与色彩不变，只换高度。</p>
+<div class="controls">
+<button data-transpose="0">原调 C 大调</button>
+<button data-transpose="2" class="ghost">升高大二度 → D 大调</button>
+<button data-transpose="-3" class="ghost">降低小三度 → A 大调</button>
+<button data-transpose="7" class="ghost">升高纯五度 → G 大调</button>
+</div><p id="transposeMsg" aria-live="polite"></p></div>
+<p class="small">视频讲解（平台搜索页）：<a href="https://search.bilibili.com/all?keyword=移调%20移调乐器%20方法%20乐理" target="_blank" rel="noopener">B站搜索「移调 移调乐器 方法」</a>。</p>
+
+<h2 id="ch14">第十四章 装饰音</h2>
+<p class="small">本章按李重光《音乐理论基础》第十四章「装饰音」的体系展开：倚音、波音、回音、颤音，并补滑音与琶音。</p>
+<p><strong>装饰音</strong>是用来装饰旋律的小音或音组，通常用小音符或专用记号记录。它们不改变旋律骨架，却决定风格的精细程度。装饰音的实际奏法随时代与流派而变（巴洛克、古典、浪漫派各有约定），下表给出的是现代教学中的基本奏法。</p>
+<h3>1. 倚音</h3>
+<p>记在主音前（或后）的小音符称<strong>倚音</strong>。分两种：<strong>长倚音</strong>（小音符无斜线）占主音时值的一部分，一般占一半、附点音符占三分之二，奏在拍子上、与主音连贯；<strong>短倚音</strong>（小音符带斜线）快速掠过，时值从主音中扣除极小一部分，近似滑入主音。倚音常是主音上方或下方的二度音，制造不协和—解决的细腻张力。</p>
+<h3>2. 波音</h3>
+<p><strong>波音</strong>是在主音与上方（或下方）邻音之间快速往返的装饰。顺波音（记号在音符上方）奏法为主音—上邻音—主音；逆波音（记号加竖线）为主音—下邻音—主音。波音时值取自主音本身，速度快而均匀。</p>
+<h3>3. 回音</h3>
+<p><strong>回音</strong>由四个（或五个）音组成，环绕主音进行：记号在音符上方时奏上邻音—主音—下邻音—主音；记号在两音之间时则在前一音之后完成这一环绕。回音使旋律线条圆润回转，古典主义旋律中极常见。</p>
+<h3>4. 颤音</h3>
+<p><strong>颤音</strong>记号为 tr（或 tr 加波浪线），奏法是主音与上方二度音快速交替，持续到音符时值结束，通常以「下邻音—主音」的收束音组结束（终止式颤音）。颤音起音方式随时代而变：巴洛克多从上邻音开始，古典以后多从主音开始；上方邻音的升降按调号与谱面附带变音记号确定。</p>
+<h3>5. 滑音与琶音</h3>
+<p><strong>滑音</strong>（glissando）以斜线或波浪线连接两音，快速滑过中间所有音（钢琴上刮奏白键或黑键，弦乐上滑指）。<strong>琶音</strong>记号是和弦前的竖波浪线，表示和弦各音自下而上快速依次奏出而非同时发声。</p>
+<table><tr><th>装饰音</th><th>记法</th><th>基本奏法（以 E 为主音、C 大调）</th></tr>
+<tr><td>长倚音</td><td>小音符（无斜线）在主音前</td><td>D（占一半时值）→ E</td></tr>
+<tr><td>短倚音</td><td>小音符带斜线</td><td>D 快速掠过 → E（E 几乎占满时值）</td></tr>
+<tr><td>顺波音</td><td>波形记号在音符上方</td><td>E–F–E</td></tr>
+<tr><td>逆波音</td><td>波形记号加竖线</td><td>E–D–E</td></tr>
+<tr><td>回音</td><td>S 形记号</td><td>F–E–D–E</td></tr>
+<tr><td>颤音</td><td>tr</td><td>E–F–E–F……–D–E（快速交替加收束）</td></tr></table>
+<div class="card"><h3 style="margin-top:0">谱例：装饰音的实际音高（以 E5 为主音）</h3>
+<svg class="staff" data-notes="D5 E5 E5 F5 E5 F5 E5 D5 E5" viewBox="0 0 760 190" role="img" aria-label="装饰音实际音高谱例"></svg>
+<p class="small">依次读作：倚音 D→E；顺波音 E–F–E；回音 F–E–D–E。谱面用小音符或记号缩写，演奏时展开成这些音。</p></div>
+<div class="card"><h3 style="margin-top:0">互动：听装饰音展开</h3>
+<div class="controls">
+<button data-orn="appoggiatura">长倚音 D→E</button>
+<button data-orn="acciaccatura" class="ghost">短倚音 D→E</button>
+<button data-orn="mordent" class="ghost">顺波音 E–F–E</button>
+<button data-orn="turn" class="ghost">回音 F–E–D–E</button>
+<button data-orn="trill" class="ghost">颤音（带收束）</button>
+<button data-orn="arpeggio" class="ghost">琶音 C 和弦</button>
+</div><p id="ornMsg" aria-live="polite"></p></div>
+<p class="small">视频讲解（平台搜索页）：<a href="https://search.bilibili.com/all?keyword=装饰音%20倚音%20波音%20回音%20颤音%20乐理" target="_blank" rel="noopener">B站搜索「装饰音 倚音 波音 回音 颤音」</a>。</p>
+
+<h2 id="ch15">第十五章 关于旋律的知识</h2>
+<p class="small">本章按李重光《音乐理论基础》第十五章「关于旋律的知识」的体系展开：旋律的构成要素、发展手法与基本曲式。</p>
+<h3>1. 旋律的构成要素</h3>
+<p><strong>旋律</strong>是单声部（或以单声部为主）的、有组织的音高与节奏序列。它由四要素共同构成：<strong>音高线条</strong>（上行、下行、波浪、静止的走向）、<strong>节奏</strong>（长短与重音的安排）、<strong>调式</strong>（音的归宿与倾向，第五至七章）、<strong>音区与音色</strong>（旋律落在哪个高度、由什么乐器或人声唱出）。分析一条旋律，先画出它的线条轮廓，再看节奏骨架与落音。</p>
+<h3>2. 动机、乐句与乐段</h3>
+<ul>
+<li><strong>动机</strong>：旋律中最小的、有特征的片段，常由两三个音加一个特征节奏构成，是发展的种子。</li>
+<li><strong>乐句</strong>：能表达相对完整乐思的片段，通常 2–8 小节，以停顿或落音收束。</li>
+<li><strong>乐段</strong>：由两个以上乐句组成的、能表达完整乐思的结构。最典型的是两个乐句构成的乐段：前句如问句，停在属音或半终止上；后句如答句，回到主音完全终止，称<strong>问答式乐段</strong>。</li>
+</ul>
+<p>中国传统旋律结构常用<strong>起、承、转、合</strong>概括四句乐段：起句呈示，承句承接发展，转句引入新材料或新调性，合句收束回主。</p>
+<h3>3. 旋律的发展手法</h3>
+<table><tr><th>手法</th><th>做法</th><th>效果</th></tr>
+<tr><td>重复</td><td>原样再现动机或乐句</td><td>强调、统一、加深印象</td></tr>
+<tr><td>变化重复</td><td>保留骨架，改变节奏、音区或尾音</td><td>统一中有新鲜感</td></tr>
+<tr><td>模进</td><td>同一片段在不同音高上依次重复</td><td>推动前进，常伴随调性漂移</td></tr>
+<tr><td>倒影与逆行</td><td>音程方向翻转，或顺序倒转</td><td>材料统一而面貌新，复调与现代音乐常用</td></tr>
+<tr><td>扩展与紧缩</td><td>拉长或压缩音符时值</td><td>改变呼吸与紧张度</td></tr>
+<tr><td>高潮的安排</td><td>全曲最高音、最强力度、最密节奏汇聚处</td><td>情感顶点；常位于全曲约三分之二处（黄金分割附近）</td></tr></table>
+<p>旋律线条的基本形态有上行（积累、期待）、下行（释放、收束）、波浪（流动、歌唱）与同音反复（紧张、号召）。级进使旋律平滑连贯，跳进带来性格与记忆点；大跳之后通常反向级进填补，线条才平衡。</p>
+<div class="card"><h3 style="margin-top:0">谱例：问答式乐段的线条（前句停属音，后句回主音）</h3>
+<svg class="staff" data-notes="C4 E4 G4 A4 G4 E4 D4 G4 E4 G4 A4 G4 E4 D4 C4" viewBox="0 0 760 190" role="img" aria-label="问答式乐段谱例"></svg>
+<p class="small">前七音上行到 A 再回落停在 G（属音，未完）；后段重走相近线条，末音落 C（主音，完成）。高点 A 即本段小高潮。</p></div>
+<h3>4. 乐曲的基本形式</h3>
+<table><tr><th>形式</th><th>结构</th><th>说明</th></tr>
+<tr><td>一段体（乐段）</td><td>A</td><td>单一乐段构成全曲，民歌、儿歌常见</td></tr>
+<tr><td>二段体</td><td>A–B 或 A–A′</td><td>两段对照或变化再现；带再现的称再现二段体</td></tr>
+<tr><td>三段体</td><td>A–B–A</td><td>呈示—对比中段—再现，最基本的完整曲式</td></tr>
+<tr><td>回旋曲式</td><td>A–B–A–C–A…</td><td>主部反复出现，插部轮换</td></tr>
+<tr><td>变奏曲式</td><td>A–A1–A2–A3…</td><td>主题多次变奏，骨架不变</td></tr>
+<tr><td>奏鸣曲式</td><td>呈示部–展开部–再现部</td><td>靠转调组织冲突与解决（第十一章）</td></tr></table>
+<p>听曲式的方法：标记每次材料再现的位置，数清段落，再看各段调性关系。形式不是外壳，而是乐思呼吸的图式——先听出「哪里回来了」，曲式就浮现了。</p>
+<div class="card"><h3 style="margin-top:0">互动：听动机、模进与问答</h3>
+<div class="controls">
+<button data-melody="motif">动机 C–E–G</button>
+<button data-melody="sequence" class="ghost">模进：动机逐级上移</button>
+<button data-melody="qa" class="ghost">问答式乐段</button>
+<button data-melody="climax" class="ghost">线条与高潮（上行—高点—回落）</button>
+</div><p id="melodyMsg" aria-live="polite"></p></div>
+<p class="small">视频讲解（平台搜索页）：<a href="https://search.bilibili.com/all?keyword=旋律%20动机%20乐句%20乐段%20曲式%20乐理" target="_blank" rel="noopener">B站搜索「旋律 动机 乐句 乐段 曲式」</a>。</p>
+
+
+<h2 id="applied">综合应用：把乐理用起来</h2>
+<p class="small">本部分是李重光《音乐理论基础》十五章体系的延续应用：原书讲清了音、记谱、调式、音程、和弦与旋律，本部分把这些知识合起来，解决四个实际问题——和弦为什么这样接（一、和声功能与终止式）、一首曲子是什么调（二、调性分析步骤）、耳朵与嘴怎样练（三、视唱练耳训练法）、旋律怎样写、怎样配和声（四）。和声功能的分类与终止式名称依功能和声学的通行体系（斯波索宾等《和声学教程》的 T—S—D 功能体系），视唱练耳依音乐院校通行的分项训练法；文字为本站原创讲解。</p>
+
+<h3>一、和声功能与终止式</h3>
+<p>第九章说过，大调中 I、IV、V 是三大支柱。把这句话展开，就是<strong>和声功能</strong>：调内每个和弦按它在调式中的作用归入三个功能组——<strong>主功能（T）</strong>稳定、是归宿；<strong>下属功能（S）</strong>离开主、制造前进的需要；<strong>属功能（D）</strong>紧张最强、强烈要求解决回主。功能不只看根音在第几级，还看和弦与正三和弦的共同音：副三和弦与某个正三和弦共有两个音，就带有那个功能组的色彩，可以替代它。</p>
+<table><tr><th>功能组</th><th>正三和弦</th><th>副三和弦（替代）</th><th>C 大调例子</th><th>作用</th></tr>
+<tr><td>主功能 T</td><td>I</td><td>vi（与 I 共两个音，兼下属色彩）、iii（与 I、V 各共两个音，兼属色彩）</td><td>C；Am、Em</td><td>稳定、出发与归宿</td></tr>
+<tr><td>下属功能 S</td><td>IV</td><td>ii（与 IV 共两个音）、vi（兼主色彩）</td><td>F；Dm、Am</td><td>离开主，推向属</td></tr>
+<tr><td>属功能 D</td><td>V（及 V7）</td><td>vii°（与 V 共两个音）、iii（兼主色彩）</td><td>G、G7；B°、Em</td><td>紧张，要求解决回主</td></tr></table>
+<p>小调同理，只是和弦性质随调式而变：a 和声小调中 i（Am）为主功能，iv（Dm）与 ii°（B°）为下属功能，V（E 大三和弦，因升高导音 G♯）与 vii°（G♯°）为属功能。记住一条主线：<strong>属功能必须靠导音立住</strong>——这正是和声小调升高 VII 级的原因（第七章）。</p>
+<p><strong>功能进行的基本逻辑</strong>是 T → S → D → T：从稳定出发，经下属离开，到属积累紧张，再解决回主。S → D、T → D、T → S 都常见；D → S 在古典功能和声中一般避免，因为紧张刚积累就退回下属，会泄掉向主解决的势头（流行音乐中 V → IV 等进行是另一套语汇，不在此限）。和弦连接的手法上，相邻和弦有共同音时尽量<strong>保持共同音</strong>、其余声部就近移动；低音走四、五度（如 C → F、G → C）功能感最明确，走二度（如 IV → V）则靠声部反向进行避免平行五、八度。</p>
+<h3>终止式：乐句怎样收尾</h3>
+<p>乐句、乐段结尾的和声进行称<strong>终止式</strong>，它决定「这句话说完没有、说得多肯定」。以下以 C 大调为例（名称为功能和声教学的通行用法；「完全」与「不完全」的划分各教材细节略有出入，本页按下表口径）。</p>
+<table><tr><th>终止式</th><th>进行</th><th>听感与用途</th></tr>
+<tr><td>完全正格终止</td><td>V（或 V7）→ I，两和弦原位，旋律落主音</td><td>最肯定、最完整的结束，全曲与乐段结尾常用</td></tr>
+<tr><td>不完全正格终止</td><td>V → I，但 I 用转位，或旋律不落主音（如落 III、V 级）</td><td>结束了，但留有余地，乐句之间常用</td></tr>
+<tr><td>半终止</td><td>停在 V 上（I → V、IV → V、ii → V 等）</td><td>问句未完，期待下句回答（第十五章问答式乐段的前句）</td></tr>
+<tr><td>变格终止</td><td>IV → I</td><td>柔和的收束，圣咏结尾的「阿门」即此，故又称阿门终止；常作正格终止后的补充</td></tr>
+<tr><td>阻碍终止</td><td>V → vi（小调 V → VI）</td><td>期待落空、转为意外：vi 与 I 共两个音，既像主又不是主，乐段被延长</td></tr>
+<tr><td>终止四六和弦</td><td>K46 → V（或 V7）→ I</td><td>K46 是主和弦第二转位却把属音放低音，功能上属终止式的一部分；上方四度、六度音分别下行级进解决（C 大调：低音 G 上方的 C → B、E → D），再到 V → I，是古典终止式的标准加强型</td></tr></table>
+<div class="card"><h3 style="margin-top:0">谱例：完全正格终止 IV → V7 → I（C 大调）</h3>
+<svg class="staff" data-notes="F4+A4+C5 G4+B4+D5+F5 C5+E5+G5" viewBox="0 0 760 190" role="img" aria-label="完全正格终止谱例"></svg>
+<p class="small">V7 的三音 B 是导音，上行解决到 C；七音 F 下行解决到 E（第九章）。两个半音倾向同时兑现，终止感最强。</p></div>
+<div class="card"><h3 style="margin-top:0">互动：五种终止式轮流听</h3>
+<p class="small">都在 C 大调。先听完全正格与半终止的「说完／没说完」，再听变格的柔和、阻碍的意外，最后听终止四六和弦怎样把结尾拉长、加重。</p>
+<div class="controls">
+<button data-applied="authentic">完全正格 IV→V7→I</button>
+<button data-applied="half" class="ghost">半终止 I→IV→V</button>
+<button data-applied="plagal" class="ghost">变格 IV→I</button>
+<button data-applied="deceptive" class="ghost">阻碍 V7→vi</button>
+<button data-applied="cad64" class="ghost">终止四六 K46→V7→I</button>
+</div><p id="cadenceMsg" aria-live="polite"></p></div>
+
+<h3>二、调性分析的步骤</h3>
+<p>判断一首乐曲（或一个乐段）的调性，不能只看最后一个音。按下面七步走，结论才站得住；这也是第七章「调的明确法」的展开版。</p>
+<ol>
+<li><strong>看调号，列候选。</strong>调号先圈定一对关系大小调（如一升：G 大调或 e 小调；三降：E♭ 大调或 c 小调）。无调号也可能是五声调式，先别急着下结论。</li>
+<li><strong>看终止。</strong>全曲与各乐段的终止音、终止和弦落在哪个音、哪个和弦上？终止式是正格、变格还是半终止？归宿在哪里，主音多半就在哪里。</li>
+<li><strong>看临时变音。</strong>小调最常见的标记是升高的 VII 级（导音）：一升调号的曲子频繁出现 D♯ 并终止于 E，就是 e 小调而非 G 大调。五声调式中偶现的偏音（清角、变宫等，第六章）不改变调式归属，要与转调区分。</li>
+<li><strong>看落音与重音。</strong>乐句落音、强拍上的骨干音、时值最长的音，是否反复指向同一中心？主音不一定出现次数最多，但结构位置最重。</li>
+<li><strong>看低音与和声功能。</strong>有伴奏时看低音线与终止式：V → I 的低音五度下行（或四度上行）是最强的调性证据；只有旋律时，把强拍骨干音按 I、IV、V 试配，能配通的调性优先。</li>
+<li><strong>收集音列，定调式种类。</strong>把全曲用音收集起来：五音无半音 → 五声调式，再按终止音定宫、商、角、徵、羽；七音 → 大调、小调或民族七声，看半音位置与偏音（第六、七章）。</li>
+<li><strong>区分离调与转调，写结论。</strong>短暂借用新调的属和弦、随即返回原调，称<strong>离调</strong>（调性化）；在新调形成终止式并停留，称<strong>转调</strong>（第十一章）。结论要写全：调式类别＋主音＋依据，如「e 和声小调：一升调号，终止于 E，D♯ 为升高导音，结尾 V → i」。</li>
+</ol>
+<div class="card"><h3 style="margin-top:0">互动：同一组音，两个归宿</h3>
+<p class="small">两条旋律用音几乎相同（无升降号），只差落音与一个临时变音。听完判断：哪条是 C 大调，哪条是 a 小调？</p>
+<div class="controls">
+<button data-applied="keyMajor">旋律甲</button>
+<button data-applied="keyMinor" class="ghost">旋律乙</button>
+</div><p id="keyMsg" aria-live="polite"></p></div>
+<p><strong>常见误判三例。</strong>①只看末音：乐曲可以结束在 III 级或用不完全终止收尾，末音不是主音并不罕见，要结合终止和弦看。②把离调当转调：出现一个升高的音就改判新调——先看它是不是原调的导音或重属，是否形成了新调的终止式。③五声调式套大小调：五声音列没有导音，硬套大调会把羽调式误判成小调；先收集音列、定宫音系统，再按终止音定调式（第六章）。</p>
+
+<h3>三、视唱练耳训练法</h3>
+<p><strong>视唱</strong>是看谱即唱，<strong>练耳</strong>是听音辨识与听写，两者共用一个枢纽：<strong>内心听觉</strong>——发声之前先在心里听见。唱名有两套：<strong>固定唱名法</strong>中 C 永远唱 do，与五线谱音位一一对应，专业院校读谱多用此法；<strong>首调唱名法</strong>中主音唱 do，级数关系一目了然，简谱与民族音乐常用。两套都要会，训练时先固定一套练熟，再补另一套，不要混着唱。</p>
+<p><strong>视唱五步（拿到谱先默读，再出声）：</strong>①看谱号、调号、拍号，按第二节的方法判断调性；②唱一遍音阶与主和弦分解（do–mi–sol–mi–do），小调再唱属和弦到主和弦的解决，建立调性基准；③划拍或轻点拍子，先把节奏念一遍（可用 ta、ti-ti 等时值音节，或统一用 da），难点节奏型单独念；④找出骨干音——强拍音、长音、乐句落音——先在心里把骨架唱通；⑤正式视唱：眼睛提前看一小节，错了不停、跟拍走完，再回头专练错处。</p>
+<table><tr><th>练耳分项</th><th>训练方法</th><th>进阶顺序</th></tr>
+<tr><td>音程听辨</td><td>先模唱两音，再判断：先定宽窄区间（二、三度窄，四、五度中，六、七、八度宽），再分大、小、纯；协和程度作辅助线索（第八章自测即此法）</td><td>旋律音程 → 和声音程 → 下行音程 → 复音程</td></tr>
+<tr><td>和弦听辨</td><td>把和弦各音自下而上模唱，拆成两个三度核对性质；转位看最低音是根音、三音还是五音</td><td>原位三和弦 → 转位 → 七和弦（先辨下方三和弦，再辨七度外框）</td></tr>
+<tr><td>节奏听写</td><td>分遍记录：第一遍只数拍子、定拍号；第二遍标每拍有几个音；第三遍填具体时值；最后检查每小节时值总和</td><td>单拍子 → 复拍子 → 切分、附点、三连音</td></tr>
+<tr><td>旋律听写</td><td>先给主和弦定调；第一遍记轮廓与乐句落音，第二遍记骨干音，第三遍补经过音与节奏；写完唱一遍核对</td><td>五声音阶旋律 → 大小调级进 → 含跳进与变化音 → 近关系转调</td></tr>
+<tr><td>和声听写</td><td>先记低音线（低音决定功能），再记高音旋律，最后补内声部并标功能与转位</td><td>正三和弦进行 → 副三和弦与转位 → 属七与终止式</td></tr></table>
+<p><strong>每日二十分钟模板：</strong>视唱 8 分钟（一条新谱按五步走完＋一条旧谱提速），音程与和弦听辨各 4 分钟（用第八、九章自测，先唱后选），旋律或节奏听写 4 分钟（短句，三遍写完）。要点是<strong>短而天天练</strong>，胜过一周一次长练；错题记进错题本，写清错在哪一类（音程宽窄？转位低音？节奏型？），下次专练那一类。听写时先唱再写、写完再唱核对——耳朵、手、嘴三条通道互相校验，进步最快。</p>
+<div class="card"><h3 style="margin-top:0">互动：旋律与节奏听写小练习</h3>
+<p class="small">点播放，听三遍（可重复点），先把旋律唱出来、把节奏拍出来，再展开答案核对。旋律在 C 大调，节奏为 4/4 一小节、同音 E。</p>
+<div class="controls">
+<button data-applied="dictation">▶ 播放旋律（听写）</button>
+<button data-applied="rhythm" class="ghost">▶ 播放节奏（听写）</button>
+</div><p id="dictMsg" aria-live="polite"></p>
+<details><summary>旋律答案（先听写，再展开）</summary><p>G4 – E4 – F4 – G4 – A4 – G4 – E4 – D4 – C4。首调唱名：sol mi fa sol la sol mi re do；落音 C，C 大调。</p></details>
+<details><summary>节奏答案（先听写，再展开）</summary><p>4/4 一小节：四分音符、两个八分音符、四分音符、四分音符（1、½+½、1、1，共四拍）。</p></details></div>
+
+<h3>四、旋律写作与配和声入门</h3>
+<p><strong>写旋律，先骨架后血肉。</strong>①定调式、拍子与乐句长度，先写八小节问答式乐段：前四小节停在属音或半终止，后四小节回到主音完全终止（第十五章）。②强拍、长音尽量用和弦音（骨干音），弱拍用非和弦音连接：<strong>经过音</strong>填级进空缺（如 C–D–E 中的 D），<strong>辅助音</strong>在主音上下往返（如 E–F–E），<strong>倚音</strong>在强拍上先占后解决（第十四章），<strong>延留音</strong>把前一和弦的音拖进新和弦再下行解决。③线条要有方向：级进为主、跳进点睛，大跳后反向级进填补；全段安排一个高潮点（最高音或最长音），常在后半段。④节奏先定一个特征节奏型（动机），全段以重复、变化重复与模进发展，不要每小节换一种节奏。</p>
+<p><strong>配和声，按功能走：</strong>①先定调、分乐句，终止处先配（半终止配 V，完全终止配 V7 → I）；②逐小节看强拍骨干音，判断它属于哪个功能组——骨干音是 I、III、V 级多配主功能，IV、VI 级多配下属，VII、II 级多配属或下属；③初学只用正三和弦 I、IV、V 就能配通大多数简单旋律，熟练后再用副三和弦替代（ii 替 IV、vi 替 I、iii 作过渡）；④和弦节奏宜疏不宜密，一般一小节一至两个和弦，换和弦落在强拍；⑤低音线要成线条：以根音位置为主、四五度进行优先，转位用来平滑低音（如 I → I6 → IV）；⑥检查声部连接：共同音保持、其余就近，严格四部写作中避免平行五度、平行八度与声部交叉，导音与七音按倾向解决。钢琴伴奏式配和声可放宽声部规则，但功能顺序与终止式不能乱。</p>
+<div class="card"><h3 style="margin-top:0">谱例：八小节旋律与配和声（C 大调，4/4，每音一拍）</h3>
+<svg class="staff" data-notes="C4 E4 G4 E4 F4 A4 G4 F4 E4 G4 A4 G4 B4 D5 G4" viewBox="0 0 760 190" role="img" aria-label="旋律前四小节谱例"></svg>
+<svg class="staff" data-notes="C4 E4 G4 E4 A4 G4 F4 E4 D4 F4 B4 D5 C5" viewBox="0 0 760 190" role="img" aria-label="旋律后四小节谱例"></svg>
+<table><tr><th>小节</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr>
+<tr><td>旋律骨干（强拍）</td><td>C、G</td><td>F、G</td><td>E、A</td><td>B、G</td><td>C、G</td><td>A、F</td><td>D、B</td><td>C</td></tr>
+<tr><td>配和弦</td><td>I</td><td>IV</td><td>I</td><td>V（半终止）</td><td>I</td><td>IV</td><td>ii → V</td><td>I（完全终止）</td></tr></table>
+<p class="small">第 4 小节末音 G 延长两拍停在属和弦上（问句）；第 7 小节前半 ii、后半 V，把终止的势头攒足，第 8 小节 C 延长四拍收束（答句）。弱拍上的 G、A 等多为经过音，不必为它们换和弦。</p>
+<div class="controls">
+<button data-applied="melodyOnly">只听旋律</button>
+<button data-applied="melodyHarmony" class="ghost">旋律＋配和声</button>
+</div><p id="harmMsg" aria-live="polite"></p></div>
+<p><strong>自查清单（写完逐项过）：</strong>乐句落音对不对？强拍是不是和弦音？非和弦音有没有解决？高潮只有一个吗？和声功能顺序有没有 D → S 倒退？终止式配对了吗？低音线唱得通吗？七项都过，再谈好不好听。</p>
+
+<h3>五、综合自测（先作答，再展开答案）</h3>
+<details><summary>1. C 大调中 ii 级和弦（D–F–A）属于哪个功能组？为什么？</summary><p>下属功能组。它与 IV 级（F–A–C）共有 F、A 两个音，功能色彩相同，可替代 IV，常走 ii → V → I。</p></details>
+<details><summary>2. V7 → I 中，属七和弦的哪两个音倾向最强？怎样解决？（以 C 大调为例）</summary><p>三音 B 是导音，上行半音解决到 C；七音 F 下行级进解决到 E。两音构成三全音，是终止式动力的核心。</p></details>
+<details><summary>3. 一首乐曲调号一升，频繁出现 D♯，终止于 E。它是什么调？</summary><p>e 和声小调。一升调号候选为 G 大调或 e 小调；D♯ 是 e 小调升高的导音，终止于 E 为主音，证据齐全。</p></details>
+<details><summary>4. 旋律只用 C、D、E、G、A 五音，终止于 G。它是什么调式？宫音是哪个？</summary><p>G 徵调式，宫音为 C。五声音列定宫音系统，终止音 G 在列中为徵，故为徵调式（第六章）。</p></details>
+<details><summary>5. V → vi 叫什么终止？为什么听起来「意外又不完全落空」？</summary><p>阻碍终止。听众期待 V 解决到 I，却落到 vi；vi 与 I 共有两个音，有主功能的影子，所以不完全落空，但归宿被推迟，乐段得以延长。</p></details>
+<details><summary>6. 终止四六和弦 K46 的低音是什么音？上方两个音怎样解决？（以 C 大调为例）</summary><p>低音是属音 G（主和弦第二转位）；上方四度音 C 下行解决到 B（4→3），六度音 E 下行解决到 D（6→5），再经 V（或 V7）到 I。</p></details>
+<details><summary>7. C 大调旋律某小节强拍骨干音为 A、F，低音拟用 F。配什么和弦？</summary><p>IV 级（F–A–C）。A、F 都是 IV 的和弦音，低音 F 为根音原位；功能为下属，下一步宜去 V 或回 I。</p></details>
+<details><summary>8. a 小调的属和弦为什么是 E 大三和弦，而不是 e 小三和弦？</summary><p>和声小调升高 VII 级 G 为 G♯ 作导音，属和弦 E–G♯–B 随之成为大三和弦，属功能才立得住、能强力解决回 i。</p></details>
+<details><summary>9. E♭ 大调的旋律升高纯四度移调，新调是什么？调号几个降号？</summary><p>A♭ 大调，四个降号（B♭、E♭、A♭、D♭）。移调时每个音移动同一音程，调号随之整体更换（第十三章）。</p></details>
+<details><summary>10. 半终止与完全正格终止的区别是什么？各用在乐段的什么位置？</summary><p>半终止停在 V 上，未完，多在问句（前乐句）结尾；完全正格终止 V（V7）→ I 原位且旋律落主音，完整结束，多在答句与全曲结尾。</p></details>
+<details><summary>11. 简谱标 1=G，数字 3 的实际音高是什么？这体现简谱的什么记谱法？</summary><p>B。1=G 时 1、2、3 依次为 G、A、B；数字记级数、调号定实际高度，是首调记谱法（附录）。</p></details>
+<details><summary>12. 四部写作中，低音 C–上方 G 进行到低音 D–上方 A，为什么要避免？</summary><p>两组都是纯五度且同向进行，构成平行五度，声部独立性被破坏。严格四部和声中应改用反向进行或保持共同音来避免（平行八度同理）。</p></details>
+<p class="small">计分参考：答对 10–12 题，综合应用已入门，可进阶学和声学；7–9 题，回到答错题对应的章节重练；6 题以下，按下节路线从调式与和弦两章补起。</p>
+
+<h3>六、学习路线与复习计划</h3>
+<p>下表按每周投入约三至五小时估算，是节奏建议而非承诺；每阶段以「能做到」为过关标准，不以天数为准。</p>
+<table><tr><th>阶段</th><th>内容</th><th>过关标准（能做到才进下一阶段）</th></tr>
+<tr><td>第 1–2 周</td><td>第一至三章：音高、记谱、节奏节拍</td><td>在键盘上随指随认音名；4/4、3/4、6/8 开节拍器拍稳强弱拍；读谱先说线间位置再说音名不出错</td></tr>
+<tr><td>第 3–4 周</td><td>第五至七章：调式总论、五声调式、大小调与调号</td><td>任给调号能说出关系大小调；听五声旋律能判调式；能唱大小调音阶并指出半音位置</td></tr>
+<tr><td>第 5–6 周</td><td>第八、九章：音程与和弦；第四章音律作了解</td><td>音程、和弦听辨自测正确率八成以上；任给根音能构成四种三和弦与属七并说出解决方向</td></tr>
+<tr><td>第 7–8 周</td><td>第十至十五章：速度力度、转调、变音半音阶、移调、装饰音、旋律</td><td>能把熟悉旋律移调唱并写简谱；能标出一条旋律的动机、乐句落音与高潮；认得常用装饰音的实际奏法</td></tr>
+<tr><td>第 9–12 周</td><td>综合应用一至四：功能与终止式、调性分析、视唱练耳、配和声</td><td>能给八小节旋律配正三和弦并说明功能顺序；能按七步分析一段乐曲的调性并写出依据；综合自测答对十题以上</td></tr></table>
+<p><strong>复习节奏：</strong>新学内容按 1 天、3 天、7 天、14 天间隔回看（间隔复习），每次回看先做自测题与听辨、再翻正文；错题本按类归档（调号、音程、和弦、终止式、听写），每周专清一类。每日练习可套用第三节的二十分钟模板，再加十分钟键盘或歌唱实作——乐理是技能，读懂之后必须出声数、动手弹（见页末练习建议）。</p>
+<p><strong>学完之后往哪走：</strong>想写多声部，学<strong>和声学</strong>（四部写作、副属和弦、转调）；想写旋律交织，学<strong>复调</strong>；想看懂大作品结构，学<strong>曲式学</strong>；想给乐队写，学<strong>配器法</strong>；对中国传统音乐有兴趣，深入民族调式、板式与工尺谱（附录）；想即兴伴奏，把本部分的配和声练到键盘上，练和弦连接的肌肉记忆。本页的十五章加综合应用，是这些方向共同的地基。</p>
+<p class="small">视频讲解（平台搜索页）：<a href="https://search.bilibili.com/all?keyword=和声功能%20终止式%20视唱练耳%20配和声%20入门" target="_blank" rel="noopener">B站搜索「和声功能 终止式 视唱练耳 配和声」</a>。</p>
+
+<h2 id="appendix">附录 简谱、工尺谱与常用音乐术语</h2>
+<p class="small">本附录按李重光《音乐理论基础》附录的体系整理：简谱及工尺谱简介、常用音乐术语表。</p>
+<h3>1. 简谱</h3>
+<p><strong>简谱</strong>用阿拉伯数字记音：<strong>1 2 3 4 5 6 7</strong> 依次表示唱名 do re mi fa sol la si，<strong>0</strong> 表示休止。谱首标明调号，如「1=C」表示 1 的实际音高为 C；换成「1=G」，整首旋律随之移调，数字不变——简谱是典型的首调记谱，唱名关系一目了然，特别适合声乐与民族乐器。</p>
+<table><tr><th>记法</th><th>含义</th><th>例子</th></tr>
+<tr><td>数字上方加圆点</td><td>升高八度（点越多八度越高）</td><td>1̇ 为高八度 do</td></tr>
+<tr><td>数字下方加圆点</td><td>降低八度</td><td>1̣ 为低八度 do</td></tr>
+<tr><td>数字下加横线</td><td>时值减半（一条八分、两条十六分）</td><td><u>1</u> 为八分音符</td></tr>
+<tr><td>数字后加横线「—」</td><td>延长一拍（增时线）</td><td>1 — 为两拍</td></tr>
+<tr><td>数字后加圆点</td><td>附点，增时一半</td><td>1. 为一拍半</td></tr>
+<tr><td>数字前加 ♯、♭</td><td>升、降半音</td><td>♯4、♭7</td></tr>
+<tr><td>弧线连接两数字</td><td>延音线或连音线（同五线谱）</td><td>1⌒1 时值相加</td></tr></table>
+<div class="card"><h3 style="margin-top:0">谱例：同一旋律的简谱写法（1=C）</h3>
+<svg viewBox="0 0 760 110" role="img" aria-label="简谱谱例">
+<text x="60" y="45" font-size="17">1=C　4/4</text>
+<text x="60" y="90" font-size="30" letter-spacing="6">1 2 3 5 | 6 5 3 2 | 1 — — —</text>
+</svg>
+<p class="small">数字是唱名级数，竖线是小节线，横线是增时线。换调号为 1=G，唱名关系不变，实际音高整体移高纯五度。</p></div>
+<h3>2. 工尺谱</h3>
+<p><strong>工尺谱</strong>是中国传统记谱法之一，用汉字记音，广泛用于昆曲、京剧、粤剧、民乐合奏等。因「工」「尺」二字最常用而得名。基本谱字与唱名对应如下（不同乐种、地区用字略有出入，如粤剧「四」作「士」、「凡」作「反」）：</p>
+<table><tr><th>工尺字</th><th>合</th><th>四</th><th>一</th><th>上</th><th>尺</th><th>工</th><th>凡</th><th>六</th><th>五</th><th>乙</th></tr>
+<tr><td>唱名</td><td>sol</td><td>la</td><td>si</td><td>do</td><td>re</td><td>mi</td><td>fa</td><td>sol</td><td>la</td><td>si</td></tr>
+<tr><td>简谱</td><td>5̣</td><td>6̣</td><td>7̣</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td></tr></table>
+<p>高八度、低八度在谱字旁加偏旁或标记，各乐种不一。节奏用<strong>板眼</strong>标记：强拍为「板」，弱拍为「眼」，符号记在谱字旁；谱字之间的疏密也粗略表示时值长短。工尺谱记的是唱名关系而非绝对音高，实际高度由乐种的定弦、调门决定，与简谱同属首调思维；它的长处是与唱腔、润腔传统结合紧密，短处是时值与多声部记录不如五线谱精确。</p>
+<div class="card"><h3 style="margin-top:0">谱例：同一旋律的工尺谱写法</h3>
+<svg viewBox="0 0 760 110" role="img" aria-label="工尺谱谱例">
+<text x="60" y="70" font-size="34" letter-spacing="10">上 尺 工 六 | 五 六 工 尺 | 上 —</text>
+</svg>
+<p class="small">上=1、尺=2、工=3、六=5、五=6，与上例简谱旋律相同。传统工尺谱多竖排、自右向左，此处横排示意。</p></div>
+<h3>3. 常用音乐术语表</h3>
+<table><tr><th>类别</th><th>术语</th><th>含义</th></tr>
+<tr><td>速度</td><td>Largo / Adagio / Andante / Moderato / Allegro / Presto</td><td>广板 / 柔板 / 行板 / 中板 / 快板 / 急板（第十章）</td></tr>
+<tr><td>速度变化</td><td>accel. / rit. / rall. / a tempo / rubato</td><td>渐快 / 渐慢 / 渐慢放松 / 回原速 / 自由速度</td></tr>
+<tr><td>力度</td><td>pp p mp mf f ff</td><td>很弱、弱、中弱、中强、强、很强（第十章）</td></tr>
+<tr><td>力度变化</td><td>cresc. / dim. / sfz / fp</td><td>渐强 / 渐弱 / 突强 / 强后立即弱</td></tr>
+<tr><td>表情</td><td>dolce / espressivo / cantabile / leggiero / maestoso</td><td>柔美地 / 有表情地 / 如歌地 / 轻巧地 / 庄严地</td></tr>
+<tr><td>奏法</td><td>staccato / legato / pizzicato / arco</td><td>断音 / 连奏 / 拨弦 / 用弓拉奏（弦乐）</td></tr>
+<tr><td>结构</td><td>D.C. / D.S. / Fine / Coda / Trio</td><td>从头反复 / 从记号处反复 / 结束处 / 尾声 / 中段（舞曲）</td></tr>
+<tr><td>调性</td><td>major / minor / tonic / dominant</td><td>大调 / 小调 / 主音（主和弦）/ 属音（属和弦）</td></tr>
+<tr><td>声部</td><td>soprano / alto / tenor / bass</td><td>女高音 / 女低音 / 男高音 / 男低音</td></tr>
+<tr><td>合奏</td><td>solo / tutti / duet / quartet</td><td>独奏（独唱）/ 全奏 / 二重奏（唱）/ 四重奏（唱）</td></tr></table>
+<div class="card"><h3 style="margin-top:0">互动：简谱与工尺谱，唱同一条旋律</h3>
+<p class="small">旋律 1 2 3 5 6 5 3 2 1（1=C），即工尺谱「上尺工六五六工尺上」。先按 C 调听，再按 G 调听，体会首调记谱换调号即移调。</p>
+<div class="controls">
+<button data-appendix="c">1=C 唱一遍</button>
+<button data-appendix="g" class="ghost">1=G 唱一遍（整体移高纯五度）</button>
+</div><p id="appendixMsg" aria-live="polite"></p></div>
+<p class="small">视频讲解（平台搜索页）：<a href="https://search.bilibili.com/all?keyword=简谱%20工尺谱%20入门%20乐理" target="_blank" rel="noopener">B站搜索「简谱 工尺谱 入门」</a>。</p>
+
+
+<div class="card warn"><strong>练习建议：</strong>① 在键盘上找出所有 C 与中央 C 两侧的音名；② 读谱例时先说线/间位置再说音名；③ 开节拍器用 4/4 拍手，强拍拍大腿、弱拍拍手，换 3/4、6/8 各一分钟；④ 每天用第八、九章听辨自测各练十题，先唱出两音再选答案；⑤ 任选一首熟悉民歌，收集用音、看终止音，判断它是五声什么调式；⑥ 把一首熟悉旋律分别移高大二度、降低小三度唱一遍，再用简谱写下来换调号唱；⑦ 给一条旋律标出动机、乐句落音与高潮位置。乐理是技能，读懂之后必须出声数、动手弹。</div>
+
+<footer>
+<p><strong>来源与依据</strong></p>
+<ul>
+<li>李重光编《音乐理论基础》，人民音乐出版社，1962年初版（中央音乐学院附属中等音乐学校试用教材，全书十五章目录与内容范围）：<a href="https://www.kjlm.net/ebook/2141227.html">目录页</a>；<a href="https://baike.fhzhijiao.cn/%E9%9F%B3%E4%B9%90%E7%90%86%E8%AE%BA%E5%9F%BA%E7%A1%80/item-35795/">中文百科条目</a></li>
+<li>基本乐理考试板块（记谱法、节奏节拍、音程和弦、调式调性）与参考教材口径，见浙江音乐学院作曲专业《音乐理论基础》考试大纲：<a href="https://www.zjcm.edu.cn/attachment/20200106/3d76ec413e317b126bcc2061ed43fd9b.docx">大纲文件</a></li>
+<li>乐谱符号字体：Bravura（Steinberg，SIL Open Font License 1.1），本站仅子集嵌入音符、休止符、谱号等符号字形（assets/fonts/Bravura-subset.woff2），保证各设备显示真谱形而非乱码。</li>
+<li>钢琴采样：Salamander Grand Piano（Yamaha C5 三角钢琴实录），作者 Alexander Holm，依 Creative Commons Attribution 3.0 Unported（CC BY 3.0，<a href="https://creativecommons.org/licenses/by/3.0/">creativecommons.org/licenses/by/3.0</a>）授权使用；MP3 子集经 Tone.js 音频库（<a href="https://github.com/Tonejs/audio/tree/master/salamander">github.com/Tonejs/audio</a>）分发，本站自托管于 assets/piano/，每小三度一个采样音、其余音高最近采样移调至多一个半音，未作其他改动。节拍器与律制对比为纯音合成，不属钢琴采样。</li>
+<li>综合应用部分：和声功能（T—S—D 功能组、副三和弦替代）与终止式（正格、半终止、变格、阻碍、终止四六和弦）的分类依功能和声学通行体系，参考伊·杜波夫斯基、斯·叶甫谢耶夫、伊·斯波索宾、符·索科洛夫《和声学教程》（人民音乐出版社，陈敏译）；视唱练耳的分项训练（音程、和弦、节奏、旋律与和声听写）与固定／首调唱名法依音乐院校通行教学法，参考上海音乐学院《单声部视唱教程》一类教材的训练框架。本部分是李重光十五章体系的延续应用，非原书章节。</li>
+<li>本页文字为化山湖社区课程的原创讲解，未复制教材原文；第十至十五章与附录的章节划分依李重光体系（速度与力度、转调及交替调式、调式变音与半音阶、移调、装饰音、关于旋律的知识，及简谱工尺谱与术语附录）。标准音高 A4=440 Hz 为国际通用约定；速度术语的节拍器参考范围为现代教学常用区间，各版本略有出入。</li>
+</ul>
+<p>化山湖 · 社区课程 ｜ <a href="community.html">返回社区技能模块</a></p>
+</footer>
+</main>
+<script>
+let AC=null;function ac(){if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}
+function synthTone(freq,dur,type,vol){const c=ac(),o=c.createOscillator(),g=c.createGain();o.type=type||'sine';o.frequency.value=freq;
+g.gain.setValueAtTime(0,c.currentTime);g.gain.linearRampToValueAtTime(vol||.25,c.currentTime+.01);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+(dur||1.2));
+o.connect(g).connect(c.destination);o.start();o.stop(c.currentTime+(dur||1.2)+.05)}
+/* 钢琴采样：Salamander Grand Piano（Yamaha C5 实录，Alexander Holm，CC BY 3.0），
+   经 Tone.js 音频库 MP3 子集自托管于 assets/piano/；每小三度一个采样音，
+   其余音高以最近采样变速移调至多一个半音。节拍器与律制对比仍用纯音合成，
+   以保证强弱拍与音分对比准确，不冒充钢琴。 */
+const PIANO_ANCHORS=[[45,'A2'],[48,'C3'],[51,'Ds3'],[54,'Fs3'],[57,'A3'],[60,'C4'],[63,'Ds4'],[66,'Fs4'],[69,'A4'],[72,'C5'],[75,'Ds5'],[78,'Fs5'],[81,'A5'],[84,'C6'],[87,'Ds6'],[90,'Fs6'],[93,'A6'],[96,'C7']];
+const pianoCache={};
+function pianoBuffer(name){if(!pianoCache[name])pianoCache[name]=fetch('assets/piano/'+name+'.mp3').then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()}).then(ab=>ac().decodeAudioData(ab));return pianoCache[name]}
+function pianoTone(freq,dur,vol){const c=ac(),midi=Math.round(69+12*Math.log2(freq/440));
+let anchor=PIANO_ANCHORS[0];for(const a of PIANO_ANCHORS)if(Math.abs(a[0]-midi)<Math.abs(anchor[0]-midi))anchor=a;
+pianoBuffer(anchor[1]).then(buf=>{const src=c.createBufferSource(),g=c.createGain();src.buffer=buf;
+src.playbackRate.value=Math.pow(2,(midi-anchor[0])/12);
+const t0=c.currentTime,v=Math.min(1,(vol||.25)*2.6),d=dur||1.2;
+g.gain.setValueAtTime(v,t0);g.gain.setValueAtTime(v,t0+Math.max(.05,d-.25));g.gain.exponentialRampToValueAtTime(.0001,t0+d+.3);
+src.connect(g).connect(c.destination);src.start(t0);src.stop(t0+d+.35)}).catch(()=>synthTone(freq,dur,'triangle',vol))}
+function tone(freq,dur,type,vol){if(type==='sine'){synthTone(freq,dur,type,vol)}else{pianoTone(freq,dur,vol)}}
+document.addEventListener('pointerdown',()=>{PIANO_ANCHORS.forEach(a=>pianoBuffer(a[1]).catch(()=>{}))},{once:true});
+/* 钢琴键盘 C4-C6 */
+(function(){const svg=document.getElementById('piano'),NS='http://www.w3.org/2000/svg';
+const whites=['C','D','E','F','G','A','B'],semi={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+const blacks={C:'C♯/D♭',D:'D♯/E♭',F:'F♯/G♭',G:'G♯/A♭',A:'A♯/B♭'};
+const W=50,total=15;let idx=0;const blackLayer=[];
+for(let oct=4;oct<=5;oct++)for(const n of whites){drawWhite(n,oct,idx++)}
+drawWhite('C',6,idx);blackLayer.forEach(b=>svg.appendChild(b));
+function freq(semitonesFromA4){return 440*Math.pow(2,semitonesFromA4/12)}
+function drawWhite(n,oct,i){const x=5+i*W;const r=document.createElementNS(NS,'rect');
+r.setAttribute('x',x);r.setAttribute('y',10);r.setAttribute('width',W-2);r.setAttribute('height',180);
+r.setAttribute('fill','#fff');r.setAttribute('stroke','#9db3ba');r.setAttribute('rx',4);r.setAttribute('class','key');
+const st=(oct-4)*12+semi[n]-9;const f=freq(st);
+r.addEventListener('click',()=>{tone(f,1.4);show(n+oct,f)});
+svg.appendChild(r);
+const t=document.createElementNS(NS,'text');t.setAttribute('x',x+W/2-1);t.setAttribute('y',180);t.setAttribute('text-anchor','middle');t.setAttribute('font-size','14');t.textContent=n+oct;svg.appendChild(t);
+if(blacks[n]&&!(n==='B')){const bx=x+W-16;const b=document.createElementNS(NS,'rect');
+b.setAttribute('x',bx);b.setAttribute('y',10);b.setAttribute('width',30);b.setAttribute('height',112);
+b.setAttribute('fill','#17242c');b.setAttribute('rx',3);b.setAttribute('class','key');
+const bf=freq(st+1);b.addEventListener('click',e=>{e.stopPropagation();tone(bf,1.4);show(blacks[n]+oct,bf)});
+blackLayer.push(b)}}
+function show(name,f){document.getElementById('noteName').textContent=name+'，频率约 '+f.toFixed(1)+' Hz'}})();
+/* 谱例音阶 */
+(function(){const g=document.getElementById('scaleNotes'),NS='http://www.w3.org/2000/svg';
+const names=['C4','D4','E4','F4','G4','A4','B4','C5'];const ys=[150,140,130,120,110,100,90,80];
+names.forEach((n,i)=>{const x=150+i*78,y=ys[i];
+if(i===0){const l=document.createElementNS(NS,'line');l.setAttribute('x1',x-22);l.setAttribute('x2',x+22);l.setAttribute('y1',150);l.setAttribute('y2',150);l.setAttribute('stroke','#333');l.setAttribute('stroke-width','1.4');g.appendChild(l)}
+const e=document.createElementNS(NS,'ellipse');e.setAttribute('cx',x);e.setAttribute('cy',y);e.setAttribute('rx',13);e.setAttribute('ry',9);
+e.setAttribute('fill','#17242c');e.setAttribute('transform','rotate(-15 '+x+' '+y+')');g.appendChild(e);const s=document.createElementNS(NS,'line');s.setAttribute('x1',x+12);s.setAttribute('x2',x+12);s.setAttribute('y1',y-2);s.setAttribute('y2',y-52);s.setAttribute('stroke','#17242c');s.setAttribute('stroke-width','2');g.appendChild(s);
+const t=document.createElementNS(NS,'text');t.setAttribute('x',x);t.setAttribute('y',175);t.setAttribute('text-anchor','middle');t.setAttribute('font-size','15');t.textContent=n;g.appendChild(t)})})();
+/* 节拍器 */
+(function(){const meter=document.getElementById('meter'),bpm=document.getElementById('bpm'),bv=document.getElementById('bpmVal'),
+btn=document.getElementById('metroBtn'),dots=document.getElementById('dots');let timer=null,beat=0;
+function accents(n){if(n===4)return[2,0,1,0];if(n===6)return[2,0,0,1,0,0];return[2].concat(Array(n-1).fill(0))}
+function renderDots(){const n=+meter.value;dots.innerHTML='';accents(n).forEach(a=>{const d=document.createElement('div');d.className='dot'+(a===2?' accent':'');dots.appendChild(d)})}
+function tick(){const n=+meter.value,acc=accents(n),a=acc[beat%n];
+[...dots.children].forEach((d,i)=>d.classList.toggle('on',i===beat%n));
+tone(a===2?1568:a===1?1175:880,.12,'sine',a? .3:.18);beat++}
+function stop(){clearInterval(timer);timer=null;btn.textContent='▶ 开始';[...dots.children].forEach(d=>d.classList.remove('on'))}
+btn.addEventListener('click',()=>{if(timer){stop();return}ac();beat=0;tick();timer=setInterval(tick,60000/+bpm.value);btn.textContent='■ 停止'});
+bpm.addEventListener('input',()=>{bv.textContent='♩='+bpm.value;if(timer){clearInterval(timer);timer=setInterval(tick,60000/+bpm.value)}});
+meter.addEventListener('change',()=>{beat=0;renderDots()});renderDots()})();
+/* 第四至九章互动 */
+function mf(m){return 440*Math.pow(2,(m-69)/12)}
+function playSeq(midis,step,dur){midis.forEach((m,i)=>setTimeout(()=>tone(mf(m),dur||.9),i*(step||420)))}
+function playChord(midis,dur){midis.forEach(m=>tone(mf(m),dur||1.6,'triangle',.2))}
+/* 谱例绘制：data-notes 以空格分音组、+ 叠和弦，如 C4+E4+G4 */
+(function(){const NS='http://www.w3.org/2000/svg',li={C:0,D:1,E:2,F:3,G:4,A:5,B:6};
+document.querySelectorAll('svg.staff').forEach(svg=>{
+const groups=svg.dataset.notes.trim().split(/\s+/);
+for(let i=0;i<5;i++){const l=document.createElementNS(NS,'line');l.setAttribute('x1',20);l.setAttribute('x2',740);
+l.setAttribute('y1',50+i*20);l.setAttribute('y2',50+i*20);l.setAttribute('stroke','#333');l.setAttribute('stroke-width','1.4');svg.appendChild(l)}
+const bar=document.createElementNS(NS,'line');bar.setAttribute('x1',740);bar.setAttribute('x2',740);bar.setAttribute('y1',50);bar.setAttribute('y2',130);
+bar.setAttribute('stroke','#333');bar.setAttribute('stroke-width','1.4');svg.appendChild(bar);
+const clef=document.createElementNS(NS,'text');clef.setAttribute('x',28);clef.setAttribute('y',132);clef.setAttribute('font-size','72');clef.setAttribute('font-family','BravuraMusic');clef.textContent='𝄞';svg.appendChild(clef);
+groups.forEach((grp,gi)=>{const x=groups.length>1?150+gi*(545/(groups.length-1)):400;
+grp.split('+').forEach(spec=>{const m=spec.match(/^([A-G])(#|b)?(\d)$/);if(!m)return;
+const d=+m[3]*7+li[m[1]],y=130-(d-30)*10;
+for(let ly=150;ly<=y;ly+=20)ledger(x,ly);
+for(let ly=30;ly>=y;ly-=20)ledger(x,ly);
+if(m[2]){const a=document.createElementNS(NS,'text');a.setAttribute('x',x-30);a.setAttribute('y',y+6);
+a.setAttribute('font-size','22');a.setAttribute('font-family','BravuraMusic');a.textContent=m[2]==='#'?'♯':'♭';svg.appendChild(a)}
+const e=document.createElementNS(NS,'ellipse');e.setAttribute('cx',x);e.setAttribute('cy',y);e.setAttribute('rx',13);e.setAttribute('ry',9);
+e.setAttribute('fill','#17242c');e.setAttribute('transform','rotate(-15 '+x+' '+y+')');svg.appendChild(e);const st=document.createElementNS(NS,'line');st.setAttribute('x1',x+12);st.setAttribute('x2',x+12);st.setAttribute('y1',y-2);st.setAttribute('y2',y-52);st.setAttribute('stroke','#17242c');st.setAttribute('stroke-width','2');svg.appendChild(st)});
+const t=document.createElementNS(NS,'text');t.setAttribute('x',x);t.setAttribute('y',182);t.setAttribute('text-anchor','middle');
+t.setAttribute('font-size','14');t.textContent=grp.replace(/#/g,'♯').replace(/b(?=\d)/g,'♭');svg.appendChild(t)});
+function ledger(x,y){const l=document.createElementNS(NS,'line');l.setAttribute('x1',x-22);l.setAttribute('x2',x+22);
+l.setAttribute('y1',y);l.setAttribute('y2',y);l.setAttribute('stroke','#333');l.setAttribute('stroke-width','1.4');svg.appendChild(l)}})})();
+/* 第四章 音律对比 */
+document.querySelectorAll('[data-temper]').forEach(b=>b.addEventListener('click',()=>{
+const base=261.63,k=b.dataset.temper;let ratio,msg;
+if(k==='pure3'){ratio=5/4;msg='纯律大三度：频率比 5∶4，386 音分，安静纯净。'}
+else if(k==='equal3'){ratio=Math.pow(2,4/12);msg='平均律大三度：400 音分，比纯律宽约 14 音分，细听有轻微晃动。'}
+else if(k==='pure5'){ratio=3/2;msg='纯律纯五度：频率比 3∶2，702 音分。'}
+else{ratio=Math.pow(2,7/12);msg='平均律纯五度：700 音分，只窄约 2 音分，与纯律几乎无差别。'}
+tone(base,2.2,'sine',.22);tone(base*ratio,2.2,'sine',.22);
+document.getElementById('temperMsg').textContent=msg}));
+/* 第五章 稳定与解决 */
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{
+const k=b.dataset.mode;
+if(k==='scale')playSeq([60,62,64,65,67,69,71,72]);
+else if(k==='resolve')playSeq([71,72,65,64],650,1.1);
+else if(k==='unfinished')playSeq([60,64,67,71],480,1.2);
+else playSeq([60,64,67,71,72],480,1.2)}));
+/* 第六章 五声调式 */
+(function(){const modes={C:[60,62,64,67,69,72],D:[62,64,67,69,72,74],E:[64,67,69,72,74,76],G:[67,69,72,74,76,79],A:[69,72,74,76,79,81]};
+const names={C:'C 宫调式：明亮稳定',D:'D 商调式：开阔叙事',E:'E 角调式：柔和',G:'G 徵调式：昂扬',A:'A 羽调式：柔婉'};
+document.querySelectorAll('[data-penta]').forEach(b=>b.addEventListener('click',()=>{
+playSeq(modes[b.dataset.penta],430,1);
+document.getElementById('pentaMsg').textContent=names[b.dataset.penta]+'——同一组音，只换主音。'}))})();
+/* 第七章 音阶对比 */
+document.querySelectorAll('[data-scale7]').forEach(b=>b.addEventListener('click',()=>{
+const k=b.dataset.scale7;
+if(k==='major')playSeq([60,62,64,65,67,69,71,72]);
+else if(k==='natminor')playSeq([69,71,72,74,76,77,79,81]);
+else if(k==='harminor')playSeq([69,71,72,74,76,77,80,81]);
+else playSeq([69,71,72,74,76,78,80,81,79,77,76,74,72,71,69],360)}));
+/* 第九章 和弦试听 */
+document.querySelectorAll('[data-chord]').forEach(b=>b.addEventListener('click',()=>{
+const k=b.dataset.chord;
+if(k==='maj')playChord([60,64,67]);
+else if(k==='min')playChord([60,63,67]);
+else if(k==='aug')playChord([60,64,68]);
+else if(k==='dim')playChord([60,63,66]);
+else{playChord([55,59,62,65],1.4);setTimeout(()=>playChord([60,64,67],1.8),1500)}}));
+/* 听辨自测通用 */
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+(function(){const pool=[['小二度',1],['大二度',2],['小三度',3],['大三度',4],['纯四度',5],['三全音（增四度）',6],['纯五度',7],['小六度',8],['大六度',9],['小七度',10],['大七度',11],['纯八度',12]];
+let ans=null,score=0,total=0;const opts=document.getElementById('intOpts'),msg=document.getElementById('intMsg'),sc=document.getElementById('intScore');
+document.getElementById('intPlay').addEventListener('click',()=>{
+ans=pool[Math.floor(Math.random()*pool.length)];
+tone(mf(60),1);setTimeout(()=>tone(mf(60+ans[1]),1),650);
+setTimeout(()=>{tone(mf(60),1.4);tone(mf(60+ans[1]),1.4)},1400);
+const choices=shuffle([ans].concat(shuffle(pool.filter(p=>p!==ans)).slice(0,3)));
+opts.innerHTML='';msg.textContent='听好了，选一个：';
+choices.forEach(c=>{const btn=document.createElement('button');btn.className='ghost';btn.textContent=c[0];
+btn.addEventListener('click',()=>{if(!ans)return;total++;
+if(c===ans){score++;msg.textContent='对了，是'+ans[0]+'（'+ans[1]+' 个半音）。'}
+else msg.textContent='不对，正确答案是'+ans[0]+'（'+ans[1]+' 个半音）。再点播放练下一题。';
+sc.textContent='得分 '+score+' / '+total;ans=null});opts.appendChild(btn)})})})();
+(function(){const pool=[['大三和弦',[60,64,67]],['小三和弦',[60,63,67]],['增三和弦',[60,64,68]],['减三和弦',[60,63,66]]];
+let ans=null,score=0,total=0;const opts=document.getElementById('chordOpts'),msg=document.getElementById('chordMsg'),sc=document.getElementById('chordScore');
+document.getElementById('chordPlay').addEventListener('click',()=>{
+ans=pool[Math.floor(Math.random()*pool.length)];
+playSeq(ans[1],380,.8);setTimeout(()=>playChord(ans[1],1.6),1300);
+opts.innerHTML='';msg.textContent='听好了，选一个：';
+shuffle(pool.slice()).forEach(c=>{const btn=document.createElement('button');btn.className='ghost';btn.textContent=c[0];
+btn.addEventListener('click',()=>{if(!ans)return;total++;
+if(c===ans){score++;msg.textContent='对了，是'+ans[0]+'。'}
+else msg.textContent='不对，正确答案是'+ans[0]+'。再点播放练下一题。';
+sc.textContent='得分 '+score+' / '+total;ans=null});opts.appendChild(btn)})})})();
+/* 第十至十五章及附录互动（复用 tone/mf/playSeq/playChord 接口） */
+function playTimed(events){events.forEach(e=>setTimeout(()=>tone(mf(e[0]),e[2]||.9,'triangle',e[3]||.25),e[1]))}
+document.querySelectorAll('[data-dyn]').forEach(b=>b.addEventListener('click',()=>{
+const mel=[60,64,67,72,67,64,60],k=b.dataset.dyn,msg=document.getElementById('dynMsg');
+if(k==='slow'){playTimed(mel.map((m,i)=>[m,i*850,1.5,.13]));msg.textContent='慢板弱奏：线条舒展，像沉思。'}
+else if(k==='fast'){playTimed(mel.map((m,i)=>[m,i*300,.55,.34]));msg.textContent='快板强奏：同一串音，立刻明朗急切。'}
+else if(k==='cresc'){playTimed(mel.map((m,i)=>[m,i*480,1,.08+i*.055]));msg.textContent='渐强：力度随上行积累，高点最强。'}
+else if(k==='decresc'){playTimed(mel.map((m,i)=>[m,i*480,1,.42-i*.055]));msg.textContent='渐弱：从强处一路收回安静。'}
+else{playTimed([[60,0,1,.14],[64,480,1,.14],[67,960,.7,.5],[72,1500,1.6,.12],[67,2100,1,.11],[64,2580,1,.1],[60,3060,1.8,.09]]);
+msg.textContent='突强 sfz：第三音突然强调，随后立即回到弱奏。'}}));
+document.querySelectorAll('[data-mod]').forEach(b=>b.addEventListener('click',()=>{
+const k=b.dataset.mod,msg=document.getElementById('modMsg');
+if(k==='pivot'){playSeq([60,64,67,64,62,66,67,71,67],430,1);
+setTimeout(()=>playChord([55,59,62,67],1.8),3950);
+msg.textContent='C 大调出发，F♯ 出现后归宿变成 G——已转入属调。'}
+else if(k==='direct'){playSeq([60,64,67,72],420,1);
+setTimeout(()=>playSeq([62,66,69,74],420,1.1),1900);
+msg.textContent='无过渡整段升高大二度：C 大调直接换成 D 大调。'}
+else if(k==='alternate'){playSeq([60,64,67,64,69,72,76,72,69],440,1.1);
+msg.textContent='同一组音，前半落 C（大调），后半落 A（a 小调）：关系大小调交替。'}
+else{playSeq([60,62,64,67,69,64,69,67,64,62,69],440,1.1);
+msg.textContent='五声音列不变，落音在 C 宫与 A 羽之间交替。'}}));
+document.querySelectorAll('[data-chroma]').forEach(b=>b.addEventListener('click',()=>{
+const k=b.dataset.chroma,msg=document.getElementById('chromaMsg');
+if(k==='up'){playSeq([60,61,62,63,64,65,66,67,68,69,70,71,72],300,.8);msg.textContent='半音阶上行：十二个半音依次排满八度。'}
+else if(k==='down'){playSeq([72,71,70,69,68,67,66,65,64,63,62,61,60],300,.8);msg.textContent='半音阶下行：同一串音，谱面改用降号拼写。'}
+else if(k==='passing'){playSeq([60,61,62,63,64],460,1);msg.textContent='半音经过音把 C–D–E 的级进填满，线条更黏连。'}
+else if(k==='neapolitan'){playChord([58,62,65],1.5);
+setTimeout(()=>playChord([52,56,59],1.5),1600);
+setTimeout(()=>playChord([57,60,64],2),3200);
+msg.textContent='a 小调：♭II（B♭ 大三和弦）→ V（E 大三和弦）→ i（a 小三和弦）。'}
+else{playSeq([60,64,67,70,72,70,67,64,60],440,1);msg.textContent='♭VII（B♭）进入 C 大调，色彩立刻转柔和。'}}));
+document.querySelectorAll('[data-transpose]').forEach(b=>b.addEventListener('click',()=>{
+const off=+b.dataset.transpose,names={'0':'原调 C 大调','2':'升高大二度，D 大调','-3':'降低小三度，A 大调','7':'升高纯五度，G 大调'};
+playSeq([60,62,64,67,69,67,64,60].map(m=>m+off),420,1);
+document.getElementById('transposeMsg').textContent=names[String(off)]+'：每个音移动同一音程，结构不变。'}));
+document.querySelectorAll('[data-orn]').forEach(b=>b.addEventListener('click',()=>{
+const k=b.dataset.orn,msg=document.getElementById('ornMsg');
+if(k==='appoggiatura'){playTimed([[74,0,.85,.26],[76,620,1.4,.26]]);msg.textContent='长倚音 D 占去主音 E 约一半时值，奏在拍子上。'}
+else if(k==='acciaccatura'){playTimed([[74,0,.25,.22],[76,150,1.6,.27]]);msg.textContent='短倚音 D 快速掠过，E 几乎占满时值。'}
+else if(k==='mordent'){playSeq([76,77,76],190,.7);setTimeout(()=>tone(mf(76),1.4),620);msg.textContent='顺波音：E–F–E 快速往返后停在主音。'}
+else if(k==='turn'){playSeq([77,76,74,76],300,1);msg.textContent='回音：F–E–D–E 环绕主音一周。'}
+else if(k==='trill'){const ev=[];for(let i=0;i<12;i++)ev.push([i%2?77:76,i*150,.4,.24]);
+ev.push([74,1850,.5,.24],[76,2050,1.6,.27]);playTimed(ev);
+msg.textContent='颤音：E 与上邻音 F 快速交替，最后 D–E 收束。'}
+else{playSeq([60,64,67,72],170,1.4);msg.textContent='琶音：C 和弦各音自下而上依次奏出。'}}));
+document.querySelectorAll('[data-melody]').forEach(b=>b.addEventListener('click',()=>{
+const k=b.dataset.melody,msg=document.getElementById('melodyMsg');
+if(k==='motif'){playSeq([60,64,67],480,1.1);msg.textContent='动机：三个音加一个上行轮廓，是发展的种子。'}
+else if(k==='sequence'){playSeq([60,64,67,62,65,69,64,67,71,72],380,1);msg.textContent='模进：同一动机逐级上移，推动旋律前进。'}
+else if(k==='qa'){playSeq([60,64,67,69,67,64,62,67],430,1);
+setTimeout(()=>playSeq([64,67,69,67,64,62,60],430,1.2),3600);
+msg.textContent='前句停在属音 G（问句未完），后句回到主音 C（答句完成）。'}
+else{playTimed([[60,0,1,.16],[64,450,1,.2],[67,900,1,.25],[69,1350,1.4,.34],[67,1950,1.1,.24],[64,2450,1.1,.18],[62,2950,1.1,.14],[60,3450,2,.12]]);
+msg.textContent='上行积累、高点 A 最强、随后回落：线条与力度的高潮重合。'}}));
+document.querySelectorAll('[data-appendix]').forEach(b=>b.addEventListener('click',()=>{
+const off=b.dataset.appendix==='g'?7:0;
+playSeq([60,62,64,67,69,67,64,62,60].map(m=>m+off),440,1.1);
+document.getElementById('appendixMsg').textContent=off?'1=G：数字与工尺字不变，实际音高整体移高纯五度。':'1=C：1 2 3 5 6 5 3 2 1，即上、尺、工、六、五、六、工、尺、上。'}));
+/* 综合应用互动（复用 playChord/playSeq/playTimed 接口，钢琴采样不变） */
+(function(){function chordSeq(list){list.forEach((c,i)=>setTimeout(()=>playChord(c[0],c[1]||1.6),i*1500))}
+const melBeats=[[60,0],[64,1],[67,2],[64,3],[65,4],[69,5],[67,6],[65,7],[64,8],[67,9],[69,10],[67,11],[71,12],[62,13],[67,14],[60,16],[64,17],[67,18],[64,19],[69,20],[67,21],[65,22],[64,23],[62,24],[65,25],[71,26],[62,27],[72,28]];
+function playMelody(withHarmony){playTimed(melBeats.map(e=>[e[0],e[1]*460,e[1]===28?2.2:.85,.27]));
+if(withHarmony){[[[48,55,60,64],0,1.9],[[53,57,60],4,1.9],[[48,55,60,64],8,1.9],[[55,59,62],12,1.9],[[48,55,60,64],16,1.9],[[53,57,60],20,1.9],[[50,53,57],24,1.0],[[55,59,62],26,1.0],[[48,55,60,64],28,2.2]].forEach(c=>setTimeout(()=>playChord(c[0],c[2]),c[1]*460))}}
+document.querySelectorAll('[data-applied]').forEach(b=>b.addEventListener('click',()=>{
+const k=b.dataset.applied;
+if(k==='authentic'){chordSeq([[[53,57,60,65]],[[55,59,62,65]],[[48,60,64,67],2.2]]);
+document.getElementById('cadenceMsg').textContent='IV → V7 → I：导音 B 上行到 C、七音 F 下行到 E，完全正格终止，说完了。'}
+else if(k==='half'){chordSeq([[[48,60,64,67]],[[53,57,60,65]],[[55,59,62,67],2.2]]);
+document.getElementById('cadenceMsg').textContent='I → IV → V：停在属和弦上，半终止——问句未完，等下句回答。'}
+else if(k==='plagal'){chordSeq([[[53,57,60,65]],[[48,60,64,67],2.2]]);
+document.getElementById('cadenceMsg').textContent='IV → I：变格终止，柔和收束，圣咏的「阿门」就是它。'}
+else if(k==='deceptive'){chordSeq([[[55,59,62,65]],[[57,60,64],2.2]]);
+document.getElementById('cadenceMsg').textContent='V7 → vi：阻碍终止，期待的主和弦没来，落到 vi，乐段被延长。'}
+else if(k==='cad64'){chordSeq([[[55,60,64]],[[55,59,62,65]],[[48,60,64,67],2.2]]);
+document.getElementById('cadenceMsg').textContent='K46 → V7 → I：低音 G 不动，上方 C→B、E→D 先解决，再 V7 → I，结尾被拉长加重。'}
+else if(k==='keyMajor'){playSeq([60,64,67,69,67,64,62,60],440,1.1);
+document.getElementById('keyMsg').textContent='旋律甲落音 C、无临时变音——C 大调。再听旋律乙对比。'}
+else if(k==='keyMinor'){playSeq([69,72,76,74,72,71,68,69],440,1.1);
+document.getElementById('keyMsg').textContent='旋律乙落音 A，且出现 G♯（升高导音）——a 和声小调。同一调号，靠落音与临时变音区分。'}
+else if(k==='dictation'){playSeq([67,64,65,67,69,67,64,62,60],500,1);
+document.getElementById('dictMsg').textContent='听好了：先唱出来，再写音名，最后展开答案核对。可重复点播放听第二、第三遍。'}
+else if(k==='rhythm'){playTimed([[64,0,.7,.28],[64,460,.35,.28],[64,690,.35,.28],[64,920,.7,.28],[64,1380,.9,.28]]);
+document.getElementById('dictMsg').textContent='节奏听好了：先拍出来数拍子，再写时值，最后展开答案核对。'}
+else if(k==='melodyOnly'){playMelody(false);
+document.getElementById('harmMsg').textContent='只听旋律：注意第 4 小节停在 G（问句），第 8 小节落 C 延长（答句）。'}
+else if(k==='melodyHarmony'){playMelody(true);
+document.getElementById('harmMsg').textContent='旋律＋配和声：I–IV–I–V（半终止）／ I–IV–ii–V–I（完全终止），低音走根音、功能顺序 T–S–D–T。'}
+}))})();
+
+</script></body></html>

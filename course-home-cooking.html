@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="化山湖家常菜200道：按冰箱现有食材多选筛选，匹配度排序或只用现有食材模式；按做法与地方菜系双分类筛选，每道含菜系、营养提示、难度、时长、食材、备菜顺序、佐料、制作过程与成品描述。">
+<title>家常菜200道 · 化山湖</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#20241f;--muted:#687064;--line:#e5e7df;--accent:#b84a2b;--accent2:#2f6f5e;--soft:#f7f5ef;--gold:#c98a2d}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;line-height:1.65}
+a{color:var(--accent2)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px 64px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);font-size:15px}
+.brand{font-weight:700;letter-spacing:.08em;color:var(--ink);text-decoration:none}
+.back{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink);background:#fff}
+.back:hover{border-color:var(--accent2);color:var(--accent2)}
+.hero{padding:42px 0 24px;max-width:820px}
+.kicker{color:var(--accent);font-weight:700;letter-spacing:.18em;font-size:13px;margin:0 0 10px}
+h1{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:clamp(34px,6vw,58px);line-height:1.15;margin:0 0 14px;font-weight:700}
+.lede{font-size:17px;color:#454b42;margin:0}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.stat{border:1px solid var(--line);border-radius:12px;padding:8px 14px;background:var(--soft);font-size:14px}
+.stat b{color:var(--accent)}
+.panel{border:1px solid var(--line);border-radius:20px;padding:22px;background:#fff;box-shadow:0 10px 34px rgba(40,45,35,.06);margin:18px 0 22px}
+.panel h2{margin:0 0 6px;font-size:22px}
+.panel .hint{color:var(--muted);margin:0 0 16px;font-size:14px}
+.fridge-row{display:flex;gap:10px;flex-wrap:wrap}
+.input-wrap{position:relative;flex:1 1 280px}
+input[type="search"],input[type="text"]{width:100%;min-height:50px;border:1.5px solid #cfd4c7;border-radius:14px;padding:12px 16px;font-size:16px;background:#fff;color:var(--ink);outline:none}
+input:focus{border-color:var(--accent2);box-shadow:0 0 0 3px rgba(47,111,94,.15)}
+.suggest{position:absolute;left:0;right:0;top:calc(100% + 6px);background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 16px 40px rgba(0,0,0,.12);z-index:30;overflow:hidden;display:none}
+.suggest.open{display:block}
+.suggest button{display:flex;justify-content:space-between;width:100%;min-height:46px;align-items:center;border:0;background:#fff;padding:10px 14px;font-size:15px;cursor:pointer;text-align:left}
+.suggest button:hover,.suggest button.active{background:var(--soft)}
+.suggest small{color:var(--muted)}
+.btn{min-height:50px;border-radius:14px;border:1px solid var(--accent);background:var(--accent);color:#fff;padding:10px 20px;font-size:16px;cursor:pointer;font-weight:600}
+.btn.secondary{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn:hover{filter:brightness(1.05)}
+.selected{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px;min-height:8px}
+.sel-chip{display:inline-flex;align-items:center;gap:8px;background:#eaf3ef;color:#17483b;border:1px solid #bcd8cd;border-radius:999px;padding:7px 8px 7px 14px;font-weight:600}
+.sel-chip button{width:28px;height:28px;border-radius:50%;border:0;background:#fff;color:#17483b;cursor:pointer;font-size:16px;line-height:1}
+.empty-sel{color:var(--muted);font-size:14px}
+.preset-label{font-size:14px;color:var(--muted);margin:18px 0 8px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-size:14px;cursor:pointer;color:var(--ink)}
+.chip:hover{border-color:var(--accent2)}
+.chip.on{background:var(--accent2);border-color:var(--accent2);color:#fff;font-weight:600}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.control-box{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--soft)}
+.control-box h3{margin:0 0 10px;font-size:15px}
+.segment{display:flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px}
+.segment button{flex:1;min-height:44px;border:0;border-radius:999px;background:transparent;font-size:15px;cursor:pointer;color:var(--muted);padding:8px 6px}
+.segment button.on{background:var(--accent);color:#fff;font-weight:700}
+.control-note{font-size:13px;color:var(--muted);margin:10px 2px 0}
+.cat-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 8px}
+.cat-btn{min-height:44px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font-size:15px;cursor:pointer}
+.cat-btn.on{background:var(--ink);color:#fff;border-color:var(--ink);font-weight:700}
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:14px 0 18px}
+.result-count{font-weight:700}
+.result-count span{color:var(--accent)}
+.name-search{flex:0 1 300px}
+select{min-height:46px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:8px 12px;font-size:15px;color:var(--ink)}
+.grid{display:flex;gap:20px;align-items:flex-start}
+.grid .col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:20px}
+.card{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.card:hover{box-shadow:0 14px 36px rgba(40,45,35,.10)}
+.card-art{display:block;width:100%;height:168px}
+.facts{display:flex;flex-wrap:wrap;gap:6px}
+.fact{font-size:12.5px;border-radius:999px;padding:4px 10px;background:var(--soft);border:1px solid var(--line);color:#454b42}
+.fact b{color:var(--accent)}
+.fact.nutri{background:#eef5ee;border-color:#cfe0cf;color:#2c4a2c}
+.fact.warn{background:#fdf3ec;border-color:#f0d3bc;color:#8a4a22}
+.diff-dots{letter-spacing:2px;color:var(--gold)}
+.card-body{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.card h3{margin:0;font-size:21px;line-height:1.3}
+.meta{color:var(--muted);font-size:13px;white-space:nowrap;padding-top:4px}
+.finish{margin:0;color:#454b42;font-size:14px}
+.match{border-top:1px dashed var(--line);padding-top:12px}
+.match-head{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:6px}
+.match-head b{color:var(--accent2);font-size:15px}
+.bar{height:8px;background:#eef0e9;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--accent2));border-radius:99px;transition:width .3s}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{font-size:12px;border-radius:999px;padding:3px 9px;border:1px solid var(--line);color:var(--muted)}
+.tag.have{background:#eaf3ef;border-color:#bcd8cd;color:#17483b;font-weight:600}
+.tag.miss{background:#fdf0ec;border-color:#f0c9bc;color:#8a3a22}
+.card-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
+.toggle{min-height:44px;flex:1;border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:12px;cursor:pointer;font-size:15px;font-weight:600;padding:9px 12px}
+.video-links{display:flex;gap:8px;flex-wrap:wrap;width:100%}
+.video-links a{flex:1;text-align:center;min-height:42px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:12px;text-decoration:none;font-size:13px;padding:7px 6px;color:var(--ink);background:#fff}
+.video-links a:hover{border-color:var(--accent);color:var(--accent)}
+.detail{border-top:1px solid var(--line);padding:16px 18px 20px;background:#fffdf8;display:none}
+.detail.open{display:block}
+.detail h4{margin:16px 0 6px;font-size:15px;color:var(--accent)}
+.detail h4:first-child{margin-top:0}
+.detail p,.detail li{font-size:14px;color:#33382f}
+.detail p{margin:0}
+.detail ol{margin:0;padding-left:22px}
+.detail li{margin:4px 0}
+.source-note{font-size:12px;color:var(--muted);margin-top:12px}
+.no-result{flex:1;text-align:center;border:1px dashed #cfd4c7;border-radius:20px;padding:44px 20px;color:var(--muted)}
+.no-result strong{display:block;color:var(--ink);font-size:19px;margin-bottom:8px}
+.video-section{margin-top:54px;border:1px solid var(--line);border-radius:20px;padding:26px;background:var(--soft)}
+.video-section h2{margin:0 0 8px;font-size:24px}
+.video-section p{color:#454b42;margin:0 0 16px}
+.ref-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ref-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.ref-card h3{margin:0 0 4px;font-size:17px}
+.ref-card .from{font-size:12px;color:var(--muted);margin:0 0 12px}
+.ref-card a{display:inline-flex;align-items:center;min-height:44px;border:1px solid var(--line);border-radius:999px;padding:8px 14px;margin:0 6px 8px 0;text-decoration:none;color:var(--ink);font-size:14px;background:#fff}
+.ref-card a:hover{border-color:var(--accent);color:var(--accent)}
+footer{margin-top:44px;border-top:1px solid var(--line);padding-top:22px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:900px){.grid{gap:16px}}
+@media(max-width:640px){
+.wrap{padding:0 14px 48px}.hero{padding:30px 0 18px}.panel{padding:18px 14px;border-radius:16px}
+.grid{gap:14px}.controls{grid-template-columns:1fr}.ref-grid{grid-template-columns:1fr}
+.fridge-row .btn{flex:1}.name-search{flex:1 1 100%}.toolbar{align-items:stretch}
+.card-art{height:150px}.segment button{font-size:14px}
+}
+</style>
+<link rel="stylesheet" href="assets/css/mobile.css?v=mobiledensity20270101">
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+<a class="brand" href="index.html">化山湖</a>
+<a class="back" href="community.html">← 返回社区·技能</a>
+</header>
+
+<section class="hero">
+<p class="kicker">社区课程 · 烹饪饮食</p>
+<h1>家常菜200道</h1>
+<p class="lede">先看看冰箱里有什么，再决定今天吃什么。把现有食材一个个选进来，页面会按匹配度把最能做的菜排到前面；也可以切到「只用现有食材」，只留下主料全齐、不用再出门买的菜。每道菜都写清食材、备菜顺序、佐料、制作过程和成品的样子，并标了时长、难度与营养提示，照着顺序做，不慌乱。分类有两套：按做法分荤菜小炒、水产、素菜、汤羹、主食；按地方菜系细分为江淮菜、苏州菜、上海本帮、东北菜、西北菜、四川菜（川菜）、湘菜、粤菜等二十余系，每道菜标注所属菜系——家常菜多地都有，归类按代表性源流与流行地域，两套分类可与冰箱食材叠加筛选。</p>
+<div class="stats">
+<span class="stat"><b>200</b> 道真实家常菜</span>
+<span class="stat">荤菜小炒 <b>71</b></span><span class="stat">水产 <b>26</b></span><span class="stat">素菜 <b>30</b></span><span class="stat">汤羹 <b>27</b></span><span class="stat">主食 <b>46</b></span>
+<span class="stat">地方菜系 <b>25</b> 个 · 每系都有菜</span>
+<span class="stat">用量按 <b>2–3人</b> 一餐估算</span>
+<span class="stat">每道标 <b>时长 · 难度 · 营养提示</b></span>
+</div>
+</section>
+
+<section class="panel" aria-labelledby="fridge-title">
+<h2 id="fridge-title">冰箱里有什么？</h2>
+<p class="hint">输入食材名点选添加，或直接点下面的常用食材，可多选。例如选「鸡蛋 + 番茄」，番茄炒鸡蛋会排到最前。油、盐、糖、生抽、醋、料酒、淀粉等常备调料不计入主料，葱姜蒜等辅料缺了一般可省略或替代。</p>
+<div class="fridge-row">
+<div class="input-wrap">
+<input id="fridgeInput" type="search" placeholder="输入冰箱食材，如：鸡蛋、土豆、五花肉…" autocomplete="off" aria-label="输入冰箱食材关键词">
+<div id="suggest" class="suggest" role="listbox" aria-label="食材建议"></div>
+</div>
+<button class="btn" id="addBtn" type="button">加入冰箱</button>
+<button class="btn secondary" id="clearBtn" type="button">清空</button>
+</div>
+<div class="selected" id="selected" aria-live="polite"></div>
+<p class="preset-label">常用冰箱食材（点选多选）</p>
+<div class="chips" id="presetChips"></div>
+
+<div class="controls">
+<div class="control-box">
+<h3>筛选模式</h3>
+<div class="segment" role="group" aria-label="筛选模式">
+<button type="button" id="modeMatch" class="on">匹配度排序</button>
+<button type="button" id="modeStrict">只用现有食材</button>
+</div>
+<p class="control-note" id="modeNote">按已选食材占每道菜主料的比例从高到低排，并标出还缺什么，方便决定要不要补买。</p>
+</div>
+<div class="control-box">
+<h3>分类筛选</h3>
+<p class="preset-label" style="margin-top:0">按做法</p>
+<div class="cat-row" id="catRow"></div>
+<p class="preset-label">按地方菜系</p>
+<div class="cat-row" id="cuisineRow"></div>
+<p class="control-note">做法、菜系与冰箱食材可叠加使用；菜系按代表性源流与流行地域归类。</p>
+</div>
+</div>
+</section>
+
+<div class="toolbar">
+<div class="result-count" id="resultCount" aria-live="polite"></div>
+<input class="name-search" id="nameInput" type="search" placeholder="按菜名搜，如：排骨、豆腐…" aria-label="按菜名搜索">
+<label style="font-size:14px;color:var(--muted)">排序
+<select id="sortSel" aria-label="排序方式">
+<option value="match">匹配度优先</option>
+<option value="time">用时最短</option>
+<option value="easy">难度从易到难</option>
+<option value="default">默认顺序</option>
+</select></label>
+</div>
+
+<main class="grid" id="grid"></main>
+
+<section class="video-section" aria-labelledby="video-title">
+<h2 id="video-title">高赞视频参考</h2>
+<p>下面是抖音与小红书的站内搜索链接，点开后在对应平台里按热度挑选高赞做法视频对照着看。本页不转载、不冒充任何具体视频，也不编造作者与播放量；每张菜卡下方也有「抖音搜做法 / 小红书搜做法」，会直接搜那道菜名。出处以打开后的平台页面为准。</p>
+<div class="ref-grid">
+<div class="ref-card">
+<h3>抖音</h3>
+<p class="from">出处：抖音站内搜索（douyin.com）</p>
+<a target="_blank" rel="noopener" href="https://www.douyin.com/search/%E5%AE%B6%E5%B8%B8%E8%8F%9C%E5%81%9A%E6%B3%95?type=general">搜「家常菜做法」</a>
+<a target="_blank" rel="noopener" href="https://www.douyin.com/search/%E6%96%B0%E6%89%8B%E5%AE%B6%E5%B8%B8%E8%8F%9C?type=general">搜「新手家常菜」</a>
+<a target="_blank" rel="noopener" href="https://www.douyin.com/search/%E5%86%B0%E7%AE%B1%E5%89%A9%E8%8F%9C%E5%81%9A%E8%8F%9C?type=general">搜「冰箱剩菜做菜」</a>
+</div>
+<div class="ref-card">
+<h3>小红书</h3>
+<p class="from">出处：小红书站内搜索（xiaohongshu.com）</p>
+<a target="_blank" rel="noopener" href="https://www.xiaohongshu.com/search_result?keyword=%E5%AE%B6%E5%B8%B8%E8%8F%9C%E5%81%9A%E6%B3%95">搜「家常菜做法」</a>
+<a target="_blank" rel="noopener" href="https://www.xiaohongshu.com/search_result?keyword=%E6%96%B0%E6%89%8B%E5%AE%B6%E5%B8%B8%E8%8F%9C">搜「新手家常菜」</a>
+<a target="_blank" rel="noopener" href="https://www.xiaohongshu.com/search_result?keyword=%E5%86%B0%E7%AE%B1%E5%89%A9%E8%8F%9C%E5%81%9A%E8%8F%9C">搜「冰箱剩菜做菜」</a>
+</div>
+</div>
+</section>
+
+<footer>
+<span>化山湖 · 家常菜200道。食材用量、难度分级与营养提示均为家常估算、非检测值，口味请按自家习惯增减盐糖辣；有特殊饮食需求请遵医嘱。</span>
+<a href="community.html">← 返回社区·技能</a>
+</footer>
+</div>
+
+<script>
+const DISHES = [{"id": 1, "name": "番茄炒鸡蛋", "cat": "荤菜小炒", "cuisine": "江淮菜", "mins": 15, "ing": "番茄2个、鸡蛋3个、小葱1根", "prep": ["鸡蛋加少许盐打散", "番茄去蒂切块", "小葱切葱花"], "seasoning": "盐、糖1小勺、生抽半勺、食用油", "steps": ["热锅凉油下蛋液，大火快速划散成大块盛出", "原锅下番茄中火炒出汁", "加糖、盐、生抽调味", "倒回鸡蛋翻匀，撒葱花出锅"], "finish": "红黄相间，番茄汁裹住嫩蛋，酸甜开胃，下饭", "keys": ["番茄", "鸡蛋"]}, {"id": 2, "name": "青椒肉丝", "cat": "荤菜小炒", "cuisine": "川菜", "mins": 20, "ing": "猪里脊200克、青椒2个、姜1小块", "prep": ["里脊顺纹切丝，加生抽、料酒、淀粉抓匀腌10分钟", "青椒去籽切丝", "姜切丝"], "seasoning": "生抽、料酒、淀粉、盐、糖少许、食用油", "steps": ["热锅下肉丝大火滑散至变色盛出", "下姜丝、青椒丝炒至断生", "倒回肉丝，加盐、糖调味大火翻匀"], "finish": "肉丝滑嫩，青椒脆甜，咸鲜微辣", "keys": ["猪肉", "青椒"]}, {"id": 3, "name": "鱼香肉丝", "cat": "荤菜小炒", "cuisine": "川菜", "mins": 25, "ing": "猪里脊200克、木耳50克、胡萝卜半根、青椒1个、泡椒2个、姜蒜适量", "prep": ["里脊切丝腌制上浆", "木耳泡发切丝，胡萝卜、青椒切丝", "姜蒜泡椒切末", "调鱼香汁：生抽2勺、醋1勺、糖1勺、淀粉水半碗"], "seasoning": "生抽、香醋、白糖、料酒、淀粉、盐、食用油", "steps": ["肉丝滑油盛出", "下泡椒姜蒜炒出红油香", "下三丝炒软", "倒回肉丝，淋鱼香汁大火收汁裹匀"], "finish": "酸甜微辣，肉丝嫩滑，配菜脆爽，汁亮裹匀", "keys": ["猪肉", "木耳", "胡萝卜", "青椒"]}, {"id": 4, "name": "宫保鸡丁", "cat": "荤菜小炒", "cuisine": "川菜", "mins": 25, "ing": "鸡腿肉300克、花生米50克、干辣椒6个、花椒1小勺、葱姜蒜适量", "prep": ["鸡腿去骨切丁，加料酒、生抽、淀粉腌15分钟", "干辣椒剪段去籽", "葱切段，姜蒜切片", "调汁：生抽、醋、糖、淀粉水"], "seasoning": "生抽、香醋、白糖、料酒、淀粉、盐、食用油", "steps": ["冷油下花生米小火炸脆盛出", "下鸡丁大火炒至变色盛出", "下花椒干辣椒炝香，下葱姜蒜", "倒回鸡丁淋汁收浓，拌入花生米"], "finish": "鸡丁嫩、花生脆，糊辣中带酸甜，荔枝口", "keys": ["鸡肉", "花生", "干辣椒"]}, {"id": 5, "name": "回锅肉", "cat": "荤菜小炒", "cuisine": "川菜", "mins": 35, "ing": "五花肉300克、蒜苗3根、青椒1个、姜1块", "prep": ["五花肉整块冷水下锅加姜、料酒煮至筷子能扎透，晾凉切薄片", "蒜苗斜切段，青椒切块"], "seasoning": "郫县豆瓣酱1勺、甜面酱半勺、生抽、糖少许、料酒", "steps": ["少油下肉片中火煸炒出油、边缘微卷", "下豆瓣酱炒出红油", "下青椒、蒜苗白段炒香", "加甜面酱、糖、生抽，蒜苗叶下锅断生出锅"], "finish": "肉片灯盏窝状，肥而不腻，酱香浓郁", "keys": ["五花肉", "蒜苗", "青椒"]}, {"id": 6, "name": "麻婆豆腐", "cat": "荤菜小炒", "cuisine": "川菜", "mins": 20, "ing": "嫩豆腐1盒、牛肉末80克、蒜苗1根、姜蒜适量", "prep": ["豆腐切小块，盐水浸泡10分钟", "牛肉末加料酒抓匀", "姜蒜切末，蒜苗切段"], "seasoning": "郫县豆瓣酱1勺、花椒粉、辣椒粉、生抽、糖、淀粉水、食用油", "steps": ["下牛肉末炒散炒香盛出", "下豆瓣酱、姜蒜炒出红油，加半碗水烧开", "下豆腐小火烧3分钟入味", "加生抽、糖，勾芡两次，撒花椒粉、蒜苗"], "finish": "豆腐嫩滑，麻辣烫香，红油亮泽", "keys": ["豆腐", "牛肉末"]}, {"id": 7, "name": "红烧肉", "cat": "荤菜小炒", "cuisine": "上海本帮", "mins": 70, "ing": "五花肉500克、姜1块、葱2根、冰糖30克", "prep": ["五花肉切3厘米方块，冷水下锅焯去血沫捞出沥干", "姜切片，葱打结"], "seasoning": "冰糖、生抽2勺、老抽1勺、料酒2勺、盐、八角1个、桂皮1小块", "steps": ["少油小火炒冰糖至枣红色，下肉块裹匀糖色", "加姜、八角、桂皮、料酒、生抽、老抽，加热水没过肉", "小火炖50分钟", "大火收汁至浓亮，加盐调味"], "finish": "色泽红亮，肥肉入口即化，瘦肉不柴，甜咸适中", "keys": ["五花肉"]}, {"id": 8, "name": "糖醋排骨", "cat": "荤菜小炒", "cuisine": "苏州菜", "mins": 45, "ing": "猪小排500克、姜1块、白芝麻少许", "prep": ["排骨剁小段，冷水浸泡去血水，焯水捞出", "姜切片", "调糖醋汁：生抽、醋、糖、料酒、清水"], "seasoning": "生抽、香醋、白糖、料酒、老抽少许、盐、白芝麻", "steps": ["少油下排骨煎至表面微黄", "下姜片，倒入糖醋汁和热水没过排骨", "小火炖30分钟", "大火收汁至黏稠裹匀，撒芝麻"], "finish": "酸甜浓亮，肉质酥软脱骨，汁能拉丝", "keys": ["排骨"]}, {"id": 9, "name": "可乐鸡翅", "cat": "荤菜小炒", "cuisine": "上海本帮", "mins": 30, "ing": "鸡翅中10个、可乐1罐、姜1块", "prep": ["鸡翅两面划两刀，冷水下锅焯水捞出", "姜切片"], "seasoning": "可乐、生抽2勺、老抽半勺、料酒、盐少许", "steps": ["少油下鸡翅煎至两面金黄", "下姜片、料酒、生抽、老抽", "倒入可乐没过鸡翅，小火炖15分钟", "大火收汁至浓稠"], "finish": "色泽酱红，肉嫩多汁，甜咸带焦糖香", "keys": ["鸡翅", "可乐"]}, {"id": 10, "name": "土豆炖牛肉", "cat": "荤菜小炒", "cuisine": "西北菜", "mins": 80, "ing": "牛腩500克、土豆2个、胡萝卜1根、洋葱半个、姜1块", "prep": ["牛腩切块焯水", "土豆、胡萝卜滚刀块，洋葱切块，姜切片"], "seasoning": "生抽、老抽、料酒、冰糖、八角、桂皮、盐、食用油", "steps": ["下冰糖炒糖色，下牛腩裹匀", "加姜、八角、桂皮、料酒、生抽、老抽、热水，小火炖50分钟", "下土豆胡萝卜洋葱再炖20分钟", "加盐收汁"], "finish": "牛肉酥烂，土豆绵软吸汁，汤汁浓厚", "keys": ["牛肉", "土豆", "胡萝卜"]}, {"id": 11, "name": "青椒炒肉", "cat": "荤菜小炒", "cuisine": "湘菜", "mins": 20, "ing": "五花肉200克、青椒3个、蒜3瓣", "prep": ["五花肉切薄片", "青椒去籽切块", "蒜切片"], "seasoning": "生抽、老抽少许、盐、糖少许、食用油", "steps": ["干锅下青椒煸至虎皮盛出", "下五花肉煸出油至微焦", "下蒜片炒香，倒回青椒", "加生抽、盐、糖大火翻匀"], "finish": "青椒虎皮香，肉片焦香，咸鲜下饭", "keys": ["五花肉", "青椒"]}, {"id": 12, "name": "蒜苔炒肉", "cat": "荤菜小炒", "cuisine": "湘菜", "mins": 20, "ing": "猪肉150克、蒜苔300克、姜蒜适量", "prep": ["猪肉切丝腌制", "蒜苔摘去老根切段", "姜蒜切末"], "seasoning": "生抽、料酒、淀粉、盐、糖少许、食用油", "steps": ["肉丝滑散盛出", "下姜蒜爆香，下蒜苔大火炒至翠绿断生", "倒回肉丝，加盐、糖、生抽翻匀"], "finish": "蒜苔脆嫩带蒜香，肉丝咸鲜", "keys": ["猪肉", "蒜苔"]}, {"id": 13, "name": "木须肉", "cat": "荤菜小炒", "cuisine": "鲁菜", "mins": 25, "ing": "猪里脊150克、鸡蛋2个、木耳50克、黄瓜半根、胡萝卜半根", "prep": ["里脊切片上浆", "鸡蛋打散", "木耳泡发，黄瓜胡萝卜切片"], "seasoning": "生抽、料酒、淀粉、盐、糖少许、食用油", "steps": ["炒鸡蛋盛出", "肉片滑散盛出", "下胡萝卜、木耳、黄瓜依次炒至断生", "倒回肉和蛋，加生抽、盐、糖翻匀"], "finish": "五色分明，蛋香肉嫩，木耳脆爽", "keys": ["猪肉", "鸡蛋", "木耳", "黄瓜", "胡萝卜"]}, {"id": 14, "name": "京酱肉丝", "cat": "荤菜小炒", "cuisine": "京津冀菜", "mins": 25, "ing": "猪里脊300克、大葱白2根、豆腐皮2张", "prep": ["里脊切丝上浆腌15分钟", "大葱白切细丝铺盘", "豆腐皮切方块"], "seasoning": "甜面酱2勺、白糖1勺、生抽、料酒、淀粉、食用油", "steps": ["肉丝滑油盛出", "下甜面酱、糖小火炒香，加少许水熬浓", "倒回肉丝裹匀酱汁，盛在葱丝上"], "finish": "酱香浓甜，肉丝滑嫩，卷豆腐皮葱丝吃清爽解腻", "keys": ["猪肉", "大葱", "豆腐皮"]}, {"id": 15, "name": "水煮肉片", "cat": "荤菜小炒", "cuisine": "川菜", "mins": 35, "ing": "猪里脊300克、豆芽200克、莴笋半根、干辣椒、花椒适量", "prep": ["里脊切薄片，加盐、料酒、蛋清、淀粉抓匀", "豆芽莴笋洗净", "干辣椒花椒切碎"], "seasoning": "郫县豆瓣酱、火锅底料小块、生抽、盐、糖、淀粉、食用油", "steps": ["豆芽莴笋焯熟铺碗底", "炒豆瓣酱底料加水烧开调味", "下肉片一片片滑入，煮至变色连汤倒入碗中", "表面铺辣椒花椒碎，浇滚烫热油激香"], "finish": "麻辣鲜香，肉片嫩滑，热油激香扑鼻", "keys": ["猪肉", "豆芽", "莴笋"]}, {"id": 16, "name": "辣子鸡", "cat": "荤菜小炒", "cuisine": "重庆菜", "mins": 35, "ing": "鸡腿肉500克、干辣椒一大把、花椒1勺、姜蒜适量、白芝麻少许", "prep": ["鸡腿剁小块，加料酒、生抽、盐、淀粉腌20分钟", "干辣椒剪段"], "seasoning": "生抽、料酒、盐、糖少许、白芝麻、食用油", "steps": ["宽油下鸡块中火炸至金黄酥脆捞出，复炸一次", "留底油下花椒干辣椒姜蒜小火炒香", "倒回鸡块大火翻匀，加糖、盐，撒芝麻"], "finish": "外酥里嫩，干香麻辣，辣椒香而不糊", "keys": ["鸡肉", "干辣椒", "花椒"]}, {"id": 17, "name": "黄焖鸡", "cat": "荤菜小炒", "cuisine": "鲁菜", "mins": 40, "ing": "鸡腿2只、香菇6朵、青椒1个、土豆1个、姜蒜适量", "prep": ["鸡腿剁块焯水", "香菇泡发，土豆青椒切块", "姜蒜切片"], "seasoning": "黄豆酱1勺、生抽、老抽、料酒、冰糖、盐、食用油", "steps": ["下冰糖炒糖色，下鸡块裹匀", "加姜蒜、黄豆酱、生抽、老抽、料酒炒香", "加水和香菇土豆小火焖25分钟", "下青椒收汁加盐"], "finish": "酱香浓郁，鸡肉入味，土豆绵软，汤汁拌饭佳", "keys": ["鸡肉", "香菇", "土豆", "青椒"]}, {"id": 18, "name": "咖喱鸡块", "cat": "荤菜小炒", "cuisine": "粤菜", "mins": 35, "ing": "鸡腿肉400克、土豆2个、胡萝卜1根、洋葱1个、咖喱块3块", "prep": ["鸡肉切块腌制", "土豆胡萝卜滚刀块，洋葱切块"], "seasoning": "咖喱块、料酒、盐、食用油、牛奶半杯可选", "steps": ["下洋葱炒香，下鸡块炒至变色", "下土豆胡萝卜翻炒，加水没过食材炖15分钟", "关小火下咖喱块搅化，再煮5分钟至浓稠"], "finish": "咖喱香浓，土豆绵软，汤汁金黄浓稠", "keys": ["鸡肉", "土豆", "胡萝卜", "洋葱", "咖喱"]}, {"id": 19, "name": "葱爆羊肉", "cat": "荤菜小炒", "cuisine": "京津冀菜", "mins": 20, "ing": "羊肉片300克、大葱2根、姜1块", "prep": ["羊肉片加料酒、生抽、淀粉抓匀", "大葱斜切段，葱白葱叶分开", "姜切丝"], "seasoning": "生抽、料酒、盐、糖少许、白胡椒粉、食用油", "steps": ["热锅宽油下羊肉大火快速滑散至变色盛出", "下姜丝、葱白爆香", "倒回羊肉和葱叶，加生抽、盐、糖、白胡椒大火翻匀即出锅"], "finish": "葱香浓烈，羊肉嫩而不膻，火候足", "keys": ["羊肉", "大葱"]}, {"id": 20, "name": "孜然羊肉", "cat": "荤菜小炒", "cuisine": "西北菜", "mins": 20, "ing": "羊肉300克、洋葱半个、香菜适量", "prep": ["羊肉切薄片腌制", "洋葱切丝，香菜切段"], "seasoning": "孜然粉、辣椒粉、生抽、料酒、盐、淀粉、食用油", "steps": ["羊肉大火滑散盛出", "下洋葱炒香", "倒回羊肉，加孜然、辣椒粉、盐大火翻匀，撒香菜"], "finish": "孜然香突出，羊肉焦香微辣", "keys": ["羊肉", "洋葱"]}, {"id": 21, "name": "黑椒牛柳", "cat": "荤菜小炒", "cuisine": "粤菜", "mins": 25, "ing": "牛里脊300克、洋葱半个、青红椒各半个", "prep": ["牛肉逆纹切条，加生抽、料酒、淀粉、油腌20分钟", "洋葱青红椒切条", "调黑椒汁：生抽、蚝油、黑胡椒碎、糖、淀粉水"], "seasoning": "黑胡椒碎、生抽、蚝油、白糖、淀粉、食用油", "steps": ["牛柳大火滑至变色盛出", "下洋葱青红椒炒香", "倒回牛柳淋黑椒汁大火裹匀"], "finish": "牛肉嫩滑，黑椒辛香，配菜脆甜", "keys": ["牛肉", "洋葱", "青椒"]}, {"id": 22, "name": "蚝油牛肉", "cat": "荤菜小炒", "cuisine": "粤菜", "mins": 20, "ing": "牛肉250克、芥兰200克、姜蒜适量", "prep": ["牛肉逆纹切片上浆", "芥兰切段，梗叶分开", "姜蒜切末"], "seasoning": "蚝油2勺、生抽、料酒、糖、淀粉、食用油", "steps": ["芥兰焯水铺盘", "牛肉大火滑散盛出", "下姜蒜爆香，倒回牛肉加蚝油、生抽、糖翻匀，盖在芥兰上"], "finish": "牛肉鲜嫩，蚝油咸鲜回甜，芥兰清脆", "keys": ["牛肉", "芥兰"]}, {"id": 23, "name": "土豆烧鸡块", "cat": "荤菜小炒", "cuisine": "川菜", "mins": 40, "ing": "鸡腿肉500克、土豆2个、青椒1个、姜蒜适量", "prep": ["鸡块焯水", "土豆切块，青椒切块，姜蒜切片"], "seasoning": "生抽、老抽、料酒、冰糖、八角、盐、食用油", "steps": ["炒糖色下鸡块裹匀，加姜蒜八角料酒生抽老抽炒香", "加水小火炖20分钟", "下土豆再炖15分钟", "下青椒收汁加盐"], "finish": "鸡肉入味，土豆粉糯，酱香浓厚", "keys": ["鸡肉", "土豆", "青椒"]}, {"id": 24, "name": "香菇滑鸡", "cat": "荤菜小炒", "cuisine": "粤菜", "mins": 30, "ing": "鸡腿肉400克、干香菇8朵、姜1块、葱适量", "prep": ["鸡肉切块加生抽、料酒、淀粉、油腌20分钟", "香菇泡发切条，泡菇水留用", "姜切丝"], "seasoning": "生抽、蚝油、料酒、糖、淀粉、食用油", "steps": ["下姜丝爆香，下鸡块炒至变色", "下香菇条，加泡菇水小火焖12分钟", "加蚝油、糖收汁，撒葱花"], "finish": "鸡肉滑嫩，香菇鲜香，汁水丰盈", "keys": ["鸡肉", "香菇"]}, {"id": 25, "name": "梅菜扣肉", "cat": "荤菜小炒", "cuisine": "粤菜", "mins": 90, "ing": "五花肉500克、梅干菜100克、姜1块", "prep": ["梅干菜泡洗干净切碎", "五花肉整块煮至八成熟，皮抹老抽，油炸至虎皮后切片", "调酱汁涂肉片"], "seasoning": "生抽、老抽、白糖、料酒、盐、食用油", "steps": ["肉片皮朝下码入碗中，铺梅干菜压实", "上锅大火蒸60分钟", "倒扣入盘，汤汁勾芡淋回"], "finish": "肉质酥烂，梅菜吸油咸香，肥而不腻", "keys": ["五花肉", "梅干菜"]}, {"id": 26, "name": "粉蒸肉", "cat": "荤菜小炒", "cuisine": "川菜", "mins": 70, "ing": "五花肉400克、蒸肉米粉1包、红薯1个、姜葱适量", "prep": ["五花肉切片，加料酒、生抽、豆瓣酱抓匀腌20分钟", "拌入蒸肉米粉裹匀", "红薯切块铺碗底"], "seasoning": "蒸肉米粉、郫县豆瓣酱、生抽、料酒、食用油", "steps": ["肉片码在红薯上", "上锅大火蒸50分钟至软烂", "撒葱花"], "finish": "米粉软糯吸油，肉片酥烂，五香浓郁", "keys": ["五花肉", "红薯"]}, {"id": 27, "name": "农家小炒肉", "cat": "荤菜小炒", "cuisine": "湘菜", "mins": 20, "ing": "五花肉200克、螺丝椒4个、蒜苗2根、豆豉少许", "prep": ["五花肉切薄片", "螺丝椒切滚刀，蒜苗切段"], "seasoning": "生抽、老抽少许、盐、豆豉、食用油", "steps": ["干锅煸螺丝椒至虎皮盛出", "下五花肉煸出油微焦", "下豆豉蒜苗白炒香，倒回辣椒加生抽盐大火翻匀"], "finish": "辣椒虎皮香辣，肉片焦香，锅气足", "keys": ["五花肉", "青椒", "蒜苗"]}, {"id": 28, "name": "芹菜炒牛肉", "cat": "荤菜小炒", "cuisine": "湘菜", "mins": 20, "ing": "牛肉250克、芹菜300克、姜蒜适量、泡椒2个", "prep": ["牛肉逆纹切丝上浆", "芹菜摘叶切段", "姜蒜泡椒切末"], "seasoning": "生抽、料酒、淀粉、盐、糖少许、食用油", "steps": ["牛肉大火滑散盛出", "下姜蒜泡椒爆香，下芹菜炒至翠绿", "倒回牛肉加盐糖生抽翻匀"], "finish": "芹菜脆香，牛肉嫩滑，微辣开胃", "keys": ["牛肉", "芹菜"]}, {"id": 29, "name": "洋葱炒牛肉", "cat": "荤菜小炒", "cuisine": "西北菜", "mins": 20, "ing": "牛肉250克、洋葱1个、青椒1个", "prep": ["牛肉逆纹切片上浆", "洋葱青椒切块"], "seasoning": "生抽、蚝油、料酒、黑胡椒、淀粉、食用油", "steps": ["牛肉大火滑至变色盛出", "下洋葱青椒炒至微软带甜", "倒回牛肉加蚝油生抽黑胡椒翻匀"], "finish": "洋葱甜软，牛肉鲜嫩，黑椒提香", "keys": ["牛肉", "洋葱", "青椒"]}, {"id": 30, "name": "盐煎肉", "cat": "荤菜小炒", "cuisine": "川菜", "mins": 25, "ing": "五花肉300克、蒜苗3根、豆豉少许、姜1块", "prep": ["五花肉切薄片", "蒜苗斜切段", "姜切片"], "seasoning": "郫县豆瓣酱半勺、甜面酱少许、生抽、糖、豆豉、食用油", "steps": ["少油下肉片中火煸炒出油至微卷", "下姜、豆瓣酱、豆豉炒香", "下蒜苗大火断生，加生抽糖调味"], "finish": "肉片干香，蒜苗清香，咸鲜微辣", "keys": ["五花肉", "蒜苗"]}, {"id": 31, "name": "清蒸鲈鱼", "cat": "水产", "cuisine": "粤菜", "mins": 25, "ing": "鲈鱼1条约600克、姜1块、葱2根、红椒少许", "prep": ["鲈鱼去鳞去内脏洗净，两面划刀，腹内塞姜葱", "葱姜红椒切细丝泡水"], "seasoning": "蒸鱼豉油3勺、料酒、食用油、盐少许", "steps": ["水开后鱼上锅大火蒸8分钟，关火虚蒸2分钟", "倒掉盘中腥水，铺葱姜丝", "淋蒸鱼豉油，浇滚烫热油激香"], "finish": "鱼肉洁白嫩滑，豉油咸鲜，葱香扑鼻", "keys": ["鲈鱼", "葱", "姜"]}, {"id": 32, "name": "红烧鲫鱼", "cat": "水产", "cuisine": "江淮菜", "mins": 30, "ing": "鲫鱼1条、姜蒜适量、葱2根、干辣椒3个", "prep": ["鲫鱼去鳞内脏黑膜，擦干水分，两面划刀抹盐料酒", "姜蒜切片葱切段"], "seasoning": "生抽、老抽、料酒、白糖、盐、食用油", "steps": ["热锅下鱼煎至两面金黄定型", "下姜蒜干辣椒爆香，加料酒生抽老抽糖和热水", "小火烧12分钟，中途淋汁", "大火收汁撒葱段"], "finish": "鱼皮完整焦香，肉质细嫩，酱汁咸鲜", "keys": ["鲫鱼"]}, {"id": 33, "name": "糖醋鱼块", "cat": "水产", "cuisine": "苏州菜", "mins": 30, "ing": "草鱼块500克、姜蒜适量、葱1根", "prep": ["鱼块加盐料酒姜片腌15分钟，裹薄淀粉", "姜蒜切末"], "seasoning": "番茄酱3勺、白糖、香醋、生抽、淀粉、盐、食用油", "steps": ["鱼块下油锅煎炸至金黄酥脆捞出", "下姜蒜爆香，加番茄酱糖醋生抽和水熬成糖醋汁", "下鱼块快速裹匀撒葱花"], "finish": "外酥里嫩，酸甜明亮，汁裹均匀", "keys": ["鱼", "番茄酱"]}, {"id": 34, "name": "酸菜鱼", "cat": "水产", "cuisine": "川菜", "mins": 40, "ing": "草鱼1条、酸菜200克、泡椒6个、姜蒜适量、蛋清1个", "prep": ["鱼肉片薄片加盐料酒蛋清淀粉上浆，鱼骨切段", "酸菜切段挤干，泡椒姜蒜切末"], "seasoning": "盐、白胡椒粉、料酒、淀粉、食用油、花椒干辣椒少许", "steps": ["炒酸菜泡椒姜蒜出香，下鱼骨煎炒加水熬汤15分钟捞出骨渣", "调味后转小火下鱼片滑熟", "连汤盛出，表面撒花椒干辣椒浇热油"], "finish": "酸辣鲜香，鱼片嫩滑，汤色金黄", "keys": ["鱼", "酸菜", "泡椒"]}, {"id": 35, "name": "水煮鱼", "cat": "水产", "cuisine": "重庆菜", "mins": 40, "ing": "草鱼1条、豆芽200克、干辣椒花椒适量、姜蒜适量", "prep": ["鱼片上浆，鱼骨切段", "豆芽洗净", "干辣椒花椒切碎"], "seasoning": "郫县豆瓣酱、火锅底料、生抽、盐、糖、淀粉、食用油", "steps": ["豆芽焯熟铺盆底", "炒豆瓣酱底料姜蒜加水熬汤，下鱼骨煮出味捞出", "下鱼片滑熟连汤入盆，铺辣椒花椒碎浇滚油"], "finish": "麻辣滚烫，鱼片嫩滑，香气冲鼻", "keys": ["鱼", "豆芽", "干辣椒"]}, {"id": 36, "name": "蒜蓉开背虾", "cat": "水产", "cuisine": "粤菜", "mins": 25, "ing": "大虾12只、蒜1头、粉丝1把、葱1根", "prep": ["粉丝温水泡软铺盘", "大虾剪须开背去虾线", "蒜切蓉，一半炸金蒜"], "seasoning": "生抽、蚝油、白糖、盐、食用油、葱花", "steps": ["粉丝上摆虾，铺生蒜蓉金蒜蓉和调味汁", "水开上锅蒸6分钟", "撒葱花浇热油"], "finish": "虾肉弹嫩，蒜香浓郁，粉丝吸满鲜汁", "keys": ["虾", "蒜", "粉丝"]}, {"id": 37, "name": "油焖大虾", "cat": "水产", "cuisine": "鲁菜", "mins": 20, "ing": "大虾500克、姜1块、葱2根", "prep": ["大虾剪须去虾线，擦干", "姜切片葱切段"], "seasoning": "番茄酱1勺、生抽、白糖、料酒、盐、食用油", "steps": ["宽油下虾煎至两面红亮、虾油析出", "下姜葱料酒生抽糖番茄酱和少许水", "盖盖焖3分钟，大火收汁裹匀"], "finish": "虾壳红亮，虾肉鲜甜，酱汁浓郁", "keys": ["虾"]}, {"id": 38, "name": "白灼虾", "cat": "水产", "cuisine": "粤菜", "mins": 15, "ing": "基围虾500克、姜1块、葱2根", "prep": ["虾剪须洗净", "姜切片葱打结", "调蘸汁：生抽、醋、姜末、糖"], "seasoning": "盐、料酒、生抽、香醋、白糖", "steps": ["水开加姜、葱、料酒、盐", "下虾大火煮至变红弯曲，约2分钟", "捞出过冰水更弹，配蘸汁食用"], "finish": "虾肉清甜弹牙，原汁原味", "keys": ["虾"]}, {"id": 39, "name": "椒盐虾", "cat": "水产", "cuisine": "粤菜", "mins": 25, "ing": "大虾500克、椒盐适量、蒜3瓣、青红椒少许", "prep": ["大虾开背去线，拍薄淀粉", "蒜切蓉，青红椒切丁"], "seasoning": "椒盐、淀粉、盐、食用油", "steps": ["宽油下虾炸至酥脆捞出", "留底油下蒜蓉青红椒炒香", "倒回虾撒椒盐大火翻匀"], "finish": "虾壳酥脆可食，椒盐咸香", "keys": ["虾", "椒盐"]}, {"id": 40, "name": "姜葱炒蟹", "cat": "水产", "cuisine": "粤菜", "mins": 30, "ing": "梭子蟹2只、姜1大块、葱3根、蒜适量", "prep": ["蟹刷洗干净，揭盖去鳃，斩块，断面拍淀粉", "姜切片葱切段"], "seasoning": "料酒、生抽、盐、白糖、淀粉、食用油", "steps": ["宽油下蟹块煎至变红盛出", "下姜蒜葱白爆香", "倒回蟹加料酒生抽糖和少许水焖3分钟，下葱叶收汁"], "finish": "蟹肉鲜甜，姜葱香浓，汁水鲜美", "keys": ["蟹", "姜", "葱"]}, {"id": 41, "name": "蛤蜊蒸蛋", "cat": "水产", "cuisine": "粤菜", "mins": 25, "ing": "蛤蜊300克、鸡蛋3个、葱1根", "prep": ["蛤蜊盐水吐沙后焯至开口捞出", "鸡蛋加1.5倍温水和盐打匀过筛"], "seasoning": "盐、生抽、香油、葱花", "steps": ["蛋液倒入深盘，摆蛤蜊，覆保鲜膜扎孔", "水开中小火蒸10分钟", "淋生抽香油撒葱花"], "finish": "蛋羹嫩滑如布丁，蛤蜊鲜甜", "keys": ["蛤蜊", "鸡蛋"]}, {"id": 42, "name": "辣炒花蛤", "cat": "水产", "cuisine": "鲁菜", "mins": 20, "ing": "花蛤500克、姜蒜适量、干辣椒4个、葱2根", "prep": ["花蛤盐水吐沙2小时，洗净", "姜蒜切末葱切段"], "seasoning": "郫县豆瓣酱半勺、生抽、料酒、白糖、盐、食用油", "steps": ["下姜蒜干辣椒豆瓣酱炒出红油", "下花蛤大火翻炒加料酒，盖盖焖至开口", "加生抽糖盐葱段大火收汁"], "finish": "鲜辣入味，花蛤肉嫩多汁", "keys": ["花蛤"]}, {"id": 43, "name": "红烧带鱼", "cat": "水产", "cuisine": "上海本帮", "mins": 30, "ing": "带鱼500克、姜蒜适量、葱2根、干辣椒3个", "prep": ["带鱼去内脏黑膜切段", "加盐、料酒、姜片腌15分钟", "拍薄淀粉备用"], "seasoning": "生抽、老抽、料酒、白糖、盐、淀粉、食用油", "steps": ["带鱼煎至两面金黄", "下姜蒜干辣椒爆香，加料酒生抽老抽糖热水", "小火烧10分钟大火收汁撒葱段"], "finish": "鱼肉细嫩，酱香浓郁，无腥味", "keys": ["带鱼"]}, {"id": 44, "name": "香煎带鱼", "cat": "水产", "cuisine": "浙江菜", "mins": 25, "ing": "带鱼500克、姜1块、柠檬少许可选", "prep": ["带鱼切段", "加盐、料酒、姜片腌20分钟", "擦干水分，拍薄粉"], "seasoning": "盐、料酒、白胡椒粉、淀粉、食用油", "steps": ["平底锅少油烧热，下带鱼中火煎", "每面煎约4分钟至金黄酥脆", "撒白胡椒粉，挤柠檬汁出锅"], "finish": "外皮酥脆，鱼肉鲜嫩，原香突出", "keys": ["带鱼"]}, {"id": 45, "name": "剁椒鱼头", "cat": "水产", "cuisine": "湘菜", "mins": 35, "ing": "胖头鱼头1个、剁椒100克、姜蒜适量、葱2根", "prep": ["鱼头洗净去黑膜，盐料酒姜片腌20分钟", "姜蒜切末"], "seasoning": "剁椒、生抽、白糖、料酒、食用油、葱花", "steps": ["鱼头摆盘铺剁椒姜蒜", "水开大火蒸12分钟", "倒掉腥水撒葱花浇热油淋生抽"], "finish": "鱼脑嫩滑，剁椒鲜辣，热气腾腾", "keys": ["鱼头", "剁椒"]}, {"id": 46, "name": "清炒土豆丝", "cat": "素菜", "cuisine": "京津冀菜", "mins": 15, "ing": "土豆2个、青椒1个、蒜3瓣", "prep": ["土豆切细丝泡水去淀粉，沥干", "青椒切丝蒜切片"], "seasoning": "盐、香醋少许、食用油", "steps": ["热锅下蒜片爆香", "下土豆丝大火快速翻炒，下青椒丝", "加盐，沿锅边淋醋，炒至断生脆爽出锅"], "finish": "根根分明，脆爽清香", "keys": ["土豆", "青椒"]}, {"id": 47, "name": "酸辣土豆丝", "cat": "素菜", "cuisine": "川菜", "mins": 15, "ing": "土豆2个、干辣椒4个、花椒少许、蒜3瓣", "prep": ["土豆切细丝泡水沥干", "干辣椒剪段蒜切片"], "seasoning": "香醋2勺、盐、白糖少许、食用油", "steps": ["下花椒干辣椒蒜片炝香", "下土豆丝大火翻炒，沿锅边淋醋", "加盐糖炒至脆爽"], "finish": "酸辣脆爽，开胃下饭", "keys": ["土豆", "干辣椒"]}, {"id": 48, "name": "地三鲜", "cat": "素菜", "cuisine": "东北菜", "mins": 30, "ing": "土豆1个、茄子1个、青椒1个、蒜4瓣", "prep": ["土豆茄子切滚刀块，茄子拍淀粉", "青椒切块蒜切末", "调汁生抽糖淀粉水"], "seasoning": "生抽、白糖、盐、淀粉、食用油", "steps": ["土豆炸至金黄，茄子炸至软透，青椒过油", "下蒜末爆香，倒回三样食材", "淋调好的汁大火裹匀出锅"], "finish": "土豆绵、茄子软、青椒脆，咸鲜微甜", "keys": ["土豆", "茄子", "青椒"]}, {"id": 49, "name": "干煸豆角", "cat": "素菜", "cuisine": "川菜", "mins": 25, "ing": "豆角400克、肉末50克、干辣椒6个、花椒少许、蒜适量", "prep": ["豆角摘筋掰段洗净沥干", "干辣椒剪段蒜切片"], "seasoning": "生抽、盐、白糖、食用油、芝麻少许", "steps": ["宽油下豆角中火煸至表皮起皱盛出", "下肉末炒香，下干辣椒花椒蒜片", "倒回豆角加生抽盐糖大火翻匀撒芝麻"], "finish": "豆角干香起皱，麻辣咸香", "keys": ["豆角", "肉末"]}, {"id": 50, "name": "蒜蓉西兰花", "cat": "素菜", "cuisine": "粤菜", "mins": 15, "ing": "西兰花1棵、蒜5瓣、胡萝卜少许", "prep": ["西兰花掰小朵盐水浸泡，胡萝卜切片", "蒜切蓉"], "seasoning": "盐、蚝油少许、食用油、淀粉水少许", "steps": ["西兰花、胡萝卜焯水1分钟捞出", "下蒜蓉爆香，下西兰花加盐、蚝油翻炒", "勾薄芡出锅"], "finish": "翠绿脆嫩，蒜香清爽", "keys": ["西兰花", "蒜"]}, {"id": 51, "name": "清炒小白菜", "cat": "素菜", "cuisine": "江淮菜", "mins": 10, "ing": "小白菜400克、蒜3瓣", "prep": ["小白菜洗净，梗叶分开", "蒜切片"], "seasoning": "盐、食用油、糖少许", "steps": ["下蒜片爆香", "先下菜梗大火炒软，再下菜叶", "加盐、糖快速翻炒断生出锅"], "finish": "清甜脆嫩，汤汁清亮", "keys": ["小白菜"]}, {"id": 52, "name": "蚝油生菜", "cat": "素菜", "cuisine": "粤菜", "mins": 10, "ing": "生菜1棵、蒜4瓣", "prep": ["生菜整叶洗净沥干", "蒜切蓉", "调蚝油汁：蚝油生抽糖淀粉水"], "seasoning": "蚝油、生抽、白糖、淀粉、食用油", "steps": ["生菜焯水10秒捞出摆盘", "下蒜蓉爆香，倒入蚝油汁熬浓", "料汁淋在生菜上即可"], "finish": "生菜脆嫩，蚝油咸鲜，色泽油亮", "keys": ["生菜", "蒜"]}, {"id": 53, "name": "凉拌黄瓜", "cat": "素菜", "cuisine": "东北菜", "mins": 10, "ing": "黄瓜2根、蒜4瓣、香菜适量", "prep": ["黄瓜拍碎切段，加盐腌10分钟倒掉水", "蒜切蓉香菜切段"], "seasoning": "生抽、香醋、白糖、辣椒油、香油、盐", "steps": ["黄瓜加蒜蓉、香菜", "淋生抽、醋、糖、辣椒油、香油拌匀", "冷藏10分钟入味后装盘"], "finish": "脆爽酸辣，清凉开胃", "keys": ["黄瓜", "蒜"]}, {"id": 54, "name": "凉拌木耳", "cat": "素菜", "cuisine": "东北菜", "mins": 15, "ing": "干木耳30克、洋葱半个、香菜适量、蒜4瓣", "prep": ["木耳泡发撕小朵焯水2分钟过凉", "洋葱切丝香菜切段蒜切蓉"], "seasoning": "生抽、香醋、白糖、辣椒油、香油、盐", "steps": ["木耳、洋葱、香菜放入大碗，加蒜蓉", "淋生抽、醋、糖、辣椒油、香油拌匀", "静置10分钟入味后装盘"], "finish": "木耳脆滑，酸辣爽口", "keys": ["木耳", "洋葱"]}, {"id": 55, "name": "醋溜白菜", "cat": "素菜", "cuisine": "京津冀菜", "mins": 15, "ing": "大白菜400克、干辣椒4个、蒜4瓣", "prep": ["白菜帮斜切片，叶撕大片分开", "干辣椒剪段蒜切片"], "seasoning": "香醋2勺、生抽、白糖、盐、淀粉、食用油", "steps": ["下干辣椒、蒜片炝香", "先下白菜帮大火炒软，再下菜叶", "沿锅边淋醋，加生抽、糖、盐，勾薄芡出锅"], "finish": "酸香脆嫩，白菜帮爽脆", "keys": ["白菜"]}, {"id": 56, "name": "手撕包菜", "cat": "素菜", "cuisine": "湘菜", "mins": 15, "ing": "包菜半个、干辣椒5个、蒜4瓣、五花肉50克可选", "prep": ["包菜手撕大片洗净沥干", "干辣椒剪段蒜切片"], "seasoning": "生抽、香醋、盐、白糖、食用油", "steps": ["下五花肉煸出油，下干辣椒蒜片炝香", "下包菜大火快速翻炒至边缘微焦", "加生抽醋盐糖翻匀"], "finish": "包菜脆甜带焦香，酸辣下饭", "keys": ["包菜"]}, {"id": 57, "name": "蒜蓉空心菜", "cat": "素菜", "cuisine": "粤菜", "mins": 10, "ing": "空心菜400克、蒜5瓣", "prep": ["空心菜摘段，梗叶分开洗净", "蒜切蓉"], "seasoning": "盐、食用油、腐乳汁少许可选", "steps": ["下蒜蓉爆香", "先下菜梗大火炒30秒，再下菜叶", "加盐快速翻炒断生出锅"], "finish": "翠绿脆嫩，蒜香浓郁", "keys": ["空心菜", "蒜"]}, {"id": 58, "name": "清炒油麦菜", "cat": "素菜", "cuisine": "粤菜", "mins": 10, "ing": "油麦菜400克、蒜3瓣、豆豉少许可选", "prep": ["油麦菜切段洗净", "蒜切片"], "seasoning": "盐、食用油、生抽少许", "steps": ["下蒜片、豆豉爆香", "下油麦菜大火快速翻炒", "加盐、生抽，断生即出锅"], "finish": "清脆微苦回甘，爽口解腻", "keys": ["油麦菜"]}, {"id": 59, "name": "韭菜炒豆芽", "cat": "素菜", "cuisine": "豫菜", "mins": 12, "ing": "韭菜200克、豆芽300克、蒜3瓣", "prep": ["韭菜切段，豆芽洗净去根", "蒜切片"], "seasoning": "盐、香醋少许、食用油", "steps": ["下蒜片爆香", "下豆芽大火炒至断生", "下韭菜加盐、醋快速翻炒出锅"], "finish": "豆芽脆、韭菜香，清爽下饭", "keys": ["韭菜", "豆芽"]}, {"id": 60, "name": "豆芽炒粉丝", "cat": "素菜", "cuisine": "豫菜", "mins": 18, "ing": "豆芽300克、粉丝1把、韭菜100克、蒜3瓣", "prep": ["粉丝温水泡软剪短", "韭菜切段蒜切片"], "seasoning": "生抽、老抽少许、盐、白糖、食用油", "steps": ["下蒜片爆香，下豆芽炒软", "下粉丝加生抽老抽糖和少许水炒匀", "下韭菜断生"], "finish": "粉丝筋道吸汁，豆芽脆爽", "keys": ["豆芽", "粉丝", "韭菜"]}, {"id": 61, "name": "香菇青菜", "cat": "素菜", "cuisine": "上海本帮", "mins": 15, "ing": "小青菜300克、鲜香菇6朵、蒜3瓣", "prep": ["青菜洗净，香菇切片", "蒜切片"], "seasoning": "蚝油、生抽、盐、白糖、淀粉、食用油", "steps": ["青菜焯水摆盘", "下蒜片、香菇炒软，加蚝油、生抽、糖和水烧2分钟", "勾芡后浇在青菜上"], "finish": "青菜翠绿，香菇鲜香，芡汁亮泽", "keys": ["青菜", "香菇"]}, {"id": 62, "name": "清炒藕片", "cat": "素菜", "cuisine": "江淮菜", "mins": 15, "ing": "莲藕1节、青椒1个、蒜3瓣", "prep": ["莲藕去皮切薄片泡醋水防黑", "青椒切块蒜切片"], "seasoning": "盐、香醋少许、白糖、食用油", "steps": ["下蒜片爆香", "下藕片大火翻炒，下青椒", "加盐、糖、醋炒至脆爽出锅"], "finish": "藕片洁白脆甜，清爽不腻", "keys": ["莲藕", "青椒"]}, {"id": 63, "name": "荷塘小炒", "cat": "素菜", "cuisine": "浙江菜", "mins": 18, "ing": "莲藕半节、荷兰豆100克、木耳30克、胡萝卜半根、百合少许", "prep": ["莲藕切片，荷兰豆摘筋", "木耳泡发，胡萝卜切片", "百合洗净备用"], "seasoning": "盐、白糖、食用油、淀粉水", "steps": ["藕片、荷兰豆、木耳、胡萝卜分别焯水捞出", "热锅下蒜片，下所有食材大火翻炒", "加盐、糖，勾薄芡出锅"], "finish": "色彩清新，脆嫩爽口", "keys": ["莲藕", "荷兰豆", "木耳", "胡萝卜"]}, {"id": 64, "name": "红烧茄子", "cat": "素菜", "cuisine": "京津冀菜", "mins": 25, "ing": "茄子2个、青椒1个、蒜5瓣、葱1根", "prep": ["茄子切滚刀块盐腌10分钟挤水拍淀粉", "青椒切块蒜切末", "调汁生抽老抽糖淀粉水"], "seasoning": "生抽、老抽、白糖、盐、淀粉、食用油", "steps": ["茄子煎炸至软透盛出", "下蒜末、青椒炒香，倒回茄子", "淋汁烧2分钟收浓，撒葱花"], "finish": "茄子软糯入味，酱香浓郁", "keys": ["茄子", "青椒"]}, {"id": 65, "name": "鱼香茄子", "cat": "素菜", "cuisine": "川菜", "mins": 25, "ing": "茄子2个、肉末60克、泡椒3个、姜蒜葱适量", "prep": ["茄子切条盐腌挤水", "泡椒姜蒜切末葱切花", "调鱼香汁生抽醋糖淀粉水"], "seasoning": "生抽、香醋、白糖、淀粉、盐、食用油", "steps": ["茄子煎软盛出", "下肉末炒散，下泡椒姜蒜炒香", "倒回茄子淋鱼香汁收浓撒葱花"], "finish": "酸甜微辣，茄子软糯吸汁", "keys": ["茄子", "肉末"]}, {"id": 66, "name": "虎皮青椒", "cat": "素菜", "cuisine": "湘菜", "mins": 15, "ing": "青椒6个、蒜4瓣、豆豉少许", "prep": ["青椒去蒂拍扁去籽", "蒜切末"], "seasoning": "生抽、香醋、白糖、盐、食用油", "steps": ["干锅下青椒中火煎压至表皮起虎皮盛出", "下蒜末、豆豉爆香", "倒回青椒加生抽、醋、糖、盐翻匀"], "finish": "虎皮焦香，酸甜微辣，软中带脆", "keys": ["青椒"]}, {"id": 67, "name": "干锅花菜", "cat": "素菜", "cuisine": "湘菜", "mins": 25, "ing": "花菜1棵、五花肉80克、干辣椒6个、蒜苗2根", "prep": ["花菜掰小朵盐水浸泡沥干", "五花肉切片蒜苗切段"], "seasoning": "生抽、盐、白糖、食用油、豆瓣酱少许", "steps": ["花菜干煸至边缘微焦盛出", "下五花肉煸油，下干辣椒蒜苗白豆瓣酱炒香", "倒回花菜加生抽盐糖大火翻匀"], "finish": "花菜干香脆嫩，锅气十足", "keys": ["花菜", "五花肉"]}, {"id": 68, "name": "清炒山药", "cat": "素菜", "cuisine": "江淮菜", "mins": 15, "ing": "山药300克、木耳30克、胡萝卜半根、蒜3瓣", "prep": ["山药去皮切片泡醋水", "木耳泡发胡萝卜切片蒜切片"], "seasoning": "盐、白糖、香醋少许、食用油", "steps": ["山药、木耳、胡萝卜焯水30秒", "下蒜片爆香，下三样大火翻炒", "加盐、糖、醋调味出锅"], "finish": "山药脆滑洁白，清淡爽口", "keys": ["山药", "木耳", "胡萝卜"]}, {"id": 69, "name": "凉拌海带丝", "cat": "素菜", "cuisine": "鲁菜", "mins": 15, "ing": "海带丝300克、蒜4瓣、香菜适量、干辣椒3个", "prep": ["海带丝洗净焯水2分钟过凉沥干", "蒜切蓉香菜切段"], "seasoning": "生抽、香醋、白糖、辣椒油、香油、盐、花椒油少许", "steps": ["海带丝加蒜蓉、香菜", "淋生抽、醋、糖、辣椒油、香油、花椒油拌匀", "冷藏入味后装盘"], "finish": "脆滑酸辣，清凉爽口", "keys": ["海带", "蒜"]}, {"id": 70, "name": "凉拌皮蛋豆腐", "cat": "素菜", "cuisine": "川菜", "mins": 10, "ing": "嫩豆腐1盒、皮蛋2个、葱1根、蒜3瓣", "prep": ["豆腐切块焯水过凉摆盘", "皮蛋切瓣摆上", "蒜切蓉葱切花"], "seasoning": "生抽、香醋、白糖、辣椒油、香油、盐", "steps": ["生抽、醋、糖、辣椒油、香油、盐调成料汁", "料汁均匀浇在豆腐和皮蛋上", "撒葱花蒜蓉，静置5分钟入味"], "finish": "豆腐嫩滑，皮蛋醇香，酸辣开胃", "keys": ["豆腐", "皮蛋"]}, {"id": 71, "name": "紫菜蛋花汤", "cat": "汤羹", "cuisine": "闽菜", "mins": 10, "ing": "紫菜10克、鸡蛋2个、葱1根、虾皮少许", "prep": ["紫菜撕小块", "鸡蛋打散", "葱切花，虾皮备好"], "seasoning": "盐、白胡椒粉、香油、生抽少许", "steps": ["水开下紫菜虾皮煮1分钟调盐", "转小火淋入蛋液成蛋花", "撒葱花胡椒粉滴香油"], "finish": "汤清味鲜，蛋花细嫩", "keys": ["紫菜", "鸡蛋"]}, {"id": 72, "name": "番茄蛋汤", "cat": "汤羹", "cuisine": "江淮菜", "mins": 15, "ing": "番茄2个、鸡蛋2个、葱1根", "prep": ["番茄切块", "鸡蛋打散", "葱切花"], "seasoning": "盐、白糖少许、食用油、香油", "steps": ["少油下番茄炒出汁", "加水烧开煮3分钟", "淋蛋液成花，加盐、糖，撒葱花滴香油"], "finish": "酸甜清爽，蛋花柔嫩", "keys": ["番茄", "鸡蛋"]}, {"id": 73, "name": "冬瓜排骨汤", "cat": "汤羹", "cuisine": "粤菜", "mins": 60, "ing": "排骨500克、冬瓜400克、姜1块、葱1根", "prep": ["排骨焯水洗净", "冬瓜去皮切块", "姜切片"], "seasoning": "盐、料酒、白胡椒粉、葱花", "steps": ["排骨姜片加水大火烧开转小火炖40分钟", "下冬瓜再炖15分钟至透明", "加盐胡椒撒葱花"], "finish": "汤清不腻，冬瓜软透，排骨酥香", "keys": ["排骨", "冬瓜"]}, {"id": 74, "name": "玉米排骨汤", "cat": "汤羹", "cuisine": "粤菜", "mins": 60, "ing": "排骨500克、甜玉米1根、胡萝卜1根、姜1块", "prep": ["排骨焯水", "玉米切段胡萝卜切块姜切片"], "seasoning": "盐、料酒、葱花", "steps": ["排骨姜加水炖40分钟", "下玉米胡萝卜再炖20分钟", "加盐撒葱花"], "finish": "汤色清亮，玉米清甜，排骨软烂", "keys": ["排骨", "玉米", "胡萝卜"]}, {"id": 75, "name": "莲藕排骨汤", "cat": "汤羹", "cuisine": "鄂菜", "mins": 80, "ing": "排骨500克、莲藕2节、姜1块、花生少许", "prep": ["排骨焯水", "莲藕去皮切块", "花生提前泡"], "seasoning": "盐、料酒、白胡椒粉、葱花", "steps": ["排骨姜花生加水炖50分钟", "下莲藕再炖30分钟至粉糯", "加盐胡椒"], "finish": "藕粉汤浓，排骨酥烂，湖北家常味", "keys": ["排骨", "莲藕"]}, {"id": 76, "name": "山药鸡汤", "cat": "汤羹", "cuisine": "粤菜", "mins": 70, "ing": "土鸡半只、山药300克、红枣6颗、姜1块", "prep": ["鸡剁块焯水", "山药去皮切段泡水", "姜切片"], "seasoning": "盐、料酒、枸杞少许、葱花", "steps": ["鸡块姜红枣加水小火炖50分钟", "下山药再炖15分钟", "加盐枸杞撒葱花"], "finish": "汤鲜味甘，鸡肉软嫩，山药绵软", "keys": ["鸡肉", "山药"]}, {"id": 77, "name": "鲫鱼豆腐汤", "cat": "汤羹", "cuisine": "鄂菜", "mins": 35, "ing": "鲫鱼1条、嫩豆腐1盒、姜1块、葱2根", "prep": ["鲫鱼处理干净擦干", "豆腐切块", "姜切片，葱打结"], "seasoning": "盐、白胡椒粉、料酒、食用油", "steps": ["热锅下鲫鱼煎至两面金黄", "加姜葱料酒和开水大火煮10分钟至汤奶白", "下豆腐再煮5分钟加盐胡椒"], "finish": "汤色奶白，鱼鲜豆腐嫩", "keys": ["鲫鱼", "豆腐"]}, {"id": 78, "name": "酸辣汤", "cat": "汤羹", "cuisine": "豫菜", "mins": 25, "ing": "豆腐半盒、木耳30克、胡萝卜半根、鸡蛋1个、火腿肠1根", "prep": ["豆腐木耳胡萝卜火腿切丝", "鸡蛋打散", "调酸辣汁醋生抽胡椒粉"], "seasoning": "香醋3勺、白胡椒粉、生抽、盐、淀粉水、香油、葱花", "steps": ["水开下四丝煮3分钟调味", "勾芡至浓稠，淋蛋液成花", "关火加醋胡椒香油撒葱花"], "finish": "酸辣开胃，羹汤浓稠，料足", "keys": ["豆腐", "木耳", "胡萝卜", "鸡蛋"]}, {"id": 79, "name": "西湖牛肉羹", "cat": "汤羹", "cuisine": "浙江菜", "mins": 25, "ing": "牛肉末150克、鸡蛋清1个、香菜适量、姜少许", "prep": ["牛肉末加料酒盐抓匀", "蛋清打散", "香菜切末姜切末"], "seasoning": "盐、白胡椒粉、淀粉水、香油", "steps": ["水开下姜末牛肉末搅散煮熟撇沫", "勾芡，淋蛋清成絮", "加盐胡椒香油撒香菜"], "finish": "羹汤清鲜，牛肉细嫩，蛋清如絮", "keys": ["牛肉末", "鸡蛋", "香菜"]}, {"id": 80, "name": "菌菇豆腐汤", "cat": "汤羹", "cuisine": "江淮菜", "mins": 20, "ing": "嫩豆腐1盒、香菇4朵、金针菇1把、胡萝卜少许、葱1根", "prep": ["豆腐切块", "香菇切片，金针菇去根", "胡萝卜切丝，葱切花"], "seasoning": "盐、白胡椒粉、香油、生抽少许", "steps": ["水开下香菇胡萝卜煮3分钟", "下豆腐金针菇再煮3分钟", "加盐胡椒香油撒葱花"], "finish": "清鲜低脂，菌香浓郁", "keys": ["豆腐", "香菇", "金针菇"]}, {"id": 81, "name": "萝卜牛腩汤", "cat": "汤羹", "cuisine": "粤菜", "mins": 90, "ing": "牛腩500克、白萝卜1根、姜1块、香菜适量", "prep": ["牛腩切块焯水", "白萝卜切块", "姜切片"], "seasoning": "盐、料酒、白胡椒粉、八角1个", "steps": ["牛腩姜八角加水小火炖70分钟", "下白萝卜再炖20分钟至透明", "加盐胡椒撒香菜"], "finish": "牛腩酥烂，萝卜清甜吸汁，汤清味浓", "keys": ["牛肉", "白萝卜"]}, {"id": 82, "name": "酸萝卜老鸭汤", "cat": "汤羹", "cuisine": "川菜", "mins": 90, "ing": "老鸭半只、酸萝卜200克、姜1块、泡椒3个", "prep": ["鸭剁块焯水", "酸萝卜切片，泡椒姜切片"], "seasoning": "盐、料酒、白胡椒粉", "steps": ["鸭块、姜、泡椒、酸萝卜加水大火烧开", "转小火炖80分钟至鸭肉酥烂", "加盐、胡椒调味，酸度够可不加醋"], "finish": "酸香开胃，鸭肉酥烂，汤鲜不腻", "keys": ["鸭肉", "酸萝卜"]}, {"id": 83, "name": "海带排骨汤", "cat": "汤羹", "cuisine": "鄂菜", "mins": 70, "ing": "排骨500克、海带结200克、黄豆50克、姜1块", "prep": ["排骨焯水", "海带结洗净，黄豆提前泡4小时", "姜切片"], "seasoning": "盐、料酒、葱花", "steps": ["排骨黄豆姜加水炖50分钟", "下海带结再炖20分钟", "加盐撒葱花"], "finish": "汤鲜味厚，海带软滑，黄豆绵软", "keys": ["排骨", "海带", "黄豆"]}, {"id": 84, "name": "丝瓜蛋汤", "cat": "汤羹", "cuisine": "江淮菜", "mins": 15, "ing": "丝瓜1根、鸡蛋2个、姜少许、葱1根", "prep": ["丝瓜去皮切滚刀块盐水浸泡", "鸡蛋打散姜切丝"], "seasoning": "盐、白胡椒粉、香油、食用油", "steps": ["少油下姜丝、丝瓜炒软", "加水烧开煮2分钟", "淋蛋液成花，加盐、胡椒，撒葱花滴香油"], "finish": "丝瓜清甜软滑，汤清鲜美", "keys": ["丝瓜", "鸡蛋"]}, {"id": 85, "name": "白菜豆腐汤", "cat": "汤羹", "cuisine": "东北菜", "mins": 20, "ing": "大白菜300克、豆腐1盒、粉条1把、姜少许", "prep": ["白菜切段梗叶分开", "豆腐切块粉条泡软", "姜切丝"], "seasoning": "盐、白胡椒粉、香油、生抽少许", "steps": ["水开下姜丝白菜梗豆腐粉条煮5分钟", "下白菜叶再煮2分钟", "加盐胡椒香油"], "finish": "清淡暖胃，白菜清甜豆腐嫩", "keys": ["白菜", "豆腐", "粉条"]}, {"id": 86, "name": "蛋炒饭", "cat": "主食", "cuisine": "江淮菜", "mins": 15, "ing": "隔夜米饭2碗、鸡蛋3个、葱2根、胡萝卜少许", "prep": ["隔夜米饭打散", "鸡蛋打散", "葱切花，胡萝卜切丁"], "seasoning": "盐、生抽少许、食用油", "steps": ["热锅下蛋液炒成碎块盛出", "下胡萝卜丁炒软，下米饭大火炒散炒干", "倒回鸡蛋加盐生抽撒葱花"], "finish": "粒粒分明，蛋香浓郁，葱香扑鼻", "keys": ["米饭", "鸡蛋", "葱"]}, {"id": 87, "name": "扬州炒饭", "cat": "主食", "cuisine": "江淮菜", "mins": 20, "ing": "米饭2碗、鸡蛋2个、虾仁80克、火腿50克、青豆玉米胡萝卜各少许", "prep": ["虾仁去线腌制，火腿切丁", "青豆、玉米、胡萝卜焯水", "鸡蛋打散，米饭打散"], "seasoning": "盐、白胡椒粉、生抽少许、食用油、葱花", "steps": ["炒蛋盛出", "下虾仁火腿蔬菜炒香", "下米饭大火炒散，倒回鸡蛋加盐胡椒撒葱花"], "finish": "五彩缤纷，鲜香料足，饭粒干爽", "keys": ["米饭", "鸡蛋", "虾仁", "火腿"]}, {"id": 88, "name": "酱油炒饭", "cat": "主食", "cuisine": "上海本帮", "mins": 12, "ing": "米饭2碗、鸡蛋2个、葱2根、洋葱少许", "prep": ["米饭打散", "鸡蛋打散", "葱切花，洋葱切丁"], "seasoning": "生抽2勺、老抽半勺、白糖少许、盐、食用油", "steps": ["下洋葱炒香，下米饭大火炒散", "沿锅边淋生抽老抽糖炒匀上色", "下蛋液快速翻炒裹饭撒葱花"], "finish": "酱香浓郁，色泽油亮，简单下饭", "keys": ["米饭", "鸡蛋", "葱"]}, {"id": 89, "name": "番茄鸡蛋面", "cat": "主食", "cuisine": "江淮菜", "mins": 20, "ing": "面条200克、番茄2个、鸡蛋2个、青菜2棵、葱1根", "prep": ["番茄切块", "鸡蛋打散", "青菜洗净，葱切花"], "seasoning": "盐、白糖、生抽、食用油、香油", "steps": ["炒鸡蛋盛出", "下番茄炒出汁加水烧开调味", "下面条煮至八成熟下青菜，倒回鸡蛋撒葱花滴香油"], "finish": "汤面酸甜，面条筋道，蛋香浓郁", "keys": ["面条", "番茄", "鸡蛋", "青菜"]}, {"id": 90, "name": "葱油拌面", "cat": "主食", "cuisine": "上海本帮", "mins": 20, "ing": "细面200克、小葱4根、生抽3勺、老抽1勺、白糖1勺", "prep": ["小葱切段葱白葱叶分开", "调酱汁生抽老抽糖"], "seasoning": "生抽、老抽、白糖、食用油", "steps": ["冷油下葱白小火慢炸至金黄，再下葱叶炸至焦脆捞出", "酱汁倒入葱油熬开", "面条煮熟过凉沥干，拌葱油酱汁铺炸葱"], "finish": "葱香浓烈，面条油亮筋道，咸甜适中", "keys": ["面条", "葱"]}, {"id": 91, "name": "炸酱面", "cat": "主食", "cuisine": "京津冀菜", "mins": 30, "ing": "面条300克、猪肉末200克、黄瓜半根、胡萝卜半根、豆芽100克、葱姜蒜适量", "prep": ["黄瓜胡萝卜切丝豆芽焯水", "葱姜蒜切末", "肉末加料酒抓匀"], "seasoning": "黄豆酱2勺、甜面酱1勺、生抽、白糖、食用油", "steps": ["下肉末炒散出油，下葱姜蒜爆香", "下黄豆酱甜面酱小火炒香加水熬浓", "面条煮熟过凉，码菜码浇炸酱拌匀"], "finish": "酱香浓厚，菜码清脆，面条筋道", "keys": ["面条", "猪肉末", "黄瓜", "豆芽"]}, {"id": 92, "name": "阳春面", "cat": "主食", "cuisine": "江淮菜", "mins": 12, "ing": "细面200克、葱2根、猪油1勺、生抽2勺", "prep": ["葱切花", "碗中放猪油生抽盐糖胡椒粉"], "seasoning": "猪油、生抽、盐、白糖、白胡椒粉", "steps": ["面条下锅煮熟", "舀面汤冲开碗中猪油、生抽、盐、糖、胡椒粉", "捞面入碗，撒葱花"], "finish": "汤清味鲜，猪油香浓，简单温暖", "keys": ["面条", "葱"]}, {"id": 93, "name": "牛肉面", "cat": "主食", "cuisine": "西北菜", "mins": 60, "ing": "牛腩400克、面条300克、青菜2棵、姜蒜适量、郫县豆瓣酱1勺", "prep": ["牛腩切块焯水", "姜蒜切片青菜洗净"], "seasoning": "豆瓣酱、生抽、老抽、料酒、八角桂皮、冰糖、盐、食用油", "steps": ["炒豆瓣酱、姜蒜出红油，下牛腩炒香", "加调料和热水小火炖50分钟", "面条、青菜煮熟入碗，浇牛肉和汤，撒葱花香菜"], "finish": "汤浓肉烂，面条筋道，微辣鲜香", "keys": ["牛肉", "面条", "青菜"]}, {"id": 94, "name": "酸辣粉", "cat": "主食", "cuisine": "重庆菜", "mins": 20, "ing": "红薯粉1把、花生米30克、榨菜少许、香菜葱适量、蒜3瓣", "prep": ["粉条温水泡软", "花生炸脆", "蒜切蓉葱香菜切末"], "seasoning": "辣椒油、香醋、生抽、白糖、盐、花椒粉、香油", "steps": ["碗中放蒜蓉辣椒油醋生抽糖盐花椒粉", "粉条煮熟连汤冲入碗中", "撒花生榨菜香菜葱花"], "finish": "酸辣过瘾，粉条滑韧，花生脆香", "keys": ["红薯粉", "花生", "榨菜"]}, {"id": 95, "name": "凉面", "cat": "主食", "cuisine": "川菜", "mins": 25, "ing": "面条300克、黄瓜半根、豆芽150克、蒜4瓣、花生碎少许", "prep": ["黄瓜切丝豆芽焯水过凉", "蒜切蓉", "面条煮熟过冰水拌油防粘"], "seasoning": "辣椒油、香醋、生抽、白糖、盐、花椒油、香油", "steps": ["面条码上黄瓜丝和豆芽", "淋辣椒油、醋、生抽、糖、盐、花椒油、香油调成的料汁", "撒蒜蓉、花生碎、葱花拌匀，冷藏后更爽口"], "finish": "清凉爽滑，酸辣开胃，夏日必备", "keys": ["面条", "黄瓜", "豆芽"]}, {"id": 96, "name": "炒河粉", "cat": "主食", "cuisine": "粤菜", "mins": 20, "ing": "河粉400克、鸡蛋2个、豆芽150克、韭菜100克、牛肉100克可选", "prep": ["河粉抖散", "牛肉切片上浆", "韭菜切段豆芽洗净鸡蛋打散"], "seasoning": "生抽、老抽、白糖、盐、食用油、白胡椒粉", "steps": ["炒蛋盛出，牛肉滑散盛出", "下豆芽韭菜大火炒断生，下河粉加生抽老抽糖大火快速翻炒", "倒回蛋牛肉加胡椒粉"], "finish": "河粉油亮不碎，锅气十足，咸鲜微甜", "keys": ["河粉", "鸡蛋", "豆芽", "韭菜"]}, {"id": 97, "name": "炒米粉", "cat": "主食", "cuisine": "赣菜", "mins": 20, "ing": "米粉200克、鸡蛋2个、包菜200克、胡萝卜半根、葱2根", "prep": ["米粉温水泡软沥干", "包菜胡萝卜切丝葱切段鸡蛋打散"], "seasoning": "生抽、老抽少许、盐、白糖、食用油、辣椒可选", "steps": ["炒蛋盛出", "下包菜胡萝卜炒软", "下米粉加生抽盐糖和少许水大火炒匀，倒回鸡蛋下葱段"], "finish": "米粉干爽入味，蔬菜脆甜", "keys": ["米粉", "鸡蛋", "包菜", "胡萝卜"]}, {"id": 98, "name": "韭菜盒子", "cat": "主食", "cuisine": "京津冀菜", "mins": 40, "ing": "面粉300克、韭菜300克、鸡蛋3个、粉丝1把、虾皮少许", "prep": ["面粉加温水和成软面团醒30分钟", "韭菜切碎拌油锁水，鸡蛋炒碎粉丝泡软切碎，混合调味"], "seasoning": "盐、香油、生抽少许、食用油", "steps": ["面团分剂擀圆，包馅捏紧花边", "平底锅少油小火煎至两面金黄", "盖盖焖2分钟熟透出锅"], "finish": "外皮酥脆，韭菜鲜香，蛋香浓郁", "keys": ["面粉", "韭菜", "鸡蛋", "粉丝"]}, {"id": 99, "name": "葱油饼", "cat": "主食", "cuisine": "上海本帮", "mins": 35, "ing": "面粉300克、小葱4根、盐适量、食用油适量", "prep": ["面粉加温水和面醒30分钟", "小葱切花", "调油酥面粉盐热油"], "seasoning": "盐、食用油、五香粉少许可选", "steps": ["面团擀大片抹油酥，撒葱花、盐，卷起盘成圆饼擀平", "平底锅少油小火煎至两面金黄酥脆", "拍松出层后切块"], "finish": "外酥里软，葱香四溢，层次分明", "keys": ["面粉", "葱"]}, {"id": 100, "name": "白菜猪肉饺子", "cat": "主食", "cuisine": "东北菜", "mins": 60, "ing": "面粉400克、猪肉末300克、大白菜500克、姜葱适量", "prep": ["面粉加水和面醒30分钟", "白菜切碎盐腌挤水", "肉末加姜葱水生抽盐香油搅打上劲，拌入白菜"], "seasoning": "生抽、盐、香油、白胡椒粉、料酒", "steps": ["面团分剂擀皮包馅捏紧", "水开下饺子，点三次凉水，浮起鼓肚捞出", "配醋蒜泥辣椒油"], "finish": "皮薄馅大，白菜清甜肉汁丰盈", "keys": ["面粉", "猪肉末", "白菜"]}, {"id": 101, "name": "山西过油肉", "cat": "荤菜小炒", "cuisine": "山西菜", "mins": 25, "ing": "猪里脊250克、木耳40克、蒜苔100克、鸡蛋1个、葱姜蒜适量", "prep": ["里脊逆纹切薄片，加盐、料酒、蛋清、淀粉抓匀上浆，封油静置15分钟", "木耳泡发撕小朵，蒜苔切段，葱姜蒜切片", "调芡汁：生抽1勺、老陈醋半勺、糖半勺、淀粉水小半碗"], "seasoning": "生抽、老陈醋、白糖、料酒、淀粉、盐、食用油", "steps": ["宽油烧至四成热（约120℃）下肉片，筷子划散至变白即捞出，勿久炸", "留底油下葱姜蒜、木耳、蒜苔大火快炒断生", "倒回肉片，沿锅边烹入芡汁，大火翻匀使芡汁裹亮", "出锅前沿锅边淋少许老陈醋提香"], "finish": "肉片嫩滑、芡汁明亮，蒜苔脆绿，带老陈醋的醇酸，是太原晋菜头牌", "keys": ["猪肉", "木耳", "蒜苔", "鸡蛋"]}, {"id": 102, "name": "凉拌平遥牛肉", "cat": "荤菜小炒", "cuisine": "山西菜", "mins": 15, "ing": "平遥牛肉200克、洋葱半个、香菜2根、蒜3瓣", "prep": ["牛肉逆纹切薄片，越薄越入味", "洋葱切细丝泡凉水去辣，沥干", "蒜切末，香菜切段"], "seasoning": "老陈醋2勺、生抽1勺、香油1勺、辣椒油少许、糖半勺", "steps": ["牛肉片与洋葱丝、香菜入盆", "浇入醋、生抽、糖、蒜末拌匀", "最后淋香油与辣椒油，静置5分钟再吃"], "finish": "牛肉咸香筋道，洋葱脆甜，陈醋开胃，下酒下饭都合适", "keys": ["牛肉", "洋葱", "香菜"]}, {"id": 103, "name": "莜面栲栳栳", "cat": "主食", "cuisine": "山西菜", "mins": 50, "ing": "莜面（裸燕麦面）300克、开水约240毫升、羊肉臊子或番茄鸡蛋卤适量", "prep": ["莜面用开水烫面，边浇边搅成絮，趁热揉成光滑面团，盖湿布饧10分钟", "揪小剂子，在光滑案板上用掌根推搓成薄片，卷成空心筒状", "一个个竖立码入蒸笼，形似蜂窝"], "seasoning": "盐、蘸料或浇卤（羊肉臊子/番茄鸡蛋/蘑菇卤）", "steps": ["水开后上笼大火蒸8–10分钟，莜面熟透带麦香", "出笼趁热浇卤或蘸料吃", "吃不完的放凉切条，可炒可烩"], "finish": "筒状莜面筋道耐嚼，麦香浓郁，浇羊肉臊子是晋北吃法", "keys": ["莜面", "羊肉"]}, {"id": 104, "name": "西红柿鸡蛋刀削面", "cat": "主食", "cuisine": "山西菜", "mins": 40, "ing": "面粉400克、水190毫升、番茄2个、鸡蛋3个、青菜2棵", "prep": ["面粉加盐与水揉成偏硬面团，饧30分钟，揉至光滑", "鸡蛋打散，番茄切块，青菜洗净", "调卤：番茄炒出沙，加生抽、糖、盐，淋蛋液成絮"], "seasoning": "盐、生抽、白糖、食用油、香醋少许", "steps": ["大锅水烧开，左手托面团，右手削面刀沿面团边缘快速削入锅中，面叶中厚边薄", "面条浮起后点一次凉水，再开即熟，连汤盛出", "浇上西红柿鸡蛋卤，烫青菜点缀"], "finish": "面叶外滑内筋、越嚼越香，番茄卤酸甜，是山西人家的日常", "keys": ["面粉", "番茄", "鸡蛋"]}, {"id": 105, "name": "山西烩菜", "cat": "荤菜小炒", "cuisine": "山西菜", "mins": 45, "ing": "五花肉200克、白菜半棵、土豆1个、粉条1把、豆腐半块、丸子或酥肉适量", "prep": ["五花肉切片，白菜手撕，土豆切滚刀块，粉条泡软", "豆腐切块煎至两面金黄更耐炖"], "seasoning": "生抽、老抽、盐、八角1颗、姜片、食用油", "steps": ["五花肉煸出油，下姜片、八角、土豆块翻炒上色", "加水没过食材，大火烧开转中小火炖15分钟", "下白菜、豆腐、丸子再炖10分钟，最后下粉条煮软", "盐调味，连汤盛大碗，配馒头或米饭"], "finish": "一锅荤素齐全，汤汁浓郁，粉条吸满肉香，冬天最熨帖", "keys": ["五花肉", "白菜", "土豆", "粉条", "豆腐"]}, {"id": 106, "name": "晋式糖醋丸子", "cat": "荤菜小炒", "cuisine": "山西菜", "mins": 40, "ing": "猪肉末300克、鸡蛋1个、淀粉适量、葱姜末适量", "prep": ["肉末加葱姜末、盐、料酒、鸡蛋、淀粉朝一个方向搅打上劲", "调糖醋汁：糖3勺、老陈醋2勺、生抽1勺、水半碗、淀粉水勾芡"], "seasoning": "白糖、老陈醋、生抽、料酒、盐、淀粉、食用油", "steps": ["手挤丸子入五成热油锅，中火炸至金黄定型捞出", "锅留底油下糖醋汁烧开，勾芡至浓稠发亮", "下丸子快速翻裹，汁包匀即出锅"], "finish": "丸子外脆内嫩，糖醋汁酸甜明亮，是晋菜宴席常见热菜", "keys": ["猪肉末", "鸡蛋"]}, {"id": 107, "name": "陕西肉夹馍", "cat": "主食", "cuisine": "陕西菜", "mins": 90, "ing": "五花肉600克、白吉馍4个、青椒1个、香菜适量", "prep": ["五花肉切大块冷水下锅焯去血沫", "炒糖色下肉块，加生抽、老抽、八角、桂皮、香叶、冰糖与热水", "小火炖60–70分钟至筷子能扎透，捞出剁碎，浇一勺原汤"], "seasoning": "生抽、老抽、冰糖、八角、桂皮、香叶、盐", "steps": ["白吉馍从侧面剖开不切断，内里掏松", "夹入剁碎的腊汁肉与青椒碎、香菜", "趁热吃，馍皮酥脆、内里吸汁"], "finish": "馍酥肉烂，腊汁咸香，青椒解腻，是关中人的硬核早餐", "keys": ["五花肉", "面粉", "青椒"]}, {"id": 108, "name": "油泼面", "cat": "主食", "cuisine": "陕西菜", "mins": 35, "ing": "面粉300克、水150毫升、青菜2棵、蒜4瓣、粗辣椒面2勺、小葱适量", "prep": ["面粉加盐揉成面团饧30分钟，擀成厚片切宽条，抻长成裤带面", "蒜切末、葱切花，辣椒面备好"], "seasoning": "生抽2勺、香醋1勺、盐、菜籽油3勺", "steps": ["宽面入沸水煮熟，青菜同锅烫好，一起捞入大碗", "面上码蒜末、葱花、辣椒面，浇生抽与醋", "菜籽油烧至冒烟，刺啦一声泼在辣椒蒜末上激香", "拌匀趁热吃，面宽油润"], "finish": "面条宽韧筋道，油泼辣子香而不燥，蒜香扑鼻", "keys": ["面粉", "青菜", "辣椒面", "蒜"]}, {"id": 109, "name": "秦镇凉皮", "cat": "主食", "cuisine": "陕西菜", "mins": 60, "ing": "面粉300克、黄瓜1根、豆芽100克、面筋适量", "prep": ["面团在水中反复揉洗，洗出面筋，面浆静置沉淀4小时以上", "倒去清水，面浆搅匀，舀入刷油的平盘，沸水锅中蒸2分钟成皮", "面筋蒸熟切块，黄瓜切丝，豆芽焯水"], "seasoning": "辣椒油、香醋、生抽、盐、蒜水、芝麻酱少许", "steps": ["凉皮切宽条入碗，码黄瓜丝、豆芽、面筋", "浇蒜水、醋、生抽、盐与辣椒油", "拌匀即食，筋道爽滑"], "finish": "凉皮筋道透亮，酸辣爽口，是西安夏天的命", "keys": ["面粉", "黄瓜", "豆芽"]}, {"id": 110, "name": "羊肉泡馍", "cat": "主食", "cuisine": "陕西菜", "mins": 100, "ing": "羊肉500克、馍2个、粉丝1把、木耳黄花菜适量、糖蒜与辣酱佐餐", "prep": ["羊肉冷水下锅，加姜、花椒小火炖至酥烂，汤清肉烂，盐后放", "馍掰成黄豆大小的碎块，越小越入味，这是泡馍的讲究", "粉丝泡软，木耳黄花菜泡发"], "seasoning": "盐、花椒、姜、香菜、葱花", "steps": ["羊肉汤烧开，下馍块、粉丝、木耳黄花菜同煮", "煮至汤汁收进馍里，盛碗码羊肉片，撒香菜葱花", "配糖蒜与辣酱吃，汤宽味醇"], "finish": "馍筋汤浓，羊肉酥烂不膻，吃完浑身暖和", "keys": ["羊肉", "面粉", "粉丝"]}, {"id": 111, "name": "岐山臊子面", "cat": "主食", "cuisine": "陕西菜", "mins": 45, "ing": "面粉300克、五花肉150克、豆腐半块、胡萝卜半根、木耳适量、韭菜1小把、鸡蛋1个", "prep": ["面条擀细切细，臊子讲究薄、筋、光：肉切小丁煸炒", "豆腐、胡萝卜切小丁，木耳切碎，韭菜切段，鸡蛋摊皮切菱形"], "seasoning": "香醋、辣椒面、生抽、盐、花椒粉、食用油", "steps": ["肉丁煸出油下辣椒面、醋炒出酸辣红油臊子，加水成汤", "下豆腐胡萝卜木耳煮入味，勾薄芡", "面条煮熟捞碗，浇臊子汤，码蛋皮韭菜"], "finish": "酸辣鲜香，臊子红亮，面条细韧，一口汤一口面", "keys": ["面粉", "五花肉", "豆腐", "胡萝卜"]}, {"id": 112, "name": "洋芋擦擦", "cat": "主食", "cuisine": "陕西菜", "mins": 30, "ing": "土豆2个、面粉80克、韭菜1小把、蒜3瓣", "prep": ["土豆去皮擦成细丝，勿泡水，保留淀粉", "土豆丝边拌边撒面粉，根根裹匀不粘连"], "seasoning": "盐、辣椒油、香醋、生抽、蒜末", "steps": ["蒸笼垫布，土豆丝抖散铺开，大火蒸8–10分钟", "出笼抖散，趁热拌韭菜段、蒜末", "浇辣椒油、醋、生抽拌匀"], "finish": "土豆丝根根分明、软糯带韧，酸辣蒜香，陕北家常味", "keys": ["土豆", "面粉", "韭菜"]}, {"id": 113, "name": "新疆大盘鸡", "cat": "荤菜小炒", "cuisine": "西北菜", "mins": 50, "ing": "三黄鸡半只、土豆2个、青红椒各1个、皮带面适量、干辣椒花椒适量", "prep": ["鸡剁块泡去血水，土豆切滚刀块，青红椒切块", "冰糖炒糖色下鸡块煸炒上色"], "seasoning": "生抽、老抽、料酒、豆瓣酱1勺、八角、桂皮、盐、白糖", "steps": ["鸡块炒干水分下豆瓣酱、干辣椒、花椒、姜蒜炒香", "加水没过鸡块炖15分钟，下土豆再炖10分钟至绵软", "下青红椒大火收汁，汤汁浓稠", "配煮好的皮带面垫底或蘸汤吃"], "finish": "鸡肉鲜辣、土豆绵沙，汤汁拌面是灵魂", "keys": ["鸡肉", "土豆", "青椒", "面条"]}, {"id": 114, "name": "手抓羊肉", "cat": "荤菜小炒", "cuisine": "西北菜", "mins": 70, "ing": "羊肋条800克、洋葱半个、姜1块、花椒1小勺", "prep": ["羊肉剁大块冷水浸泡去血水", "冷水下锅只加姜、花椒、洋葱，大火烧开撇净浮沫", "转小火炖50–60分钟，盐在出锅前10分钟放，肉更嫩"], "seasoning": "盐、蘸料（蒜泥醋汁或椒盐孜然）", "steps": ["捞出沥汤，趁热手撕或切块", "蘸蒜泥醋汁或椒盐吃，原汁原味"], "finish": "肉嫩不膻、肥瘦相间，西北吃羊讲究的就是本味", "keys": ["羊肉", "洋葱"]}, {"id": 115, "name": "新疆椒麻鸡", "cat": "荤菜小炒", "cuisine": "西北菜", "mins": 50, "ing": "三黄鸡1只、洋葱半个、青红椒各1个、花椒2勺、藤椒1勺", "prep": ["整鸡冷水下锅，加姜、葱、料酒，小火浸煮25分钟关火焖10分钟", "捞出过冰水，皮脆肉嫩，手撕成条", "洋葱、青红椒切丝垫底"], "seasoning": "花椒、藤椒、盐、白糖、生抽、鸡汤、食用油", "steps": ["热油下花椒藤椒小火炸出麻香，滤油成椒麻油", "椒麻油加盐、糖、生抽、少许鸡汤调成汁", "浇在鸡条上拌匀，麻香透骨"], "finish": "鸡肉嫩滑，椒麻鲜香层层递进，越吃越上头", "keys": ["鸡肉", "洋葱", "青椒", "花椒"]}, {"id": 116, "name": "青海酿皮", "cat": "主食", "cuisine": "西北菜", "mins": 50, "ing": "面粉300克、黄瓜半根、韭菜1小把、蒜3瓣", "prep": ["洗面法取面浆沉淀，蒸成厚酿皮，切宽条", "韭菜切段焯烫，蒜捣泥加水成蒜水"], "seasoning": "香醋、辣椒油、生抽、盐、芥末少许", "steps": ["酿皮入碗码韭菜段", "浇蒜水、醋、生抽、盐与红油辣椒", "拌匀，筋道酸辣带芥末冲劲"], "finish": "酿皮厚实筋道，酸辣爽口，西宁街头小吃代表", "keys": ["面粉", "韭菜", "蒜"]}, {"id": 117, "name": "宁夏羊杂碎", "cat": "汤羹", "cuisine": "西北菜", "mins": 60, "ing": "羊杂（肚、肺、肝、肠）500克、粉丝1把、香菜葱花适量", "prep": ["羊杂反复搓洗，冷水下锅焯透去异味", "换水加姜、花椒小火炖40分钟至软烂，切条", "粉丝泡软"], "seasoning": "盐、白胡椒粉、辣椒油、香醋、香菜", "steps": ["羊杂汤烧开下粉丝煮软", "盐与白胡椒调味，盛碗撒香菜葱花", "吃时加辣椒油与醋，汤鲜味浓"], "finish": "汤清味鲜，羊杂软烂，胡椒暖胃，宁夏人冬日最爱", "keys": ["羊肉", "粉丝", "香菜"]}, {"id": 118, "name": "手把肉", "cat": "荤菜小炒", "cuisine": "内蒙古菜", "mins": 60, "ing": "带骨羊肉1000克、姜1块、韭菜花酱适量", "prep": ["羊肉剁大块，冷水浸泡去血水", "清水下锅只放姜，大火烧开撇沫，转小火炖45分钟", "出锅前放盐，保留原汤"], "seasoning": "盐、韭菜花酱、蒜泥醋汁", "steps": ["捞出装盘，配韭菜花酱蘸食", "原汤撒香菜趁热喝"], "finish": "肉质鲜嫩、原汁原味，草原待客的最高礼遇", "keys": ["羊肉"]}, {"id": 119, "name": "呼市羊肉烧麦", "cat": "主食", "cuisine": "内蒙古菜", "mins": 60, "ing": "面粉300克、羊肉末300克、大葱2根、姜末适量", "prep": ["热水烫面揉成稍硬面团饧20分钟，擀成荷叶边薄皮", "羊肉末加葱姜末、盐、胡椒粉、香油与少许水搅匀成馅，葱多肉香"], "seasoning": "盐、白胡椒粉、香油、香醋佐餐", "steps": ["面皮包入肉馅，收口捏成石榴状，顶端露馅", "水开上笼大火蒸10–12分钟", "蘸醋与辣椒油，配砖茶解腻"], "finish": "皮薄馅大、羊肉鲜香多汁，呼和浩特早餐招牌", "keys": ["面粉", "羊肉末", "大葱"]}, {"id": 120, "name": "烤羊排", "cat": "荤菜小炒", "cuisine": "内蒙古菜", "mins": 70, "ing": "羊排800克、洋葱1个、孜然粉辣椒粉适量", "prep": ["羊排加洋葱丝、盐、料酒、孜然腌制2小时以上", "烤箱200℃预热，羊排包锡纸烤40分钟", "打开锡纸，撒孜然辣椒面再烤15分钟上色"], "seasoning": "盐、孜然粉、辣椒粉、料酒、白芝麻", "steps": ["出炉静置5分钟锁住肉汁", "切块装盘，配洋葱圈与生菜解腻"], "finish": "外焦里嫩，孜然香浓，家庭版草原烧烤", "keys": ["羊肉", "洋葱"]}, {"id": 121, "name": "蒙古锅茶", "cat": "汤羹", "cuisine": "内蒙古菜", "mins": 20, "ing": "砖茶20克、牛奶500毫升、炒米50克、奶豆腐适量、黄油少许", "prep": ["砖茶加水煮开，小火熬5分钟出茶色，滤去茶渣", "倒入牛奶搅匀，再次烧开"], "seasoning": "盐少许、黄油、炒米、奶豆腐、牛肉干碎可选", "steps": ["下炒米、奶豆腐与黄油，小火煮2分钟", "加少许盐调成咸香，盛碗趁热喝", "可泡炒米与奶食同吃"], "finish": "咸香浓郁，奶香茶香交融，草原清晨的第一碗", "keys": ["牛奶", "炒米"]}, {"id": 122, "name": "锅包肉", "cat": "荤菜小炒", "cuisine": "东北菜", "mins": 35, "ing": "猪里脊300克、土豆淀粉150克、胡萝卜丝香菜适量、姜丝葱丝适量", "prep": ["里脊切大薄片，土豆淀粉加水沉淀后倒去清水成湿淀粉，抓拌肉片挂糊", "调糖醋汁：糖3勺、米醋2勺、生抽半勺、盐少许"], "seasoning": "白糖、米醋、生抽、盐、食用油", "steps": ["油温六成热下肉片炸至定型捞出，升高油温复炸至金黄酥脆", "锅留底油下姜丝胡萝卜丝，浇糖醋汁烧至冒大泡", "下肉片快速翻裹，撒香菜出锅，趁热吃才脆"], "finish": "外壳酥脆、酸甜冲鼻，肉片嫩滑，东北菜当家花旦", "keys": ["猪肉", "胡萝卜", "香菜"]}, {"id": 123, "name": "小鸡炖蘑菇", "cat": "荤菜小炒", "cuisine": "东北菜", "mins": 70, "ing": "土鸡半只、干榛蘑50克、粉条1把、姜葱适量", "prep": ["榛蘑温水泡发洗净，泡蘑水沉淀后留用", "鸡剁块焯水，炒糖色下鸡块煸炒"], "seasoning": "生抽、老抽、料酒、八角、盐、白糖", "steps": ["鸡块炒香加泡蘑水与热水炖30分钟", "下榛蘑再炖15分钟，下粉条煮软", "大火收汁，汤汁浓稠"], "finish": "鸡肉酥烂，榛蘑鲜香，粉条吸汁，东北年夜饭硬菜", "keys": ["鸡肉", "香菇", "粉条"]}, {"id": 124, "name": "杀猪菜", "cat": "荤菜小炒", "cuisine": "东北菜", "mins": 60, "ing": "五花肉300克、酸菜500克、血肠200克、粉条1把", "prep": ["酸菜切细丝攥干水分，五花肉切片", "五花肉煸出油，下酸菜大火炒香去生酸气"], "seasoning": "盐、生抽、姜片、八角、花椒", "steps": ["加水烧开转小火炖30分钟，酸菜软烂入味", "下粉条煮软，最后下血肠小火焖5分钟勿久煮", "配蒜泥酱油蘸白肉吃"], "finish": "酸菜解腻、五花肉香，血肠嫩滑，东北冬日大菜", "keys": ["五花肉", "酸菜", "粉条"]}, {"id": 125, "name": "东北乱炖", "cat": "荤菜小炒", "cuisine": "东北菜", "mins": 45, "ing": "排骨400克、土豆1个、豆角200克、茄子1个、玉米1根、南瓜200克", "prep": ["排骨焯水，豆角掐段，土豆茄子玉米南瓜切大块", "排骨煸炒上色下豆角炒至翠绿"], "seasoning": "生抽、老抽、盐、八角、姜片、白糖少许", "steps": ["加水炖排骨20分钟", "下土豆玉米南瓜茄子再炖15分钟至绵软", "大火收汁，蔬菜吸满肉香"], "finish": "一锅出，荤素交融，汤汁浓郁配米饭绝了", "keys": ["排骨", "土豆", "豆角", "茄子", "玉米"]}, {"id": 126, "name": "溜肉段", "cat": "荤菜小炒", "cuisine": "东北菜", "mins": 35, "ing": "猪里脊300克、土豆淀粉120克、青椒1个、胡萝卜半根", "prep": ["里脊切小段，湿淀粉挂糊抓匀", "青椒胡萝卜切块，调咸鲜汁：生抽、糖、醋、淀粉水"], "seasoning": "生抽、白糖、香醋、盐、淀粉、食用油", "steps": ["肉段入六成热油炸至金黄，复炸更脆", "下青椒胡萝卜与芡汁烧开", "下肉段快速翻裹，汁亮即出锅"], "finish": "外脆里嫩，咸鲜微甜，与锅包肉并称东北双璧", "keys": ["猪肉", "青椒", "胡萝卜"]}, {"id": 127, "name": "臭鳜鱼", "cat": "水产", "cuisine": "徽菜", "mins": 40, "ing": "腌制鳜鱼1条（约700克）、五花肉丁50克、笋丁50克、姜蒜辣椒适量", "prep": ["鳜鱼淡盐水腌制数日呈似臭非臭的特殊风味，家庭可用市售腌制鳜鱼，洗净斩块", "五花肉丁、笋丁、姜蒜辣椒切好"], "seasoning": "生抽、老抽、白糖、料酒、盐、食用油", "steps": ["鱼块入油锅煎至两面微黄盛出", "下肉丁笋丁姜蒜辣椒炒香，加水、生抽、糖烧开", "下鱼块小火烧15分钟入味，大火收汁"], "finish": "闻着臭吃着香，鱼肉紧实呈蒜瓣状，徽菜头牌", "keys": ["鳜鱼", "五花肉", "竹笋"]}, {"id": 128, "name": "煎毛豆腐", "cat": "素菜", "cuisine": "徽菜", "mins": 20, "ing": "毛豆腐400克、辣椒粉适量、葱花适量", "prep": ["毛豆腐是豆腐经发酵长出白色绒毛，表面绒毛即发酵标志", "平底锅少油，毛豆腐块小火慢煎"], "seasoning": "盐、辣椒粉、生抽、葱花、食用油", "steps": ["煎至两面金黄、绒毛焦香", "撒盐与辣椒粉，或蘸生抽吃", "趁热外脆内糯"], "finish": "外皮焦香、内里绵软如腐乳，徽州民间风味", "keys": ["豆腐"]}, {"id": 129, "name": "问政山笋炒肉", "cat": "荤菜小炒", "cuisine": "徽菜", "mins": 25, "ing": "春笋300克、五花肉150克、青椒1个", "prep": ["春笋去壳切片，沸水焯2分钟去涩", "五花肉切片煸出油"], "seasoning": "生抽、盐、白糖、料酒、食用油", "steps": ["肉片煸香下笋片大火快炒", "加生抽、糖、盐调味，下青椒翻匀", "笋脆肉香，春日时令"], "finish": "山笋清脆鲜甜，肉香润口，徽州山珍代表", "keys": ["竹笋", "五花肉", "青椒"]}, {"id": 130, "name": "徽州一品锅", "cat": "荤菜小炒", "cuisine": "徽菜", "mins": 80, "ing": "五花肉300克、蛋饺8个、肉丸8个、笋片、萝卜、青菜适量", "prep": ["五花肉煮熟切片，蛋饺肉丸备好，萝卜切片垫底", "食材分层码入锅中：萝卜、笋、肉片、肉丸、蛋饺、青菜"], "seasoning": "生抽、老抽、盐、白糖、姜片、高汤或清水", "steps": ["加汤没过食材，大火烧开转小火炖40分钟", "层层入味，汤汁浓郁", "整锅上桌，寓意团圆"], "finish": "荤素层叠、汤汁交融，徽州年夜饭压轴大菜", "keys": ["五花肉", "鸡蛋", "竹笋", "白萝卜"]}, {"id": 131, "name": "刀板香蒸腊肉", "cat": "荤菜小炒", "cuisine": "徽菜", "mins": 35, "ing": "徽州腊肉300克、笋干100克、蒜苗2根", "prep": ["腊肉温水洗净，整块蒸20分钟至透明", "笋干泡发切段，与腊肉同蒸吸油香"], "seasoning": "料酒少许、蒜苗点缀，不另加盐（腊肉本身咸香）", "steps": ["蒸好的腊肉切片，码在笋干上", "撒蒜苗段，淋少许料酒再蒸5分钟", "腊香浓郁，配米饭最佳"], "finish": "腊肉油润透亮，笋干吸香，徽州山里年味", "keys": ["腊肉", "竹笋", "蒜苗"]}, {"id": 132, "name": "绩溪炒粉丝", "cat": "主食", "cuisine": "徽菜", "mins": 20, "ing": "红薯粉丝200克、肉末80克、包菜丝100克、鸡蛋1个", "prep": ["粉丝温水泡软剪短，包菜切丝", "鸡蛋炒散盛出，肉末煸香"], "seasoning": "生抽、老抽、盐、白糖、辣椒粉、食用油", "steps": ["下包菜丝炒软，下粉丝大火快炒", "加生抽老抽上色，粉丝根根分明不粘锅", "倒回鸡蛋碎，撒葱花出锅"], "finish": "粉丝筋道干香，锅气十足，绩溪小吃名片", "keys": ["粉丝", "猪肉末", "包菜", "鸡蛋"]}, {"id": 133, "name": "贵州酸汤鱼", "cat": "水产", "cuisine": "黔菜", "mins": 40, "ing": "鲤鱼或江团1条、红酸汤300毫升、番茄1个、木姜子油少许、豆芽青菜适量", "prep": ["鱼斩块加盐料酒腌制，红酸汤是毛辣果发酵的贵州灵魂", "番茄切块，姜蒜备好"], "seasoning": "红酸汤、盐、白糖、木姜子油、糊辣椒蘸水", "steps": ["酸汤加水烧开，下番茄姜蒜煮出酸香", "下鱼块小火煮8–10分钟至熟", "下豆芽青菜烫熟，滴木姜子油", "配糊辣椒蘸水吃，酸辣开胃"], "finish": "酸汤红亮、酸辣鲜香，鱼肉嫩滑，贵州第一味", "keys": ["鱼", "番茄", "豆芽"]}, {"id": 134, "name": "贵州辣子鸡", "cat": "荤菜小炒", "cuisine": "黔菜", "mins": 45, "ing": "土鸡半只、糍粑辣椒100克、姜蒜适量", "prep": ["鸡剁小块，糍粑辣椒是干辣椒泡软舂成的贵州特色", "鸡块加盐料酒腌制"], "seasoning": "糍粑辣椒、生抽、盐、白糖、菜籽油", "steps": ["宽油下鸡块煸炒至水分收干、皮微焦", "下糍粑辣椒小火慢炒出红油香", "加少许水焖10分钟入味，收汁亮油"], "finish": "鸡肉干香紧实，辣椒香而不燥，越嚼越香", "keys": ["鸡肉", "干辣椒"]}, {"id": 135, "name": "折耳根拌莴笋", "cat": "素菜", "cuisine": "黔菜", "mins": 15, "ing": "折耳根（鱼腥草）150克、莴笋1根、蒜3瓣", "prep": ["折耳根掐去老根洗净切段，莴笋切丝加盐杀水", "蒜切末"], "seasoning": "生抽、香醋、白糖、辣椒油、花椒油、盐", "steps": ["莴笋丝攥干与折耳根同入盆", "浇调料拌匀，静置5分钟入味"], "finish": "清脆爽口，折耳根独特香气，爱者极爱", "keys": ["折耳根", "莴笋"]}, {"id": 136, "name": "豆米火锅", "cat": "汤羹", "cuisine": "黔菜", "mins": 50, "ing": "芸豆200克、五花肉200克、排骨300克、青菜适量", "prep": ["芸豆提前泡发，煮至软烂出沙成豆米汤底", "五花肉切片煸香，排骨焯水"], "seasoning": "盐、姜片、糊辣椒蘸水、木姜子油少许", "steps": ["豆米汤烧开下排骨五花肉炖30分钟", "汤底浓稠绵沙，下青菜烫熟", "配糊辣椒蘸水，暖胃下饭"], "finish": "豆香浓郁、汤底绵沙，贵州冬日暖锅", "keys": ["芸豆", "五花肉", "排骨"]}, {"id": 137, "name": "糟辣椒炒蛋", "cat": "荤菜小炒", "cuisine": "黔菜", "mins": 15, "ing": "鸡蛋4个、糟辣椒80克、葱花适量", "prep": ["糟辣椒是辣椒加糯米酒糟发酵，酸辣带糟香", "鸡蛋打散加少许盐"], "seasoning": "糟辣椒、盐、白糖、食用油", "steps": ["热油下蛋液炒成大块盛出", "下糟辣椒炒出红油酸香", "倒回鸡蛋翻匀，撒葱花"], "finish": "蛋嫩椒香，酸辣开胃，贵州人家的下饭神器", "keys": ["鸡蛋", "糟辣椒"]}, {"id": 138, "name": "花溪牛肉粉", "cat": "主食", "cuisine": "黔菜", "mins": 60, "ing": "米粉300克、牛腩400克、酸菜50克、香菜葱花适量", "prep": ["牛腩切块焯水，加姜、八角小火炖50分钟至软烂，汤留用", "米粉温水泡软，酸菜切碎"], "seasoning": "盐、生抽、花椒粉、辣椒油、香菜", "steps": ["牛肉汤烧开，下米粉烫熟盛碗", "码牛腩块、酸菜，浇原汤", "撒香菜葱花，加辣椒油"], "finish": "汤鲜粉滑，牛肉软烂，酸菜提味，贵阳名小吃", "keys": ["米粉", "牛肉", "酸菜"]}, {"id": 139, "name": "过桥米线", "cat": "主食", "cuisine": "滇菜", "mins": 40, "ing": "米线300克、鸡汤1000毫升、里脊片、鹌鹑蛋、豆皮、韭菜豆芽适量", "prep": ["鸡汤必须滚烫并浮一层鸡油保温，这是过桥的关键", "里脊切极薄片，鹌鹑蛋磕入小碗，各色配菜码盘", "米线提前烫软"], "seasoning": "盐、白胡椒粉、鸡汤", "steps": ["滚烫鸡汤入大碗，先下肉片鹌鹑蛋烫熟", "依次下豆皮、韭菜、豆芽", "最后下米线，拌匀即食，汤鲜料足"], "finish": "汤滚料鲜，米线滑爽，云南饮食名片", "keys": ["米线", "鸡肉", "鸡蛋", "韭菜", "豆芽"]}, {"id": 140, "name": "汽锅鸡", "cat": "汤羹", "cuisine": "滇菜", "mins": 120, "ing": "土鸡半只、姜片、火腿片50克、枸杞适量", "prep": ["鸡剁块焯水，放入汽锅（紫陶蒸锅），只加姜片火腿与少许盐，不加水", "汽锅置于水锅上，蒸汽凝结成汤"], "seasoning": "盐、姜片、火腿、枸杞", "steps": ["大火烧开转中火蒸2小时，蒸汽凝成原汁鸡汤", "出锅撒枸杞，汤清味醇"], "finish": "不加一滴水，汤清如泉、鸡肉酥烂，滇菜功夫菜", "keys": ["鸡肉", "火腿"]}, {"id": 141, "name": "黑三剁", "cat": "荤菜小炒", "cuisine": "滇菜", "mins": 20, "ing": "猪肉末200克、玫瑰大头菜80克、青红椒各1个、姜蒜适量", "prep": ["大头菜切碎粒，青红椒切碎，肉末备好", "三样食材都切碎，故名三剁"], "seasoning": "生抽、盐、白糖、食用油", "steps": ["肉末煸炒出油，下大头菜碎炒香", "下青红椒碎大火快炒", "盐糖调味，干香下饭，配米饭或夹饵块"], "finish": "咸香微辣、粒粒分明，云南下饭神菜", "keys": ["猪肉末", "大头菜", "青椒"]}, {"id": 142, "name": "大救驾炒饵块", "cat": "主食", "cuisine": "滇菜", "mins": 20, "ing": "饵块300克、火腿80克、鸡蛋2个、酸菜50克、韭菜1小把", "prep": ["饵块切薄片，火腿切丝，酸菜切碎", "鸡蛋打散"], "seasoning": "生抽、盐、白糖、辣椒油、食用油", "steps": ["饵块入油锅煎炒至软糯微焦", "下火腿丝酸菜炒香，淋蛋液裹匀", "下韭菜段翻匀出锅"], "finish": "饵块软糯筋道，酸菜火腿提鲜，腾冲名小吃", "keys": ["饵块", "火腿", "鸡蛋", "酸菜", "韭菜"]}, {"id": 143, "name": "傣味柠檬鸡", "cat": "荤菜小炒", "cuisine": "滇菜", "mins": 35, "ing": "鸡腿肉400克、柠檬1个、小米辣3个、香菜薄荷适量、洋葱半个", "prep": ["鸡腿煮熟过冰水撕成条，皮脆肉嫩", "柠檬挤汁，小米辣切圈，洋葱切丝"], "seasoning": "柠檬汁、盐、白糖、生抽、蒜末", "steps": ["鸡条与洋葱丝、香菜薄荷同入盆", "浇柠檬汁调料拌匀，酸辣清爽", "冷藏10分钟更入味"], "finish": "酸辣清爽、柠檬香浓，傣家风味开胃菜", "keys": ["鸡肉", "柠檬", "小米辣", "香菜"]}, {"id": 144, "name": "建水烧豆腐", "cat": "素菜", "cuisine": "滇菜", "mins": 20, "ing": "建水豆腐（包浆豆腐）400克、辣椒面适量、葱花适量", "prep": ["包浆豆腐外皮微黄、内里浆嫩，烤前表面刷少许油", "炭火或平底锅小火慢烤，勤翻面"], "seasoning": "辣椒面、盐、花椒粉、葱花、蘸水", "steps": ["烤至豆腐膨胀、表皮金黄微焦", "蘸辣椒面干碟或湿蘸水吃", "外脆内浆，烫嘴也要吃"], "finish": "外皮焦香、内里爆浆，建水古城烟火气", "keys": ["豆腐", "辣椒面"]}, {"id": 145, "name": "桂林米粉", "cat": "主食", "cuisine": "桂菜", "mins": 40, "ing": "米粉300克、卤牛肉150克、锅烧100克、酸豆角花生米葱花适量", "prep": ["卤水是桂林米粉灵魂：八角桂皮草果等香料熬制，家庭可用卤料包", "米粉烫软沥干，先干拌后加汤是正宗吃法"], "seasoning": "卤水、生抽、辣椒油、酸豆角、花生米、葱花", "steps": ["米粉入碗浇卤水，码卤牛肉锅烧酸豆角花生米", "先干拌吃粉香，吃到一半加骨汤成汤粉", "一粉两吃，卤香浓郁"], "finish": "粉滑卤香，锅烧脆、牛肉香，桂林人的清晨", "keys": ["米粉", "牛肉", "花生"]}, {"id": 146, "name": "柠檬鸭", "cat": "荤菜小炒", "cuisine": "桂菜", "mins": 50, "ing": "鸭肉600克、酸柠檬1个、酸荞头酸姜酸辣椒适量、紫苏适量", "prep": ["鸭肉斩块干锅煸炒出油至皮微焦", "酸柠檬、酸荞头、酸姜、酸辣椒是南宁特色酸料"], "seasoning": "生抽、老抽、白糖、盐、料酒、紫苏", "steps": ["鸭肉炒干水分下酸料大火炒香", "加水小火焖25分钟入味", "下紫苏大火收汁，酸香扑鼻"], "finish": "酸香浓郁、鸭肉紧实，越吃越开胃，南宁名菜", "keys": ["鸭肉", "柠檬", "紫苏"]}, {"id": 147, "name": "螺蛳粉", "cat": "主食", "cuisine": "桂菜", "mins": 40, "ing": "干米粉200克、螺蛳汤料包、酸笋、腐竹、花生、木耳丝、青菜适量", "prep": ["米粉冷水下锅煮10分钟至软，捞出过凉", "酸笋是灵魂，闻着臭吃着香"], "seasoning": "螺蛳汤底、辣椒油、酸醋、酸笋、腐竹花生", "steps": ["汤底加水烧开，下配菜煮熟", "下米粉煮1分钟入味", "盛碗码腐竹花生青菜，加辣椒油"], "finish": "酸辣鲜爽，酸笋独特，柳州味道风靡全国", "keys": ["米粉", "酸笋", "腐竹", "花生", "木耳"]}, {"id": 148, "name": "荔浦芋扣肉", "cat": "荤菜小炒", "cuisine": "桂菜", "mins": 80, "ing": "五花肉500克、荔浦芋头400克、腐乳2块、蒜末适量", "prep": ["五花肉煮至八成熟，皮抹老抽入油锅炸至起泡，切大片", "芋头去皮切厚片，入油锅炸至金黄", "肉片芋片相间码入碗中"], "seasoning": "腐乳、生抽、白糖、料酒、盐、五香粉", "steps": ["腐乳汁调匀浇在码好的肉芋上", "上笼蒸60分钟至酥烂", "倒扣入盘，芋香肉香交融"], "finish": "芋头粉糯吸油，扣肉肥而不腻，广西宴席大菜", "keys": ["五花肉", "芋头", "腐乳"]}, {"id": 149, "name": "酸嘢拌青芒", "cat": "素菜", "cuisine": "桂菜", "mins": 15, "ing": "青芒果2个、辣椒粉适量、甘草粉少许", "prep": ["青芒果去皮切条，盐水浸泡10分钟去涩", "沥干水分"], "seasoning": "辣椒粉、盐、白糖、甘草粉、酸梅粉可选", "steps": ["芒果条加辣椒粉盐糖拌匀", "酸甜辣脆，街头小吃风味", "冷藏后更爽脆"], "finish": "酸甜辣脆，广西街头酸嘢摊的招牌", "keys": ["芒果", "辣椒粉"]}, {"id": 150, "name": "田螺酿", "cat": "荤菜小炒", "cuisine": "桂菜", "mins": 60, "ing": "田螺500克、猪肉末200克、紫苏适量、酸笋50克", "prep": ["田螺吐沙洗净，挑出螺肉剁碎，与肉末紫苏酸笋拌成馅", "馅料酿回螺壳中，逐个填满"], "seasoning": "生抽、料酒、盐、白糖、姜蒜、辣椒", "steps": ["姜蒜辣椒爆香，下酿好的田螺翻炒", "加水小火焖15分钟入味", "嗦螺吃馅，鲜香带紫苏气"], "finish": "螺肉鲜、肉馅香，紫苏提味，桂林特色菜", "keys": ["田螺", "猪肉末", "紫苏", "酸笋"]}, {"id": 151, "name": "海南鸡饭", "cat": "主食", "cuisine": "海南菜", "mins": 60, "ing": "文昌鸡半只、大米300克、姜蒜适量、黄瓜1根", "prep": ["整鸡冷水下锅，小火浸煮25分钟关火焖10分钟，过冰水皮脆", "煮鸡汤滤清，姜蒜末用鸡油炒香后与米同煮成油饭"], "seasoning": "盐、姜蓉、蒜蓉、辣椒酱、生抽", "steps": ["鸡斩块码盘，配油饭与黄瓜片", "蘸姜蓉、辣椒酱、老抽三碟吃"], "finish": "鸡皮爽脆、肉嫩多汁，油饭香浓，海南招牌", "keys": ["鸡肉", "米饭", "黄瓜", "姜"]}, {"id": 152, "name": "椰子鸡火锅", "cat": "汤羹", "cuisine": "海南菜", "mins": 40, "ing": "文昌鸡半只、椰子2个、椰肉条、珍珠马蹄、枸杞适量", "prep": ["椰子取水，椰肉切条，鸡斩块", "椰子水加少许清水作汤底，不加多余调料"], "seasoning": "盐、沙姜、青柠、小米辣、生抽蘸料", "steps": ["椰子汤烧开下鸡块煮5–6分钟至熟", "先喝汤，清甜椰香", "鸡肉蘸沙姜青柠小米辣生抽汁吃"], "finish": "汤清甜、鸡肉嫩，椰香满口，海南火锅代表", "keys": ["鸡肉", "椰子", "马蹄"]}, {"id": 153, "name": "清补凉", "cat": "汤羹", "cuisine": "海南菜", "mins": 30, "ing": "椰奶400毫升、绿豆、薏米、红豆、西米、芋头、红枣适量", "prep": ["绿豆薏米红豆提前浸泡煮软，西米煮至透明", "芋头切块蒸熟"], "seasoning": "椰奶、白糖或炼乳、冰块", "steps": ["各色豆类芋头西米入碗", "浇冰椰奶，甜度自调", "加冰块，清凉解暑"], "finish": "椰香浓郁、料足清甜，海南夏日甜品", "keys": ["椰奶", "绿豆", "芋头", "西米"]}, {"id": 154, "name": "海南粉", "cat": "主食", "cuisine": "海南菜", "mins": 30, "ing": "米粉300克、牛肉干丝、花生米、酸菜、豆芽、香菜适量", "prep": ["米粉烫软沥干，卤汁以生抽、老抽、糖、蒜油调制", "牛肉干切丝，花生米炸脆"], "seasoning": "卤汁、辣椒酱、酸菜、花生米、芝麻、香菜", "steps": ["米粉入碗浇卤汁拌匀", "码牛肉干丝酸菜豆芽花生米", "加一勺辣椒酱，拌匀吃"], "finish": "粉滑卤香，酸菜花生提味，海口早餐名片", "keys": ["米粉", "牛肉", "花生", "酸菜", "豆芽"]}, {"id": 155, "name": "糟粕醋海鲜锅", "cat": "水产", "cuisine": "海南菜", "mins": 35, "ing": "糟粕醋500毫升、海鲜拼盘（虾、贝、鱼片）500克、青菜适量", "prep": ["糟粕醋是酿酒糟发酵的酸汤，酸辣带酒香", "海鲜洗净，贝类吐沙"], "seasoning": "糟粕醋、盐、白糖、蒜末、小米辣、香菜", "steps": ["糟粕醋加水烧开，下海鲜煮至熟", "下青菜烫熟，先喝汤再吃海鲜", "酸辣鲜香，开胃暖身"], "finish": "酸辣鲜香，酒糟香浓，文昌铺前名吃", "keys": ["虾", "花蛤", "鱼", "糟粕醋"]}, {"id": 156, "name": "佛跳墙家庭版", "cat": "汤羹", "cuisine": "闽菜", "mins": 180, "ing": "鲍鱼、海参、花胶、干贝、鸽蛋、香菇、冬笋、火腿适量、高汤1000毫升", "prep": ["干货提前泡发处理，海参花胶发制到位是功夫所在", "食材分别焯烫去腥，分层码入炖盅", "高汤加绍兴酒调味"], "seasoning": "盐、绍兴酒、白糖少许、高汤", "steps": ["炖盅密封，上笼小火慢炖2–3小时", "香气浓郁，汤汁醇厚", "开盖荤香扑鼻，宴席压轴"], "finish": "荤香浓郁、汤醇味厚，闽菜宴席之王，家庭版简化流程", "keys": ["鲍鱼", "海参", "香菇", "火腿", "鸡蛋"]}, {"id": 157, "name": "荔枝肉", "cat": "荤菜小炒", "cuisine": "闽菜", "mins": 35, "ing": "猪里脊300克、土豆1个、番茄酱3勺、红曲粉少许", "prep": ["里脊切大片，表面剞十字花刀，卷起成荔枝状，淀粉上浆", "土豆切块炸成金黄作配菜"], "seasoning": "番茄酱、白糖、香醋、生抽、盐、淀粉、食用油", "steps": ["肉卷入油锅炸至卷曲定型、形似荔枝，捞出", "番茄酱加糖醋调成红亮芡汁烧开", "下肉卷土豆快速翻裹，色泽红亮"], "finish": "形似荔枝、酸甜酥脆，福州传统名菜", "keys": ["猪肉", "土豆", "番茄酱"]}, {"id": 158, "name": "海蛎煎", "cat": "荤菜小炒", "cuisine": "闽菜", "mins": 20, "ing": "海蛎（牡蛎）300克、地瓜粉80克、鸡蛋2个、青蒜2根", "prep": ["海蛎洗净沥干，地瓜粉加水调成稀糊", "青蒜切段，鸡蛋打散"], "seasoning": "盐、白胡椒粉、甜辣酱佐餐、食用油", "steps": ["海蛎拌入粉糊，入热油锅摊平煎至边缘焦脆", "淋蛋液，撒青蒜段，翻面煎熟", "蘸甜辣酱吃，外脆内嫩"], "finish": "海蛎鲜嫩、粉浆焦香，闽南夜市招牌", "keys": ["海蛎", "鸡蛋", "青蒜"]}, {"id": 159, "name": "沙茶面", "cat": "主食", "cuisine": "闽菜", "mins": 30, "ing": "碱水面300克、沙茶酱3勺、虾、鱿鱼、豆腐泡、豆芽青菜适量", "prep": ["沙茶酱以花生、虾米、辣椒等熬制，是厦门风味核心", "海鲜处理干净，豆芽青菜洗净"], "seasoning": "沙茶酱、花生酱、盐、白糖、蒜末", "steps": ["沙茶酱加水煮成浓汤，下豆腐泡海鲜煮熟", "面条煮熟入碗，浇沙茶汤码料", "汤头浓郁微辣，香气扑鼻"], "finish": "沙茶浓香、海鲜鲜甜，厦门人的一碗面", "keys": ["面条", "沙茶酱", "虾", "豆芽"]}, {"id": 160, "name": "姜母鸭", "cat": "荤菜小炒", "cuisine": "闽菜", "mins": 60, "ing": "番鸭半只、老姜100克、米酒200毫升、麻油适量", "prep": ["鸭斩块焯水，老姜切片", "麻油下姜片小火煸至焦香，姜是灵魂"], "seasoning": "麻油、米酒、生抽、老抽、冰糖、盐", "steps": ["下鸭块大火煸炒至皮微焦", "加米酒、生抽、冰糖，小火焖40分钟", "收汁亮油，姜香鸭香交融"], "finish": "姜香浓郁、鸭肉酥烂，秋冬进补佳品", "keys": ["鸭肉", "姜", "米酒"]}, {"id": 161, "name": "福州鱼丸汤", "cat": "汤羹", "cuisine": "闽菜", "mins": 50, "ing": "鲨鱼或鳗鱼肉300克、猪肉末150克、地瓜粉适量、紫菜香菜适量", "prep": ["鱼肉刮蓉加盐搅打上劲，加地瓜粉成鱼浆", "猪肉末调成馅，鱼浆包馅挤成丸子", "冷水下锅小火煮至浮起"], "seasoning": "盐、白胡椒粉、紫菜、香菜、香油", "steps": ["鱼丸汤烧开，下紫菜调味", "盛碗撒香菜胡椒粉", "丸子皮脆馅香，汤清味鲜"], "finish": "鱼丸弹脆、内馅鲜香，福州小吃代表", "keys": ["鱼", "猪肉末", "紫菜"]}, {"id": 162, "name": "宁都三杯鸡", "cat": "荤菜小炒", "cuisine": "赣菜", "mins": 40, "ing": "三黄鸡半只、米酒1杯、猪油1杯、酱油1杯、姜片适量", "prep": ["鸡斩块，三杯即一杯米酒、一杯猪油、一杯酱油，不加水", "砂锅下猪油姜片爆香"], "seasoning": "米酒、猪油、酱油、白糖少许", "steps": ["下鸡块煸炒至皮微焦", "倒入米酒酱油，小火焖25分钟", "大火收汁，色泽红亮"], "finish": "酒香浓郁、鸡肉酥烂，赣南客家名菜", "keys": ["鸡肉", "米酒"]}, {"id": 163, "name": "藜蒿炒腊肉", "cat": "荤菜小炒", "cuisine": "赣菜", "mins": 20, "ing": "藜蒿300克、腊肉150克、干辣椒3个、蒜适量", "prep": ["藜蒿掐去老茎切段，腊肉切片蒸软", "藜蒿是鄱阳湖畔野菜，清香脆嫩"], "seasoning": "生抽、盐、料酒、食用油", "steps": ["腊肉煸出油，下干辣椒蒜爆香", "下藜蒿大火快炒至断生", "盐生抽调味，脆嫩咸香"], "finish": "藜蒿清香脆嫩，腊肉咸香，江西春日名菜", "keys": ["藜蒿", "腊肉"]}, {"id": 164, "name": "余干辣椒炒肉", "cat": "荤菜小炒", "cuisine": "赣菜", "mins": 20, "ing": "余干辣椒200克、五花肉200克、蒜适量", "prep": ["余干辣椒皮薄肉厚、辣中带甜，切段", "五花肉切片煸出油"], "seasoning": "生抽、盐、白糖、豆豉少许、食用油", "steps": ["肉片煸香盛出，下辣椒干煸至虎皮", "倒回肉片，加豆豉生抽大火翻匀"], "finish": "辣椒鲜辣带甜，肉香下饭，赣菜代表作", "keys": ["辣椒", "五花肉"]}, {"id": 165, "name": "皮蛋肉饼瓦罐汤", "cat": "汤羹", "cuisine": "赣菜", "mins": 90, "ing": "猪肉末200克、皮蛋1个、姜片适量", "prep": ["肉末加盐、淀粉、水搅打成肉饼铺入瓦罐", "皮蛋剥壳放肉饼上，加清水姜片"], "seasoning": "盐、白胡椒粉、葱花", "steps": ["瓦罐入大锅隔水慢炖1.5小时", "汤清肉嫩，皮蛋香浓", "撒葱花胡椒粉趁热喝"], "finish": "汤清味醇、肉饼嫩滑，南昌瓦罐汤招牌", "keys": ["猪肉末", "皮蛋"]}, {"id": 166, "name": "南昌拌粉", "cat": "主食", "cuisine": "赣菜", "mins": 20, "ing": "米粉300克、花生米、萝卜干、葱花、辣椒粉适量", "prep": ["米粉煮软过凉沥干", "萝卜干切碎，花生米炸脆"], "seasoning": "生抽、老抽、香醋、辣椒油、蒜末、葱花、芝麻油", "steps": ["米粉入碗浇调料拌匀", "码萝卜干花生米葱花", "配瓦罐汤是南昌标配早餐"], "finish": "粉滑味足、酸辣开胃，南昌人清晨仪式", "keys": ["米粉", "花生", "萝卜干"]}, {"id": 167, "name": "武汉热干面", "cat": "主食", "cuisine": "鄂菜", "mins": 20, "ing": "碱水面300克、芝麻酱3勺、酸豆角、萝卜干、葱花适量", "prep": ["碱水面煮至八成熟捞起拌油摊凉（掸面），吃时再烫", "芝麻酱加香油与水泄开成稀糊"], "seasoning": "芝麻酱、生抽、老抽、香醋、辣椒油、酸豆角、萝卜干、葱花", "steps": ["面条入沸水烫10秒捞起沥干", "浇芝麻酱与调料，码酸豆角萝卜干葱花", "趁热拌匀，酱香裹满每根面"], "finish": "芝麻酱香浓郁，面条筋道，武汉过早灵魂", "keys": ["面条", "芝麻酱", "酸豆角"]}, {"id": 168, "name": "清蒸武昌鱼", "cat": "水产", "cuisine": "鄂菜", "mins": 30, "ing": "武昌鱼1条（约700克）、葱姜丝适量、火腿片香菇片可选", "prep": ["武昌鱼去鳞鳃内脏，鱼身划刀，葱姜料酒腌制去腥", "盘底垫葱段，鱼身码火腿香菇片"], "seasoning": "蒸鱼豉油、料酒、盐、食用油、葱姜丝", "steps": ["水开大火蒸10–12分钟，关火焖2分钟", "倒去腥水，铺葱姜丝，浇热油激香", "淋蒸鱼豉油上桌"], "finish": "鱼肉细嫩、清鲜不腥，毛主席诗词里的名鱼", "keys": ["鱼", "葱", "姜"]}, {"id": 169, "name": "三鲜豆皮", "cat": "主食", "cuisine": "鄂菜", "mins": 40, "ing": "糯米300克、绿豆面浆、猪肉丁、香菇丁、笋丁、鸡蛋2个", "prep": ["糯米提前浸泡蒸熟，肉丁香菇笋丁炒成三鲜馅", "绿豆面浆摊成薄皮，淋蛋液"], "seasoning": "生抽、盐、白胡椒粉、葱花、食用油", "steps": ["豆皮上铺糯米与三鲜馅，折叠成方块", "平底锅煎至两面金黄酥脆", "切块撒葱花，配蛋酒吃"], "finish": "皮脆馅香、糯米软糯，武汉过早四大天王", "keys": ["糯米", "猪肉", "香菇", "鸡蛋"]}, {"id": 170, "name": "沔阳三蒸", "cat": "荤菜小炒", "cuisine": "鄂菜", "mins": 60, "ing": "五花肉300克、鱼块300克、茼蒿或土豆300克、蒸肉米粉150克", "prep": ["蒸肉米粉以大米与香料炒制磨粉，是三蒸灵魂", "肉、鱼、菜分别拌米粉与调料"], "seasoning": "蒸肉米粉、生抽、老抽、盐、白糖、姜末", "steps": ["三样食材分格码入蒸笼", "大火蒸40–50分钟至酥烂", "米粉吸油香，荤素同蒸"], "finish": "粉香浓郁、酥烂入味，湖北蒸菜代表", "keys": ["五花肉", "鱼", "土豆"]}, {"id": 171, "name": "松鼠鳜鱼", "cat": "水产", "cuisine": "苏州菜", "mins": 45, "ing": "鳜鱼1条（约750克）、松子适量、番茄酱3勺、淀粉适量", "prep": ["鳜鱼去骨，鱼肉剞菱形花刀，拍干淀粉抖散成松鼠毛状", "调糖醋汁：番茄酱、糖、醋、生抽、水淀粉"], "seasoning": "番茄酱、白糖、香醋、生抽、盐、淀粉、松子、食用油", "steps": ["提鱼尾入热油锅炸至金黄定型，花刀粒粒竖起", "糖醋汁烧开勾芡，浇在鱼身上吱吱作响", "撒松子，形似松鼠、色泽红亮"], "finish": "外脆内嫩、酸甜适口，苏帮菜造型与口味双绝", "keys": ["鳜鱼", "番茄酱", "松子"]}, {"id": 172, "name": "响油鳝糊", "cat": "水产", "cuisine": "苏州菜", "mins": 30, "ing": "鳝丝300克、姜丝蒜末适量、胡椒粉适量", "prep": ["鳝丝加盐醋搓洗去黏液，沸水汆烫去腥", "调味汁：生抽、老抽、糖、料酒、水淀粉"], "seasoning": "生抽、老抽、白糖、料酒、胡椒粉、麻油、食用油", "steps": ["宽油下鳝丝大火快炒，烹料酒去腥", "加调味汁勾芡收汁，盛盘堆成小山", "顶上放姜丝蒜末胡椒粉，浇滚烫热油刺啦作响"], "finish": "鳝丝嫩滑、胡椒辛香，响油上桌仪式感十足", "keys": ["鳝鱼", "姜", "蒜"]}, {"id": 173, "name": "苏式爆鱼面", "cat": "主食", "cuisine": "苏州菜", "mins": 50, "ing": "草鱼段400克、细面300克、青菜2棵、姜葱适量", "prep": ["鱼段加盐料酒腌制，入油锅炸至外脆内嫩", "爆鱼入卤汁浸泡入味，甜咸口"], "seasoning": "生抽、老抽、白糖、八角、桂皮、盐、食用油", "steps": ["细面煮熟入清汤碗，码青菜", "放上爆鱼块，浇一勺卤汁", "面细汤清，爆鱼酥香"], "finish": "面条细韧、汤清味鲜，爆鱼甜咸酥香，苏式汤面代表", "keys": ["鱼", "面条", "青菜"]}, {"id": 174, "name": "樱桃肉", "cat": "荤菜小炒", "cuisine": "苏州菜", "mins": 70, "ing": "五花肉500克、红曲米少许、冰糖50克、青菜心适量", "prep": ["五花肉切小方块，红曲水上色如樱桃", "肉块煸炒后加冰糖、生抽、料酒小火焖炖"], "seasoning": "红曲米、冰糖、生抽、老抽、料酒、盐", "steps": ["小火炖50分钟至酥烂，汤汁收浓发亮", "青菜心焯水围边，肉块码盘", "色泽红亮如樱桃，入口即化"], "finish": "色如樱桃、酥烂甜香，苏帮菜精致代表", "keys": ["五花肉", "青菜"]}, {"id": 175, "name": "清炒虾仁", "cat": "水产", "cuisine": "苏州菜", "mins": 20, "ing": "河虾仁300克、鸡蛋清1个、淀粉适量、葱姜水适量", "prep": ["虾仁挑去虾线，加盐、蛋清、淀粉上浆，冷藏30分钟", "这是苏帮菜滑炒技法，虾仁才嫩"], "seasoning": "盐、料酒、白糖少许、食用油", "steps": ["油温四成热下虾仁滑散至变白即捞出", "锅留底油烹料酒，下虾仁快速翻匀", "盐糖调味，洁白如玉"], "finish": "虾仁洁白脆嫩、清鲜淡雅，苏帮菜见功力", "keys": ["虾", "鸡蛋"]}, {"id": 176, "name": "台式卤肉饭", "cat": "主食", "cuisine": "台湾菜", "mins": 70, "ing": "五花肉500克、红葱头100克、鸡蛋4个、米饭适量", "prep": ["五花肉切小丁，红葱头切碎炸成红葱酥，香气核心", "肉丁煸炒出油，下红葱酥炒香"], "seasoning": "生抽、老抽、冰糖、米酒、五香粉、盐", "steps": ["加水与调料小火卤50分钟，汤汁浓稠胶质满满", "卤蛋同锅入味", "浇在热米饭上，配酸黄瓜解腻"], "finish": "卤汁浓郁、肉丁胶糯，红葱香气，台湾国民美食", "keys": ["五花肉", "米饭", "鸡蛋", "洋葱"]}, {"id": 177, "name": "台式三杯鸡", "cat": "荤菜小炒", "cuisine": "台湾菜", "mins": 35, "ing": "鸡腿肉500克、九层塔1把、姜片蒜瓣适量", "prep": ["三杯即一杯麻油、一杯米酒、一杯酱油", "鸡腿斩块，姜片蒜瓣备好"], "seasoning": "麻油、米酒、酱油、冰糖、九层塔", "steps": ["麻油煸香姜片蒜瓣至微焦", "下鸡块大火炒至皮焦香", "加米酒酱油冰糖焖15分钟收汁", "关火下九层塔翻匀，香气扑鼻"], "finish": "麻油酒香、九层塔提味，鸡肉焦香入味", "keys": ["鸡肉", "九层塔", "姜", "蒜"]}, {"id": 178, "name": "蚵仔煎", "cat": "荤菜小炒", "cuisine": "台湾菜", "mins": 20, "ing": "蚵仔（牡蛎）250克、地瓜粉80克、鸡蛋2个、小白菜适量", "prep": ["蚵仔洗净，地瓜粉调浆，小白菜切段", "与闽南海蛎煎同源，台式加小白菜与甜辣酱"], "seasoning": "盐、白胡椒粉、甜辣酱、食用油", "steps": ["蚵仔粉浆入锅摊平，码小白菜淋蛋液", "煎至边缘焦脆、内里软嫩", "浇甜辣酱，夜市风味"], "finish": "蚵仔鲜嫩、粉浆软糯，台湾夜市必吃", "keys": ["海蛎", "鸡蛋", "小白菜"]}, {"id": 179, "name": "台式红烧牛肉面", "cat": "主食", "cuisine": "台湾菜", "mins": 120, "ing": "牛腱600克、面条300克、番茄1个、酸菜、青菜适量", "prep": ["牛腱切大块焯水，番茄炒出沙", "豆瓣酱炒香下牛肉，加八角桂皮花椒与热水"], "seasoning": "豆瓣酱、生抽、老抽、冰糖、料酒、盐、酸菜", "steps": ["小火炖1.5–2小时至牛腱软烂入味", "面条煮熟入碗，浇牛肉汤码肉块青菜", "加酸菜提味，汤浓肉烂"], "finish": "汤头浓郁微辣，牛腱软烂，台湾牛肉面招牌", "keys": ["牛肉", "面条", "番茄", "酸菜"]}, {"id": 180, "name": "盐酥鸡", "cat": "荤菜小炒", "cuisine": "台湾菜", "mins": 35, "ing": "鸡腿肉500克、地瓜粉100克、九层塔1把、蒜末适量", "prep": ["鸡腿切小块，加生抽、米酒、蒜末、五香粉腌30分钟", "裹粗地瓜粉静置返潮，炸衣才酥"], "seasoning": "生抽、米酒、五香粉、盐、胡椒盐、食用油", "steps": ["油温六成热下鸡块炸至金黄，捞出升高油温复炸酥脆", "九层塔入油锅炸香捞出同盘", "撒胡椒盐，趁热吃"], "finish": "外酥内嫩、九层塔香，台湾夜市人气王", "keys": ["鸡肉", "九层塔", "蒜"]}, {"id": 181, "name": "葱烧海参", "cat": "水产", "cuisine": "鲁菜", "mins": 60, "ing": "水发海参4只、大葱白3段、高汤300毫升", "prep": ["海参发制到位，葱白切段入油锅炸至金黄成葱油与葱段", "高汤加生抽老抽糖调成芡汁"], "seasoning": "生抽、老抽、白糖、料酒、淀粉、葱油", "steps": ["海参入高汤小火煨入味", "勾芡收汁，码炸葱段，浇葱油", "葱香浓郁，海参软糯"], "finish": "葱香醇厚、海参软糯，鲁菜宴席大菜", "keys": ["海参", "大葱"]}, {"id": 182, "name": "九转大肠", "cat": "荤菜小炒", "cuisine": "鲁菜", "mins": 90, "ing": "猪大肠800克、砂仁肉桂胡椒等香料适量、香菜适量", "prep": ["大肠反复搓洗去异味，煮至软烂切段", "先炸后烧，酸甜苦辣咸五味调和"], "seasoning": "白糖、香醋、生抽、老抽、胡椒粉、砂仁、肉桂、盐", "steps": ["大肠段入油锅炸至红亮", "加糖醋与香料小火烧至入味收汁", "撒香菜，色泽红润"], "finish": "软嫩酸甜、五味俱全，济南传统名菜", "keys": ["猪大肠", "香菜"]}, {"id": 183, "name": "糖醋鲤鱼", "cat": "水产", "cuisine": "鲁菜", "mins": 40, "ing": "黄河鲤鱼1条（约800克）、番茄酱或糖醋汁、淀粉适量", "prep": ["鲤鱼去鳞鳃，鱼身剞牡丹花刀，拍淀粉", "提头尾入油锅炸至金黄定型，形如跃龙门"], "seasoning": "白糖、米醋、生抽、盐、淀粉、食用油", "steps": ["糖醋汁烧开勾芡至明亮", "浇在炸好的鱼身上，滋滋作响", "外脆内嫩，酸甜适口"], "finish": "形如跃龙门，酸甜酥脆，鲁菜经典造型菜", "keys": ["鲤鱼", "白糖", "香醋"]}, {"id": 184, "name": "油爆双脆", "cat": "荤菜小炒", "cuisine": "鲁菜", "mins": 20, "ing": "猪肚头150克、鸡胗150克、葱姜蒜适量", "prep": ["肚头鸡胗剞花刀，沸水汆烫数秒即捞，火候以秒计", "调碗汁：生抽、醋、糖、胡椒粉、淀粉水"], "seasoning": "生抽、香醋、白糖、胡椒粉、盐、淀粉、食用油", "steps": ["旺火热油下双脆与葱姜蒜，烹入碗汁", "快速翻匀十几秒即出锅", "脆嫩爽口，见火功"], "finish": "脆嫩鲜香、火候精准，鲁菜爆炒功夫菜", "keys": ["猪肚", "鸡胗"]}, {"id": 185, "name": "河南烩面", "cat": "主食", "cuisine": "豫菜", "mins": 60, "ing": "面粉400克、羊肉300克、海带丝、豆腐丝、粉条、香菜适量", "prep": ["面团加盐揉匀饧透，擀成宽片，抻拉成烩面坯", "羊肉炖汤，汤白味鲜是关键"], "seasoning": "盐、白胡椒粉、香菜、辣椒油、糖蒜佐餐", "steps": ["羊肉汤烧开，烩面抻长下锅", "下海带豆腐丝粉条同煮", "盛碗码羊肉，撒香菜胡椒粉，配糖蒜"], "finish": "汤白面筋、羊肉鲜香，河南人的一碗面", "keys": ["面粉", "羊肉", "海带", "粉条"]}, {"id": 186, "name": "胡辣汤", "cat": "汤羹", "cuisine": "豫菜", "mins": 40, "ing": "牛肉150克、面筋、木耳、黄花菜、花生、粉条适量、胡椒粉2勺", "prep": ["牛肉切丁煮汤，面筋洗好撕块", "胡椒与多种香料是胡辣汤灵魂，辛辣暖胃"], "seasoning": "胡椒粉、盐、生抽、香醋、香油、淀粉", "steps": ["牛肉汤下木耳黄花菜花生粉条煮熟", "下面筋，淀粉勾芡至浓稠", "胡椒粉调味，淋香油，配油条水煎包"], "finish": "辛辣浓香、料足汤稠，河南早餐招牌", "keys": ["牛肉", "木耳", "花生", "粉条"]}, {"id": 187, "name": "洛阳水席牡丹燕菜", "cat": "汤羹", "cuisine": "豫菜", "mins": 60, "ing": "白萝卜1个、火腿丝、蛋皮丝、香菇丝、高汤适量", "prep": ["白萝卜切细丝，盐腌后拌淀粉蒸熟，形似燕窝", "高汤调味，配菜切丝码盘成牡丹状"], "seasoning": "盐、白胡椒粉、高汤、香油", "steps": ["萝卜丝入高汤煮入味，盛大碗", "码火腿蛋皮香菇丝成花", "汤清味鲜，萝卜丝滑嫩如燕窝"], "finish": "清鲜淡雅、形如牡丹，洛阳水席头菜", "keys": ["白萝卜", "火腿", "鸡蛋", "香菇"]}, {"id": 188, "name": "开封灌汤包", "cat": "主食", "cuisine": "豫菜", "mins": 80, "ing": "面粉300克、猪肉末300克、皮冻150克、姜末适量", "prep": ["皮冻切碎拌入肉馅，蒸化成汤，灌汤关键", "面团饧透，擀成中间厚边缘薄的皮"], "seasoning": "盐、生抽、料酒、姜末、香醋佐餐", "steps": ["包入肉馅捏十八个褶，收口留小孔", "水开大火蒸8分钟", "先开窗、后喝汤、一口光，配香醋姜丝"], "finish": "皮薄汤足、鲜香不腻，开封名吃", "keys": ["面粉", "猪肉末", "姜"]}, {"id": 189, "name": "西湖醋鱼", "cat": "水产", "cuisine": "浙江菜", "mins": 30, "ing": "草鱼1条（约700克）、姜末适量、糖醋汁适量", "prep": ["草鱼饿养去泥腥，剖两片，沸水汆煮至刚熟", "火候讲究嫩，煮过则老"], "seasoning": "白糖、米醋、生抽、老抽、淀粉、姜末", "steps": ["鱼捞出装盘，煮鱼汤调糖醋芡汁", "芡汁浓稠发亮浇在鱼上，撒姜末"], "finish": "鱼肉嫩如蟹肉，酸甜清鲜，杭帮菜代表", "keys": ["鱼", "白糖", "香醋", "姜"]}, {"id": 190, "name": "东坡肉", "cat": "荤菜小炒", "cuisine": "浙江菜", "mins": 120, "ing": "五花肉800克、绍兴酒200毫升、冰糖50克、葱姜适量", "prep": ["五花肉切大方块，焯水后绑十字草绳防散", "砂锅垫葱姜，肉皮朝下码放"], "seasoning": "绍兴酒、生抽、老抽、冰糖、盐", "steps": ["加酒与调料，小火慢炖1.5–2小时", "翻面再炖至酥烂，收汁红亮", "入口即化，酒香浓郁"], "finish": "酥烂不腻、酒香醇厚，苏东坡的千古名菜", "keys": ["五花肉", "绍兴酒"]}, {"id": 191, "name": "龙井虾仁", "cat": "水产", "cuisine": "浙江菜", "mins": 25, "ing": "河虾仁300克、龙井新茶5克、鸡蛋清1个", "prep": ["虾仁上浆冷藏，龙井茶泡开取茶叶与茶汁", "滑炒技法保虾仁脆嫩"], "seasoning": "盐、料酒、淀粉、食用油", "steps": ["油温四成热滑散虾仁捞出", "下茶叶与少许茶汁，下虾仁快炒", "茶香清雅，虾仁洁白"], "finish": "茶香清幽、虾仁脆嫩，杭帮菜雅致代表", "keys": ["虾", "龙井茶", "鸡蛋"]}, {"id": 192, "name": "宁波汤圆", "cat": "主食", "cuisine": "浙江菜", "mins": 40, "ing": "糯米粉300克、黑芝麻100克、猪油80克、白糖80克", "prep": ["黑芝麻炒香碾碎，与猪油白糖拌成馅，冷藏凝固", "糯米粉加水揉成团，揪剂包馅搓圆"], "seasoning": "白糖、桂花少许", "steps": ["水开下汤圆，小火煮至浮起再煮2分钟", "盛碗撒桂花，皮糯馅流"], "finish": "皮薄馅足、芝麻流心，宁波汤圆名满天下", "keys": ["糯米粉", "黑芝麻"]}, {"id": 193, "name": "北京烤鸭家庭版", "cat": "荤菜小炒", "cuisine": "京津冀菜", "mins": 120, "ing": "鸭子1只、荷叶饼、黄瓜条葱丝、甜面酱适量", "prep": ["鸭子打气烫皮刷糖水，风干数小时，皮脆关键", "烤箱200℃烤60–80分钟至枣红油亮"], "seasoning": "甜面酱、白糖、黄瓜、葱丝、荷叶饼", "steps": ["片鸭皮肉，荷叶饼卷鸭肉黄瓜葱丝蘸甜面酱", "鸭架熬汤，一鸭两吃"], "finish": "皮脆肉嫩、枣红油亮，北京味道代表，家庭版简化工艺", "keys": ["鸭肉", "黄瓜", "大葱", "面粉"]}, {"id": 194, "name": "天津煎饼果子", "cat": "主食", "cuisine": "京津冀菜", "mins": 20, "ing": "绿豆面糊、鸡蛋1个、馃箅儿或油条、葱花香菜适量", "prep": ["绿豆面调糊，摊成薄饼", "打鸡蛋摊匀，撒葱花香菜"], "seasoning": "甜面酱、腐乳汁、辣椒酱、芝麻", "steps": ["饼翻面刷酱，放馃箅儿折叠", "外软内脆，酱香浓郁，天津早餐灵魂"], "finish": "饼软馃脆、酱香四溢，天津人清晨的仪式", "keys": ["绿豆面", "鸡蛋", "油条"]}, {"id": 195, "name": "老北京炸酱面", "cat": "主食", "cuisine": "京津冀菜", "mins": 35, "ing": "手擀面300克、五花肉丁200克、干黄酱甜面酱、黄瓜丝豆芽萝卜丝适量", "prep": ["五花肉切丁，干黄酱加水澥开", "肉丁煸炒出油，下酱小火慢炸出酱香"], "seasoning": "干黄酱、甜面酱、白糖、姜末、食用油", "steps": ["炸酱熬至油酱分离、香气浓郁", "面条煮熟过凉，码菜码浇炸酱拌匀"], "finish": "酱香浓郁、菜码清爽，老北京夏日味道", "keys": ["面条", "五花肉", "黄瓜", "豆芽"]}, {"id": 196, "name": "河北驴肉火烧", "cat": "主食", "cuisine": "京津冀菜", "mins": 90, "ing": "驴肉500克、火烧饼4个、青椒香菜适量", "prep": ["驴肉加老汤香料卤至酥烂，剁碎浇卤汁", "火烧饼烤至外脆内软，剖开夹肉"], "seasoning": "生抽、老抽、八角、桂皮、盐、青椒、香菜", "steps": ["夹入驴肉碎与青椒香菜，趁热吃", "天上龙肉地下驴肉，河间名吃"], "finish": "火烧酥脆、驴肉香浓，河北河间招牌", "keys": ["驴肉", "面粉", "青椒"]}, {"id": 197, "name": "辣椒炒肉", "cat": "荤菜小炒", "cuisine": "湘菜", "mins": 20, "ing": "螺丝椒200克、五花肉200克、蒜适量、豆豉少许", "prep": ["螺丝椒切滚刀，五花肉切片", "辣椒干煸至虎皮盛出"], "seasoning": "生抽、老抽、盐、白糖、豆豉、食用油", "steps": ["五花肉煸出油微焦，下蒜豆豉爆香", "倒回辣椒大火翻匀，锅气十足"], "finish": "辣椒香辣、肉片焦香，湘菜下饭第一名", "keys": ["辣椒", "五花肉"]}, {"id": 198, "name": "毛氏红烧肉", "cat": "荤菜小炒", "cuisine": "湘菜", "mins": 80, "ing": "五花肉600克、冰糖50克、干辣椒3个、八角桂皮适量", "prep": ["五花肉切大块焯水，炒糖色下肉煸炒", "不加酱油，靠糖色上色是毛氏特色"], "seasoning": "冰糖、盐、料酒、干辣椒、八角、桂皮", "steps": ["加水小火炖60分钟至酥烂", "大火收汁，色泽红亮微辣"], "finish": "酥烂不腻、甜中带辣，湘菜经典红烧肉", "keys": ["五花肉", "干辣椒"]}, {"id": 199, "name": "大煮干丝", "cat": "素菜", "cuisine": "江淮菜", "mins": 40, "ing": "豆腐干300克、火腿丝、虾仁、笋丝、高汤适量", "prep": ["豆腐干片成薄片再切细丝，刀工见功夫", "干丝沸水烫三遍去豆腥"], "seasoning": "盐、白胡椒粉、高汤、香油、姜丝", "steps": ["高汤烧开下干丝与配菜煮入味", "盛碗码火腿虾仁，撒姜丝", "汤清丝细，淮扬菜刀工代表"], "finish": "干丝细如发、汤清味鲜，扬州淮扬菜名片", "keys": ["豆腐干", "火腿", "虾", "竹笋"]}, {"id": 200, "name": "腌笃鲜", "cat": "汤羹", "cuisine": "上海本帮", "mins": 70, "ing": "咸肉200克、鲜五花肉300克、春笋300克、百叶结适量", "prep": ["咸肉鲜肉切块焯水，春笋切滚刀焯去涩", "腌是咸肉，笃是小火慢炖，鲜是春笋"], "seasoning": "盐少许、姜片、料酒、葱结", "steps": ["咸鲜肉加水小火炖40分钟，汤色奶白", "下春笋百叶结再炖20分钟", "咸鲜交融，春日上海味道"], "finish": "汤白味鲜、笋脆肉香，上海人春天的仪式", "keys": ["咸肉", "五花肉", "竹笋", "百叶结"]}];
+const CUISINE_ORDER = ["东北菜","京津冀菜","山西菜","内蒙古菜","西北菜","陕西菜","鲁菜","豫菜","江淮菜","苏州菜","上海本帮","浙江菜","徽菜","闽菜","赣菜","鄂菜","湘菜","川菜","重庆菜","黔菜","滇菜","粤菜","桂菜","海南菜","台湾菜"];
+const CAT_STYLE = {
+  "荤菜小炒":["#b84a2b","#e08a4c"],
+  "水产":["#1f6f8b","#5fb3c9"],
+  "素菜":["#2f7a4d","#8fbf6f"],
+  "汤羹":["#c98a2d","#e5c26b"],
+  "主食":["#7a5a36","#c9a15f"]
+};
+const state = {selected:new Set(), mode:"match", cat:"全部", cuisine:"全部菜系", name:"", sort:"match"};
+const openIds = new Set(); // 已展开做法的菜，筛选/缩放重排时保持展开
+
+// 食材词频 -> 常用芯片
+const freq = {};
+DISHES.forEach(d=>d.keys.forEach(k=>freq[k]=(freq[k]||0)+1));
+const ALL_KEYS = Object.keys(freq).sort((a,b)=>freq[b]-freq[a]||a.localeCompare(b,"zh"));
+const PRESETS = ALL_KEYS.slice(0,40);
+
+const $ = id=>document.getElementById(id);
+const esc = s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+// 难度：按总时长 + 备菜/步骤条数家常分级（估算，非专业评级）
+function difficultyOf(d){
+  const work=d.prep.length+d.steps.length;
+  if(d.mins>=60||work>=10)return {level:3,label:"进阶",dots:"●●●"};
+  if(d.mins>=30||work>=8)return {level:2,label:"中等",dots:"●●○"};
+  return {level:1,label:"简单",dots:"●○○"};
+}
+// 营养提示：按主料类别定性归纳，不编造热量/克数等检测数值
+function nutritionOf(d){
+  const k=d.keys.join("、"), name=d.name, tags=[];
+  const has=(...ws)=>ws.some(w=>k.includes(w)||name.includes(w));
+  if(has("鱼","虾","蟹","蛤蜊","花蛤","带鱼","鲈鱼","鲫鱼","海蛎","田螺","海参","鳜鱼","鳝鱼"))tags.push("水产优质蛋白");
+  else if(has("鸡肉","鸡翅","牛肉","羊肉","鸭肉","牛肉末","羊肉末","驴肉"))tags.push("动物蛋白");
+  else if(has("猪肉","五花肉","排骨","肉末","猪肉末","火腿","腊肉","咸肉"))tags.push("肉类蛋白");
+  if(has("鸡蛋","皮蛋"))tags.push("蛋类蛋白");
+  if(has("豆腐","黄豆","豆腐皮"))tags.push("豆制品蛋白");
+  if(has("青椒","白菜","小白菜","生菜","空心菜","油麦菜","青菜","西兰花","花菜","豆角","包菜","韭菜","芹菜","芥兰","莴笋","荷兰豆","豆芽","黄瓜","番茄","茄子","冬瓜","丝瓜","白萝卜","海带","木耳","香菇","金针菇","莲藕","蒜苔","蒜苗","洋葱","辣椒","竹笋","藜蒿","折耳根","紫苏","九层塔","青蒜","大头菜","芋头"))tags.push("蔬菜膳食纤维");
+  if(d.cat==="主食"||has("土豆","红薯","玉米","山药"))tags.push("碳水供能");
+  if(has("清蒸","白灼","凉拌","清炒"))tags.push("做法相对清淡");
+  const warns=[];
+  if(has("五花肉","扣肉","回锅")||name.includes("红烧肉"))warns.push("脂肪偏高，适量吃");
+  if(has("糖醋","可乐")||name.includes("糖醋"))warns.push("含糖偏高");
+  if(has("麻婆","水煮","剁椒","辣子","酸辣","泡椒","干辣椒"))warns.push("辛辣刺激");
+  if(has("油焖","干煸","干锅","虎皮"))warns.push("用油偏多");
+  const note=(tags.length?("营养亮点："+tags.slice(0,3).join("、")+"。"):"家常搭配，注意荤素均衡。")
+    +(warns.length?("提醒："+warns.join("；")+"，可少油少盐、搭配绿叶菜。"):"")
+    +"（定性提示，为家常估算，非营养检测值。）";
+  return {tags:tags.slice(0,3),warns,note};
+}
+
+// 主料 -> 卡面着色
+const ING_COLOR=[
+  [/番茄/,"#d94f35"],[/鸡蛋|皮蛋/,"#f2c14e"],[/青椒|蒜苗|蒜苔|韭菜|芹菜|芥兰|莴笋|荷兰豆|豆角|空心菜|油麦菜|小白菜|青菜|生菜|包菜|白菜|西兰花|丝瓜|黄瓜/,"#5d9c59"],
+  [/胡萝卜/,"#e07b39"],[/土豆|红薯|玉米|山药|莲藕/,"#e8cf8f"],[/茄子/,"#7a4a7e"],[/木耳|海带|紫菜|香菇|金针菇|梅干菜|酸菜|酸萝卜|榨菜/,"#5a4a3a"],
+  [/豆腐|豆腐皮|粉丝|粉条|面条|河粉|米粉|红薯粉|面粉|米饭/,"#f3ead2"],[/虾|蟹|蛤蜊|花蛤/,"#e8836b"],[/鱼|带鱼/,"#9fc3d4"],
+  [/五花肉|排骨|猪肉|肉末|火腿/,"#c97b63"],[/牛肉|羊肉/,"#9a5a44"],[/鸡肉|鸡翅|鸭肉/,"#d9a05b"],[/花生/,"#d8b078"],
+  [/干辣椒|剁椒|泡椒|花椒/,"#c23b2a"],[/洋葱|大葱|葱|姜|蒜/,"#cfd8b8"],[/豆芽/,"#e6e2b8"],[/冬瓜|白萝卜/,"#dfe8d8"],[/可乐|咖喱|番茄酱|椒盐/,"#b86a3a"],[/辣椒|糟辣椒|酸笋/,"#c23b2a"],[/柠檬|芒果|椰子/,"#e8c84a"],[/芋头|莜面|饵块|糯米粉|绿豆面|大头菜|萝卜干/,"#e8cf8f"],[/紫苏|折耳根|藜蒿|九层塔|青蒜|小白菜|茼蒿/,"#5d9c59"],[/海蛎|田螺|海参|鳜鱼|鳝鱼/,"#9fc3d4"],[/腊肉|咸肉|驴肉|羊肉末|猪大肠|猪肚|鸡胗/,"#c97b63"],[/腐竹|百叶结|豆腐干|芸豆|黑芝麻/,"#d8b078"]
+];
+function ingColor(key,fallback){
+  for(const [re,c] of ING_COLOR)if(re.test(key))return c;
+  return fallback;
+}
+// 确定性伪随机（同菜每次渲染一致）
+function seeded(id){let x=id*2654435761%4294967296;return ()=>{x=(x*1664525+1013904223)%4294967296;return x/4294967296;};}
+
+function artSVG(d){
+  const [c1,c2]=CAT_STYLE[d.cat]||["#666","#999"];
+  const gid="g"+d.id, rnd=seeded(d.id);
+  const fs=d.name.length<=5?32:(d.name.length<=7?27:22);
+  const diff=difficultyOf(d);
+  const keys=d.keys.join("、"), name=d.name;
+  const isSoup=d.cat==="汤羹"||/汤|羹/.test(name);
+  const isNoodle=/面条|河粉|米粉|红薯粉|粉丝/.test(keys)&&d.cat==="主食";
+  const isBowl=isSoup||isNoodle||/炒饭|酸辣粉/.test(name);
+  const isFish=/鱼|带鱼/.test(keys)&&!isSoup;
+  const isShrimp=/虾/.test(keys), isCrab=/蟹/.test(keys);
+  const isDumpling=/饺子|盒子|饼/.test(name);
+  const cx=302, cy=88;
+  // 食物堆：按主料逐样着色的小块，位置由种子决定
+  const cols=d.keys.map(k=>ingColor(k,c1));
+  let mound="";
+  const n=isBowl?16:20;
+  for(let i=0;i<n;i++){
+    const a=rnd()*Math.PI*2, r=Math.sqrt(rnd())*(isBowl?44:52);
+    const x=(cx+Math.cos(a)*r).toFixed(1), y=(cy-6+Math.sin(a)*r*0.42).toFixed(1);
+    const rx=(9+rnd()*11).toFixed(1), ry=(6+rnd()*6).toFixed(1);
+    mound+=`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${cols[i%cols.length]}" opacity="${(0.75+rnd()*0.25).toFixed(2)}" transform="rotate(${(rnd()*70-35).toFixed(0)} ${x} ${y})"/>`;
+  }
+  // 葱花/芝麻点缀
+  let garnish="";
+  for(let i=0;i<14;i++){
+    const a=rnd()*Math.PI*2, r=Math.sqrt(rnd())*46;
+    garnish+=`<circle cx="${(cx+Math.cos(a)*r).toFixed(1)}" cy="${(cy-8+Math.sin(a)*r*0.4).toFixed(1)}" r="1.8" fill="${i%3?"#3f7a3a":"#fff6dd"}" opacity=".9"/>`;
+  }
+  // 特色轮廓：鱼 / 虾 / 蟹 / 饺子 / 面条 / 蛋黄
+  let feature="";
+  if(isFish){
+    feature=`<g><ellipse cx="${cx}" cy="${cy-8}" rx="56" ry="19" fill="#b9d2de"/><path d="M${cx+48} ${cy-8} L${cx+74} ${cy-26} L${cx+74} ${cy+10} Z" fill="#8fb4c6"/><path d="M${cx-30} ${cy-24} Q${cx} ${cy-34} ${cx+26} ${cy-22}" stroke="#7ba3b8" stroke-width="3" fill="none"/><circle cx="${cx-38}" cy="${cy-12}" r="3.4" fill="#24313a"/><path d="M${cx-52} ${cy-4} Q${cx-44} ${cy} ${cx-52} ${cy+4}" stroke="#7ba3b8" stroke-width="2.4" fill="none"/></g>`;
+  }else if(isShrimp){
+    feature=[-34,0,34].map(dx=>`<path d="M${cx+dx-16} ${cy+2} A17 15 0 1 1 ${cx+dx+14} ${cy-14}" stroke="#e8836b" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M${cx+dx+14} ${cy-14} l10 -7 M${cx+dx+14} ${cy-14} l12 1" stroke="#d96a50" stroke-width="2.6" stroke-linecap="round"/>`).join("");
+  }else if(isCrab){
+    feature=`<g stroke="#c2543a" stroke-width="4" stroke-linecap="round" fill="none"><path d="M${cx-26} ${cy-2} l-24 -12 M${cx-28} ${cy+6} l-26 2 M${cx+26} ${cy-2} l24 -12 M${cx+28} ${cy+6} l26 2"/></g><ellipse cx="${cx}" cy="${cy-4}" rx="34" ry="20" fill="#d96a50"/><circle cx="${cx-52}" cy="${cy-18}" r="11" fill="#c2543a"/><circle cx="${cx+52}" cy="${cy-18}" r="11" fill="#c2543a"/><circle cx="${cx-9}" cy="${cy-20}" r="3" fill="#5a2a1e"/><circle cx="${cx+9}" cy="${cy-20}" r="3" fill="#5a2a1e"/>`;
+  }else if(isDumpling){
+    feature=[[-38,4],[0,-10],[38,4],[-19,16],[19,16]].map(([dx,dy])=>`<g transform="translate(${cx+dx} ${cy+dy})"><path d="M-20 6 Q0 -16 20 6 Q0 14 -20 6 Z" fill="#f6ecd4" stroke="#d9c69a" stroke-width="1.6"/><path d="M-14 1 Q0 -8 14 1" stroke="#d9c69a" stroke-width="1.6" fill="none"/></g>`).join("");
+  }else if(isNoodle){
+    feature=[-14,-4,6].map(dy=>`<path d="M${cx-48} ${cy+dy} q12 -9 24 0 t24 0 t24 0 t24 0" stroke="#f0dfae" stroke-width="4.4" fill="none" stroke-linecap="round"/>`).join("");
+  }else if(/鸡蛋/.test(keys)&&!isSoup){
+    feature=[[-26,-8],[14,-14],[30,4]].map(([dx,dy])=>`<circle cx="${cx+dx}" cy="${cy+dy}" r="12" fill="#fff8e8"/><circle cx="${cx+dx}" cy="${cy+dy}" r="6" fill="#f2a93b"/>`).join("");
+  }
+  const steam=isBowl?[-26,0,26].map(dx=>`<path d="M${cx+dx} ${cy-44} q-6 -8 0 -16 q6 -7 0 -14" stroke="rgba(255,255,255,.75)" stroke-width="3.4" fill="none" stroke-linecap="round"/>`).join(""):"";
+  const vessel=isBowl
+    ?`<ellipse cx="${cx}" cy="${cy+34}" rx="46" ry="7" fill="rgba(0,0,0,.16)"/><path d="M${cx-66} ${cy-16} L${cx+66} ${cy-16} L${cx+44} ${cy+30} Q${cx} ${cy+40} ${cx-44} ${cy+30} Z" fill="#fdfaf2"/><path d="M${cx-66} ${cy-16} L${cx+66} ${cy-16} L${cx+60} ${cy+2} L${cx-60} ${cy+2} Z" fill="${c1}" opacity=".28"/><ellipse cx="${cx}" cy="${cy-16}" rx="66" ry="15" fill="#fffdf6"/><ellipse cx="${cx}" cy="${cy-16}" rx="58" ry="12" fill="${isSoup?"#f3dfae":cols[0]}" opacity=".9"/>`
+    :`<ellipse cx="${cx}" cy="${cy+30}" rx="78" ry="12" fill="rgba(0,0,0,.16)"/><ellipse cx="${cx}" cy="${cy+8}" rx="80" ry="34" fill="#fdfaf2"/><ellipse cx="${cx}" cy="${cy+4}" rx="66" ry="26" fill="#f1e9d6"/>`;
+  const foodY=isBowl?0:0;
+  return `<svg class="card-art" viewBox="0 0 400 168" role="img" aria-label="${esc(d.name)}" preserveAspectRatio="xMidYMid slice">
+  <defs><linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>
+  <rect width="400" height="168" fill="url(#${gid})"/>
+  <circle cx="46" cy="26" r="30" fill="rgba(255,255,255,.13)"/><circle cx="120" cy="150" r="40" fill="rgba(255,255,255,.10)"/><circle cx="372" cy="18" r="22" fill="rgba(255,255,255,.12)"/>
+  <rect y="138" width="400" height="30" fill="rgba(0,0,0,.10)"/>
+  ${vessel}
+  <g transform="translate(0 ${isBowl?-8:foodY})">${mound}${feature}${garnish}</g>
+  ${steam}
+  <text x="24" y="72" font-size="${fs}" font-weight="700" fill="#fff" font-family="Songti SC, STSong, Noto Serif SC, serif">${esc(d.name)}</text>
+  <text x="25" y="100" font-size="13.5" fill="rgba(255,255,255,.92)">${esc(d.cuisine)} · ${esc(d.cat)} · 约${d.mins}分钟 · 难度${diff.label}</text>
+  </svg>`;
+}
+
+function matchOf(d){
+  const have=d.keys.filter(k=>state.selected.has(k));
+  const miss=d.keys.filter(k=>!state.selected.has(k));
+  return {have,miss,ratio:d.keys.length?have.length/d.keys.length:0};
+}
+
+function renderPresets(){
+  $("presetChips").innerHTML=PRESETS.map(k=>
+    `<button type="button" class="chip ${state.selected.has(k)?"on":""}" data-key="${esc(k)}" aria-pressed="${state.selected.has(k)}">${esc(k)}</button>`).join("");
+  $("presetChips").querySelectorAll(".chip").forEach(b=>b.onclick=()=>toggleKey(b.dataset.key));
+}
+function renderSelected(){
+  const box=$("selected");
+  if(!state.selected.size){box.innerHTML=`<span class="empty-sel">还没有选食材——选几个进来，菜谱会按匹配度重新排队。</span>`;return;}
+  box.innerHTML=[...state.selected].map(k=>
+    `<span class="sel-chip">${esc(k)}<button type="button" data-remove="${esc(k)}" aria-label="移除 ${esc(k)}">×</button></span>`).join("");
+  box.querySelectorAll("[data-remove]").forEach(b=>b.onclick=()=>toggleKey(b.dataset.remove));
+}
+function renderCats(){
+  const cats=["全部",...Object.keys(CAT_STYLE)];
+  $("catRow").innerHTML=cats.map(c=>{
+    const n=c==="全部"?DISHES.length:DISHES.filter(d=>d.cat===c).length;
+    return `<button type="button" class="cat-btn ${state.cat===c?"on":""}" data-cat="${esc(c)}">${esc(c)} ${n}</button>`;
+  }).join("");
+  $("catRow").querySelectorAll(".cat-btn").forEach(b=>b.onclick=()=>{state.cat=b.dataset.cat;renderCats();render();});
+}
+function renderCuisines(){
+  const list=["全部菜系",...CUISINE_ORDER.filter(c=>DISHES.some(d=>d.cuisine===c))];
+  $("cuisineRow").innerHTML=list.map(c=>{
+    const n=c==="全部菜系"?DISHES.length:DISHES.filter(d=>d.cuisine===c).length;
+    return `<button type="button" class="cat-btn ${state.cuisine===c?"on":""}" data-cuisine="${esc(c)}">${esc(c)} ${n}</button>`;
+  }).join("");
+  $("cuisineRow").querySelectorAll(".cat-btn").forEach(b=>b.onclick=()=>{state.cuisine=b.dataset.cuisine;renderCuisines();render();});
+}
+function toggleKey(k){
+  k=(k||"").trim(); if(!k)return;
+  state.selected.has(k)?state.selected.delete(k):state.selected.add(k);
+  renderPresets();renderSelected();render();
+}
+function addFromInput(){
+  const v=$("fridgeInput").value.trim(); if(!v)return;
+  // 支持用空格/逗号/顿号一次输入多个
+  v.split(/[\s,，、;；]+/).filter(Boolean).forEach(k=>state.selected.add(k));
+  $("fridgeInput").value="";hideSuggest();
+  renderPresets();renderSelected();render();
+}
+
+function filtered(){
+  let list=DISHES.map(d=>({...d,_m:matchOf(d)}));
+  if(state.cat!=="全部")list=list.filter(d=>d.cat===state.cat);
+  if(state.cuisine!=="全部菜系")list=list.filter(d=>d.cuisine===state.cuisine);
+  if(state.name){
+    const q=state.name.toLowerCase();
+    list=list.filter(d=>d.name.toLowerCase().includes(q)||d.keys.join(" ").includes(q)||d.ing.includes(q)||(d.cuisine||"").includes(q));
+  }
+  if(state.mode==="strict"&&state.selected.size){
+    list=list.filter(d=>d._m.miss.length===0);
+  }
+  if(state.sort==="time")list.sort((a,b)=>a.mins-b.mins||b._m.ratio-a._m.ratio);
+  else if(state.sort==="easy")list.sort((a,b)=>difficultyOf(a).level-difficultyOf(b).level||a.mins-b.mins||a.id-b.id);
+  else if(state.sort==="match"&&state.selected.size)
+    list.sort((a,b)=>b._m.ratio-a._m.ratio||a._m.miss.length-b._m.miss.length||a.mins-b.mins||a.id-b.id);
+  else list.sort((a,b)=>a.id-b.id);
+  return list;
+}
+
+function cardHTML(d){
+  const m=d._m, pct=Math.round(m.ratio*100);
+  const q=encodeURIComponent(d.name+"做法");
+  const tags=d.keys.map(k=>state.selected.has(k)
+    ?`<span class="tag have">有 · ${esc(k)}</span>`
+    :`<span class="tag ${state.selected.size?"miss":""}">${state.selected.size?"缺 · ":""}${esc(k)}</span>`).join("");
+  const matchBlock=state.selected.size?`
+    <div class="match">
+      <div class="match-head"><span>主料匹配 ${m.have.length}/${d.keys.length}</span><b>${pct}%</b></div>
+      <div class="bar"><i style="width:${pct}%"></i></div>
+      <div class="tags">${tags}</div>
+    </div>`:`<div class="tags">${tags}</div>`;
+  return `<article class="card">
+    ${artSVG(d)}
+    <div class="card-body">
+      <div class="card-top"><h3>${d.id}. ${esc(d.name)}</h3><span class="meta">${esc(d.cuisine)} · ${esc(d.cat)}</span></div>
+      <div class="facts" aria-label="时长难度与营养提示">
+        <span class="fact">时长 <b>约${d.mins}分钟</b></span>
+        <span class="fact">难度 <b>${difficultyOf(d).label}</b> <span class="diff-dots" aria-hidden="true">${difficultyOf(d).dots}</span></span>
+        ${nutritionOf(d).tags.map(t=>`<span class="fact nutri">${esc(t)}</span>`).join("")}
+        ${nutritionOf(d).warns.map(t=>`<span class="fact warn">${esc(t)}</span>`).join("")}
+      </div>
+      <p class="finish"><strong>成品：</strong>${esc(d.finish)}</p>
+      ${matchBlock}
+      <div class="card-actions">
+        <button type="button" class="toggle" data-toggle="${d.id}" aria-expanded="${openIds.has(d.id)}">${openIds.has(d.id)?"收起做法":"看做法"}</button>
+        <div class="video-links">
+          <a target="_blank" rel="noopener" href="https://www.douyin.com/search/${q}?type=general">抖音搜做法 ↗</a>
+          <a target="_blank" rel="noopener" href="https://www.xiaohongshu.com/search_result?keyword=${q}">小红书搜做法 ↗</a>
+        </div>
+      </div>
+    </div>
+    <div class="detail ${openIds.has(d.id)?"open":""}" id="detail-${d.id}">
+      <h4>菜系 · 做法</h4><p>${esc(d.cuisine)} · ${esc(d.cat)}（家常菜多地都有，菜系按代表性源流与流行地域归类）</p>
+      <h4>食材</h4><p>${esc(d.ing)}</p>
+      <h4>备菜顺序</h4><ol>${d.prep.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>
+      <h4>佐料</h4><p>${esc(d.seasoning)}</p>
+      <h4>制作过程</h4><ol>${d.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>
+      <h4>成品描述</h4><p>${esc(d.finish)}</p>
+      <h4>时长 · 难度 · 营养提示</h4><p>约${d.mins}分钟（含备菜与烹饪的家常估算）· 难度${difficultyOf(d).label}。${esc(nutritionOf(d).note)}</p>
+      <p class="source-note">视频参考为抖音 / 小红书站内搜索链接（搜「${esc(d.name)}做法」），出处以平台页面为准，本站不转载具体视频。</p>
+    </div>
+  </article>`;
+}
+
+function render(){
+  const list=filtered();
+  const modeText=state.mode==="strict"?"只用现有食材":"匹配度排序";
+  $("resultCount").innerHTML=state.selected.size
+    ?`已选 <span>${state.selected.size}</span> 样食材 · ${modeText} · 找到 <span>${list.length}</span> 道菜`
+    :`共 <span>${list.length}</span> 道菜，选入冰箱食材后按匹配度排序`;
+  // 独立列布局：卡片轮流分到各列，展开一张只拉长它所在的那一列，两侧卡片不动、不留白
+  const cols=window.innerWidth<=640?1:(window.innerWidth<=900?2:3);
+  const colHTML=Array.from({length:cols},()=>[]);
+  list.forEach((d,i)=>colHTML[i%cols].push(cardHTML(d)));
+  $("grid").innerHTML=list.length?colHTML.map(c=>`<div class="col">${c.join("")}</div>`).join(""):`
+    <div class="no-result"><strong>这样选暂时没有菜</strong>
+    ${state.mode==="strict"?"「只用现有食材」要求主料全齐，可以再多选几样食材，或切回「匹配度排序」看看只差一两样的菜。":"换个分类或菜名试试。"}
+    <br><br><button type="button" class="btn secondary" onclick="document.getElementById('clearBtn').click()">清空已选食材</button></div>`;
+  $("grid").querySelectorAll("[data-toggle]").forEach(b=>b.onclick=()=>{
+    const el=$("detail-"+b.dataset.toggle);
+    const open=el.classList.toggle("open");
+    open?openIds.add(+b.dataset.toggle):openIds.delete(+b.dataset.toggle);
+    b.textContent=open?"收起做法":"看做法";
+    b.setAttribute("aria-expanded",open);
+  });
+}
+
+// 建议下拉
+function showSuggest(){
+  const v=$("fridgeInput").value.trim();
+  const box=$("suggest");
+  if(!v){hideSuggest();return;}
+  const hits=ALL_KEYS.filter(k=>k.includes(v)&&!state.selected.has(k)).slice(0,8);
+  if(!hits.length){
+    box.innerHTML=`<button type="button" data-add="${esc(v)}"><span>加入「${esc(v)}」</span><small>自定义食材</small></button>`;
+  }else{
+    box.innerHTML=hits.map(k=>`<button type="button" data-add="${esc(k)}"><span>${esc(k)}</span><small>${freq[k]} 道菜用到</small></button>`).join("");
+  }
+  box.classList.add("open");
+  box.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{
+    state.selected.add(b.dataset.add);
+    $("fridgeInput").value="";hideSuggest();
+    renderPresets();renderSelected();render();$("fridgeInput").focus();
+  });
+}
+function hideSuggest(){$("suggest").classList.remove("open");}
+
+$("fridgeInput").addEventListener("input",showSuggest);
+$("fridgeInput").addEventListener("keydown",e=>{
+  if(e.key==="Enter"){e.preventDefault();
+    const first=$("suggest").querySelector("[data-add]");
+    if(first&&$("suggest").classList.contains("open"))first.click();else addFromInput();
+  }
+  if(e.key==="Escape")hideSuggest();
+});
+document.addEventListener("click",e=>{if(!e.target.closest(".input-wrap"))hideSuggest();});
+$("addBtn").onclick=addFromInput;
+$("clearBtn").onclick=()=>{
+  state.selected.clear();state.name="";$("nameInput").value="";
+  state.cat="全部";state.cuisine="全部菜系";
+  renderPresets();renderSelected();renderCats();renderCuisines();render();
+};
+function setMode(mode){
+  state.mode=mode;
+  $("modeMatch").classList.toggle("on",mode==="match");
+  $("modeStrict").classList.toggle("on",mode==="strict");
+  $("modeNote").textContent=mode==="strict"
+    ?"只显示主料全部在已选食材里的菜，不用再买东西；常备调料不计，葱姜蒜等辅料缺了可省略。"
+    :"按已选食材占每道菜主料的比例从高到低排，并标出还缺什么，方便决定要不要补买。";
+  render();
+}
+$("modeMatch").onclick=()=>setMode("match");
+$("modeStrict").onclick=()=>setMode("strict");
+$("nameInput").addEventListener("input",e=>{state.name=e.target.value.trim();render();});
+$("sortSel").addEventListener("change",e=>{state.sort=e.target.value;render();});
+
+renderPresets();renderSelected();renderCats();renderCuisines();render();
+let lastCols=window.innerWidth<=640?1:(window.innerWidth<=900?2:3), resizeTimer=null;
+window.addEventListener("resize",()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{
+  const c=window.innerWidth<=640?1:(window.innerWidth<=900?2:3);
+  if(c!==lastCols){lastCols=c;render();}
+},180);});
+</script>
+</body>
+</html>

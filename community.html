@@ -5,13 +5,51 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="查看示例课程、心得和作品，并在本机整理自己的内容。">
-  <title>社区课程作品 · 化山湖</title>
+  <meta name="description" content="查看全部项目、课程、心得和作品；学习心得在「我的学习」里整理保存。">
+  <title>社区技能模块 · 化山湖</title>
   <link rel="icon" href="favicon.svg?v=n3-20261225" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/img/logo-square.png?v=n3-20261225">
-  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/site.css?v=mobilemenu20270101">
+  <script src="assets/js/copy-data.js"></script>
+  <script>
+  (function(){try{var d=window.__HSH_COPY__||{copies:{},hidden:[],version:0};
+  try{var c=JSON.parse(localStorage.getItem("hsh.copy.v1")||"null");if(c&&(c.version||0)>(d.version||0))d=c;}catch(e){}
+  window.__HSH_COPY__=d;var hidden={};(d.hidden||[]).forEach(function(k){hidden[k]=1;});
+  function applyOne(el){var k=el.getAttribute("data-copy");if(!k)return;
+  if(hidden[k]){el.style.display="none";return;}
+  if(Object.prototype.hasOwnProperty.call(d.copies||{},k))el.textContent=d.copies[k];}
+  window.__HSH_APPLY_COPY__=function(root){(root.querySelectorAll?root.querySelectorAll("[data-copy]"):[]).forEach(applyOne);};
+  if((d.version||0)>0&&window.MutationObserver){var ob=new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.hasAttribute&&n.hasAttribute("data-copy"))applyOne(n);if(n.querySelectorAll)n.querySelectorAll("[data-copy]").forEach(applyOne);});});});
+  ob.observe(document.documentElement,{childList:true,subtree:true});window.__HSH_COPY_OBSERVER__=ob;}
+  
+  /* 登录身份首屏同步:解析期就把欢迎/身份写好,不等异步脚本,刷新不闪不卡 */
+  var sess=null;try{sess=JSON.parse(sessionStorage.getItem("huashanhu.authing.session")||"null");if(sess&&(!sess.exp||sess.exp*1000<=Date.now()))sess=null;}catch(e){sess=null;}
+  var isAdmin=false;try{isAdmin=!!(sess&&sess.email&&localStorage.getItem("hsh.admin.v1")===sess.email);}catch(e){}
+  if(sess){
+    var who=sess.name||(sess.email||"").split("@")[0]||"受邀成员";
+    var role=isAdmin?"站主 · 管理员":"受邀成员";
+    window.__HSH_IDENTITY__={who:who,email:sess.email||"",role:role,isAdmin:isAdmin};
+    var paintId=function(n){
+      if(!n||n.nodeType!==1)return;
+      var banner=n.classList&&n.classList.contains("proto-banner")?n:(n.querySelector?n.querySelector(".proto-banner"):null);
+      if(banner&&!banner.hasAttribute("data-id-done")){banner.setAttribute("data-id-done","1");banner.removeAttribute("data-copy");banner.textContent="欢迎你，"+who+(sess.email?"（"+sess.email+"）":"")+" · "+role;}
+      var login=n.querySelector?n.querySelector('.header-actions a[href="invite.html"]'):null;
+      if(login&&!login.hasAttribute("data-id-done")){login.setAttribute("data-id-done","1");login.removeAttribute("data-copy");login.textContent=who;login.title=(sess.email||who)+" · "+role;login.href="notes.html";}
+      if(isAdmin){
+        var nav=n.querySelector?n.querySelector("#site-nav"):null;
+        if(nav&&!nav.querySelector("[data-admin-nav]")){var a=document.createElement("a");a.href="admin.html";a.textContent="监控";a.setAttribute("data-admin-nav","");if(/admin\.html$/.test(location.pathname))a.setAttribute("aria-current","page");nav.appendChild(a);}
+        var acts=n.querySelector?n.querySelector(".header-actions"):null;
+        if(acts&&!acts.querySelector("[data-admin-edit-toggle]")){var b=document.createElement("button");b.type="button";b.className="text-btn";b.textContent="编辑文字";b.setAttribute("data-admin-edit-toggle","");acts.appendChild(b);}
+      }
+    };
+    var io2=null;if(window.MutationObserver){io2=new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(paintId);});});io2.observe(document.documentElement,{childList:true,subtree:true});}
+    document.addEventListener("DOMContentLoaded",function(){paintId(document.body);if(io2)io2.disconnect();});
+  }
+}catch(e){}})();
+  </script>
+<link rel="stylesheet" href="assets/css/mobile.css?v=mobiledensity20270101">
 </head>
-<body>
+<body class="page-community-light">
   <a class="skip" href="#content" data-copy="site.skip">跳到主要内容</a>
   <div class="ink-field" aria-hidden="true">
     <svg class="ink-wash" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
@@ -27,92 +65,29 @@
   </div>
   <div data-inert-root>
     <header class="site-header">
-      <a class="brand" href="index.html" aria-label="化山湖，技能学习空间">
-        <img src="assets/img/mark.svg?v=n3t-20261228" alt="" width="56" height="56">
-        <span><strong data-copy="site.brand">化山湖</strong><small data-copy="site.tagline">技能学习空间</small></span>
+      <a class="brand" href="index.html" aria-label="化山湖，技能交流空间">
+        <img src="assets/img/mark.svg?v=polish20261231" alt="" width="68" height="68">
+        <span><strong data-copy="site.brand">化山湖</strong><small data-copy="site.tagline">技能交流空间</small></span>
       </a>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="打开菜单"><span data-menu-label>菜单</span></button>
-      <nav id="site-nav" class="site-nav" aria-label="主导航"><a href="index.html" data-copy="site.nav.home">首页</a><a href="community.html" aria-current="page" data-copy="site.nav.community">社区课程作品</a><a href="notes.html" data-copy="site.nav.notes">学习笔记</a><a href="points.html" data-copy="site.nav.points">积分</a><a href="about.html" data-copy="site.nav.about">关于</a></nav>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="菜单"><span class="menu-bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
+      <nav id="site-nav" class="site-nav" aria-label="主导航"><a href="index.html" data-copy="site.nav.home">首页</a><a href="community.html" aria-current="page" data-copy="site.nav.community">社区·技能</a><a href="notes.html" data-copy="site.nav.notes">我的学习</a><a href="points.html" data-copy="site.nav.points">积分</a><a href="about.html" data-copy="site.nav.about">关于</a></nav>
       <div class="header-actions">
         <a class="text-btn" href="invite.html" data-copy="site.nav.login">邀请登录</a>
       </div>
     </header>
-    <p class="proto-banner" data-copy="site.banner">标成「示例」的课程、作者和评价不是真实用户内容。你写下的内容只在这台浏览器里，默认不共享。</p>
+    <p class="proto-banner" data-copy="site.banner">欢迎</p>
         <main id="content" class="shell">
       <header class="page-head">
-        <p class="kicker" data-copy="community.01">社区</p>
-        <h1 data-copy="community.02">社区课程作品</h1>
-        <p class="lede" data-copy="community.03">这里准备成为大家分享课程、心得和作品的地方，也用来把自己的技能理清楚。目录里的示例可以先看。打开一门课程前需要邀请登录。提交到 CloudBase 也要先登录。</p>
+        <p class="kicker" data-copy="community.01">社区 · 技能</p>
+        <h1 data-copy="community.02">你会的，教给大家。<br>你想学的，大家会教你。</h1>
+        <p class="lede" data-copy="community.03">这里是大家把技能理清楚、发出来、互相交换的地方。先逛全部项目，看到想学的点进去；想教的，把你的经验做成一份别人照着能做的方案。</p>
+        <div class="stats-row" aria-label="社区现状"><div><b>19</b><span>技能模块</span></div><div><b>16</b><span>站主发布内容</span></div><div><b>双向</b><span>互为师徒</span></div></div>
       </header>
-      <section class="quiet-card" id="submit" data-publish>
-        <h2 data-copy="community.04">提交到社区</h2>
-        <p data-publish-gate data-copy="community.publish.guest">请先完成邀请登录。未登录不会把内容写入 CloudBase。</p>
-        <form class="composer" data-publish-form hidden>
-          <label><span data-copy="community.05">标题
-            </span><input name="title" type="text" maxlength="80" required autocomplete="off">
-          </label>
-          <label><span data-copy="community.06">类型
-            </span><select name="kind">
-              <option value="course">课程</option>
-              <option value="insight">心得</option>
-              <option value="work">作品</option>
-            </select>
-          </label>
-          <label><span data-copy="community.07">项目
-            </span><select name="domain" required>
-              <option value="" selected data-copy="community.tax.choose">选择项目</option>
-              <optgroup label="技术侧">
-                <option value="music" data-copy="community.tax.project.music">音乐</option>
-                <option value="art" data-copy="community.tax.project.art">美术</option>
-                <option value="body" data-copy="community.tax.project.body">身体修习</option>
-                <option value="mind" data-copy="community.tax.project.mind">心灵修习</option>
-                <option value="medicine" data-copy="community.tax.project.medicine">医</option>
-                <option value="esoteric" data-copy="community.tax.project.esoteric">玄术</option>
-              </optgroup>
-              <optgroup label="经验侧">
-                <option value="philosophy" data-copy="community.tax.project.philosophy">哲学</option>
-                <option value="travel" data-copy="community.tax.project.travel">旅行</option>
-                <option value="cooking" data-copy="community.tax.project.cooking">烹饪饮食</option>
-                <option value="digital" data-copy="community.tax.project.digital">数码技术</option>
-                <option value="media" data-copy="community.tax.project.media">影像传媒</option>
-                <option value="craft" data-copy="community.tax.project.craft">手工造物</option>
-                <option value="language" data-copy="community.tax.project.language">语言学习</option>
-                <option value="business" data-copy="community.tax.project.business">商务办公</option>
-                <option value="care" data-copy="community.tax.project.care">生活养护</option>
-                <option value="tradition" data-copy="community.tax.project.tradition">传统文化</option>
-                <option value="finance" data-copy="community.tax.project.finance">理财规划</option>
-                <option value="law" data-copy="community.tax.project.law">法务常识</option>
-                <option value="garden" data-copy="community.tax.project.garden">农林园艺</option>
-              </optgroup>
-            </select>
-          </label>
-          <label data-sub-field hidden><span data-copy="community.tax.sublabel">子项目
-            </span><select name="sub" data-sub-select></select>
-          </label>
-          <label><span data-copy="community.08">简介
-            </span><textarea name="summary" rows="3" maxlength="500"></textarea>
-          </label>
-          <label><span data-copy="community.09">第一节标题
-            </span><input name="heading" type="text" maxlength="80" required autocomplete="off">
-          </label>
-          <label><span data-copy="community.10">第一节正文
-            </span><textarea name="body" rows="5" maxlength="8000" required></textarea>
-          </label>
-          <button class="primary-btn" type="submit" data-copy="community.11">提交到 CloudBase</button>
-        </form>
-        <p data-publish-status class="status-line" role="status" aria-live="polite"></p>
-        <h3 data-copy="community.12">已发布到 CloudBase 的目录</h3>
-        <div class="card-grid" data-live-courses></div>
-      </section>
       <div data-community>
-        <section aria-labelledby="discover-title">
-          <h2 id="discover-title" data-copy="community.13">示例，供查看</h2>
-          <p data-copy="community.14">作者、评价和这些条目都标成示例。页面不显示活跃人数，也不把示例说成真实动态。目录可以先看；打开其中一门课程或一节章节时，需要完成邀请登录。</p>
-          <p data-copy="community.tax.intro">目录分技术侧和经验侧。点项目名称进入这一项；有子项目时再点下一级。没有内容的条目打开后仍是空白。</p>
-          <form class="filters" data-example-form action="community.html" method="get" role="search">
+        <section class="classifier" aria-label="按经验侧与技术侧筛选"><div class="classifier-grid"><article class="classifier-panel" id="side-experience" data-side-panel="experience"><button class="classifier-head" type="button" data-side-toggle="experience" aria-expanded="false" aria-controls="panel-experience-list"><span class="classifier-head-main"><strong>经验侧</strong><small>靠经历与判断积累 · 9 项</small></span><span class="classifier-head-hint">点开选模块筛选</span><span class="classifier-chevron" aria-hidden="true"></span></button><div class="classifier-list" id="panel-experience-list" hidden><button class="classifier-row is-all" type="button" data-filter-side="experience" aria-pressed="false"><span>全部经验侧</span><span class="tax-count">9 项</span></button><button class="classifier-row" type="button" id="domain-philosophy" data-filter-domain="philosophy" aria-pressed="false"><span>哲学</span><span class="tax-count">1 项</span></button><button class="classifier-row is-sub" type="button" id="sub-philosophy-marxism" data-filter-domain="philosophy" data-filter-sub="marxism" aria-pressed="false"><span>马哲等</span><span class="tax-count">1 项</span></button><button class="classifier-row is-sub" type="button" id="sub-philosophy-aesthetics" data-filter-domain="philosophy" data-filter-sub="aesthetics" aria-pressed="false"><span>美学</span><span class="tax-count">暂无</span></button><button class="classifier-row" type="button" id="domain-travel" data-filter-domain="travel" aria-pressed="false"><span>旅行</span><span class="tax-count">2 项</span></button><button class="classifier-row" type="button" id="domain-cooking" data-filter-domain="cooking" aria-pressed="false"><span>烹饪饮食</span><span class="tax-count">1 项</span></button><button class="classifier-row" type="button" id="domain-digital" data-filter-domain="digital" aria-pressed="false"><span>数码技术</span><span class="tax-count">暂无</span></button><button class="classifier-row is-sub" type="button" id="sub-digital-programming" data-filter-domain="digital" data-filter-sub="programming" aria-pressed="false"><span>程序开发</span><span class="tax-count">暂无</span></button><button class="classifier-row" type="button" id="domain-media" data-filter-domain="media" aria-pressed="false"><span>影像传媒</span><span class="tax-count">暂无</span></button><button class="classifier-row is-sub" type="button" id="sub-media-equipment" data-filter-domain="media" data-filter-sub="equipment" aria-pressed="false"><span>器械</span><span class="tax-count">暂无</span></button><button class="classifier-row" type="button" id="domain-craft" data-filter-domain="craft" aria-pressed="false"><span>手工造物</span><span class="tax-count">2 项</span></button><button class="classifier-row" type="button" id="domain-language" data-filter-domain="language" aria-pressed="false"><span>语言学习</span><span class="tax-count">暂无</span></button><button class="classifier-row" type="button" id="domain-business" data-filter-domain="business" aria-pressed="false"><span>商务办公</span><span class="tax-count">暂无</span></button><button class="classifier-row is-sub" type="button" id="sub-business-social" data-filter-domain="business" data-filter-sub="social" aria-pressed="false"><span>人情世故</span><span class="tax-count">暂无</span></button><button class="classifier-row" type="button" id="domain-care" data-filter-domain="care" aria-pressed="false"><span>生活养护</span><span class="tax-count">暂无</span></button><button class="classifier-row" type="button" id="domain-tradition" data-filter-domain="tradition" aria-pressed="false"><span>传统文化</span><span class="tax-count">1 项</span></button><button class="classifier-row" type="button" id="domain-finance" data-filter-domain="finance" aria-pressed="false"><span>理财规划</span><span class="tax-count">1 项</span></button><button class="classifier-row" type="button" id="domain-law" data-filter-domain="law" aria-pressed="false"><span>法务常识</span><span class="tax-count">1 项</span></button><button class="classifier-row" type="button" id="domain-garden" data-filter-domain="garden" aria-pressed="false"><span>农林园艺</span><span class="tax-count">暂无</span></button></div></article><article class="classifier-panel" id="side-tech" data-side-panel="tech"><button class="classifier-head" type="button" data-side-toggle="tech" aria-expanded="false" aria-controls="panel-tech-list"><span class="classifier-head-main"><strong>技术侧</strong><small>要练出功夫 · 7 项</small></span><span class="classifier-head-hint">点开选模块筛选</span><span class="classifier-chevron" aria-hidden="true"></span></button><div class="classifier-list" id="panel-tech-list" hidden><button class="classifier-row is-all" type="button" data-filter-side="tech" aria-pressed="false"><span>全部技术侧</span><span class="tax-count">7 项</span></button><button class="classifier-row" type="button" id="domain-music" data-filter-domain="music" aria-pressed="false"><span>音乐</span><span class="tax-count">3 项</span></button><button class="classifier-row" type="button" id="domain-art" data-filter-domain="art" aria-pressed="false"><span>美术</span><span class="tax-count">1 项</span></button><button class="classifier-row is-sub" type="button" id="sub-art-painting" data-filter-domain="art" data-filter-sub="painting" aria-pressed="false"><span>绘画</span><span class="tax-count">1 项</span></button><button class="classifier-row is-sub" type="button" id="sub-art-design" data-filter-domain="art" data-filter-sub="design" aria-pressed="false"><span>设计</span><span class="tax-count">暂无</span></button><button class="classifier-row" type="button" id="domain-body" data-filter-domain="body" aria-pressed="false"><span>身体修习</span><span class="tax-count">3 项</span></button><button class="classifier-row is-sub" type="button" id="sub-body-training" data-filter-domain="body" data-filter-sub="training" aria-pressed="false"><span>运动健身训练</span><span class="tax-count">暂无</span></button><button class="classifier-row is-sub" type="button" id="sub-body-rehab" data-filter-domain="body" data-filter-sub="rehab" aria-pressed="false"><span>运动康复与体态矫正</span><span class="tax-count">1 项</span></button><button class="classifier-row is-sub" type="button" id="sub-body-martial" data-filter-domain="body" data-filter-sub="martial" aria-pressed="false"><span>传统武道功法</span><span class="tax-count">2 项</span></button><button class="classifier-row is-sub" type="button" id="sub-body-combat" data-filter-domain="body" data-filter-sub="combat" aria-pressed="false"><span>现代搏击格斗</span><span class="tax-count">暂无</span></button><button class="classifier-row" type="button" id="domain-mind" data-filter-domain="mind" aria-pressed="false"><span>心灵修习</span><span class="tax-count">暂无</span></button><button class="classifier-row" type="button" id="domain-medicine" data-filter-domain="medicine" aria-pressed="false"><span>医</span><span class="tax-count">暂无</span></button><button class="classifier-row" type="button" id="domain-esoteric" data-filter-domain="esoteric" aria-pressed="false"><span>玄术</span><span class="tax-count">暂无</span></button></div></article></div><p class="classifier-note">分类规范：<strong>经验侧</strong>放靠经历与判断积累的技能，<strong>技术侧</strong>放要练出功夫的技能。点开一侧，落下一列模块，选一个只看这一类；不选就是底下全部项目。<button class="classifier-clear" type="button" data-clear-filter hidden>清除筛选，看全部</button></p></section><section aria-labelledby="discover-title" class="all-projects"><div class="wall-head"><h2 id="discover-title" data-copy="community.13">全部项目</h2><a class="primary-btn publish-entry" href="publish.html"><span class="publish-plus" aria-hidden="true">＋</span>把你的技能发出来</a><button class="collapse-btn" type="button" data-collapse-toggle aria-expanded="true" aria-controls="all-projects-body"><span data-collapse-label>折叠</span><span class="classifier-chevron" aria-hidden="true"></span></button></div><p class="filter-status" data-filter-status aria-live="polite" hidden></p><div id="all-projects-body"><form class="filters" data-example-form action="community.html" method="get" role="search">
             <div class="search-row">
-              <label><span data-copy="community.15">搜索示例
-                </span><input data-example-q id="q" name="q" type="search" placeholder="试试：游泳、钩手、备菜">
+              <label><span data-copy="community.15">搜索全部项目
+                </span><input data-example-q id="q" name="q" type="search" placeholder="搜索：乐理、曲谱、针法、绳结、家常菜、手工造物">
               </label>
             </div>
             <div class="chip-row" role="group" aria-label="类型">
@@ -121,280 +96,12 @@
               <button class="chip" type="button" data-set-kind="insight" data-copy="community.24">心得</button>
               <button class="chip" type="button" data-set-kind="work" data-copy="community.25">作品</button>
             </div>
-            <p data-example-count aria-live="polite">正在显示示例。</p>
-          </form>
-          <nav class="taxonomy" id="catalog" aria-label="项目目录">
-            <p class="tax-all"><a data-tax-link href="community.html#catalog" data-copy="community.tax.all">全部项目</a></p>
-            <section class="tax-side" data-tax-side="tech" id="side-tech">
-              <h3><a data-tax-link data-side="tech" href="community.html?side=tech#side-tech" data-copy="community.tax.side.tech">技术侧</a></h3>
-              <section class="project" data-tax-project="music" id="domain-music">
-                <h4><a data-tax-link data-domain="music" href="community.html?domain=music#domain-music" data-copy="community.tax.project.music">音乐</a></h4>
-                <div class="entry-body">
-                  <div class="card-grid">
-                    <article class="course-card" data-example data-kind="course" data-domain="music" data-search="音乐 课程 四拍听记 示例">
-                      <p class="badge" data-copy="community.26">示例课程</p>
-                      <p class="card-title"><a href="course-rhythm.html" data-copy="community.27">四拍听记页样例</a></p>
-                      <p data-copy="community.28">演示音乐页面如何放示意图。不是已开出的听写课。</p>
-                      <p class="meta" data-copy="community.29">示例作者 · 示例评价：占位句子，不是用户留言。</p>
-                    </article>
-                    <article class="course-card" data-example data-kind="insight" data-domain="music" data-search="音乐 心得 节奏 示例">
-                      <p class="badge" data-copy="community.46">示例心得</p>
-                      <p class="card-title"><a href="lesson-rhythm-01.html" data-copy="community.47">一小节格子如何被画出来</a></p>
-                      <p data-copy="community.48">示例心得，不是某位学习者的私人笔记。</p>
-                      <p class="meta" data-copy="community.49">示例作者 · 示例评价：占位句子，不是用户留言。</p>
-                    </article>
-                    <article class="course-card" data-kind="course" data-domain="music" data-search="音乐 课程 西方音乐史 考研 备考 711">
-                      <p class="badge">考研备考</p>
-                      <p class="card-title"><a href="xifang-yinyueshi/index.html">西方音乐史考研</a></p>
-                      <p>219 条名词解释与 30 篇简答（论述）全文，含上音 711 考纲对照与历年真题页。</p>
-                      <p class="meta">站主发布 · 西方音乐史备考站</p>
-                    </article>
-                    
-                  </div>
-                </div>
-              </section>
-              <section class="project" data-tax-project="body" id="domain-body">
-                <h4><a data-tax-link data-domain="body" href="community.html?domain=body#domain-body" data-copy="community.tax.project.body">身体修习</a></h4>
-                <section class="subproject" data-tax-sub data-domain="body" data-sub="martial" id="sub-body-martial">
-                  <h5><a data-tax-link data-domain="body" data-sub="martial" href="community.html?domain=body&amp;sub=martial#sub-body-martial" data-copy="community.tax.sub.body.martial">传统武道功法</a></h5>
-                  <div class="entry-body">
-                    <div class="card-grid">
-                      <article class="course-card" data-kind="course" data-domain="body" data-sub="martial" data-search="身体修习 传统武道功法 人体解剖 传统武术 八步螳螂拳 肌肉图鉴">
-                        <p class="badge">传统武术</p>
-                        <p class="card-title"><a href="shenti-xiuxi/index.html">人体解剖与传统武术</a></p>
-                        <p>以人体肌肉模型为依托，用现代解剖视角分析传统武术：八步螳螂拳的姿态解剖、26 块肌肉 3D 图鉴与第一课课程阐释。</p>
-                        <p class="meta">站主发布 · 身体修习板块</p>
-                      </article>
-                                            <article class="course-card" data-example data-kind="course" data-domain="body" data-sub="martial" data-search="身体修习 传统武道功法 螳螂拳 钩手 课程 示例">
-                        <p class="badge" data-copy="community.34">示例课程</p>
-                        <p class="card-title"><a href="course-tanglang.html" data-copy="community.35">螳螂拳入门</a></p>
-                        <p data-copy="community.36">两节示例课文，不替代面授，也不提供训练计划。</p>
-                        <p class="meta" data-copy="community.37">示例作者 · 示例评价：占位句子，不是用户留言。</p>
-                      </article>
-                    </div>
-                  </div>
-                </section>
-                <section class="subproject" data-tax-sub data-domain="body" data-sub="training" id="sub-body-training">
-                  <h5><a data-tax-link data-domain="body" data-sub="training" href="community.html?domain=body&amp;sub=training#sub-body-training" data-copy="community.tax.sub.body.training">运动健身训练</a></h5>
-                  <div class="entry-body">
-                    <div class="card-grid">
-                      <article class="course-card" data-example data-kind="course" data-domain="body" data-sub="training" data-search="身体修习 运动健身训练 游泳 换气 课程 示例">
-                        <p class="badge" data-copy="community.30">示例课程</p>
-                        <p class="card-title"><a href="course-swim.html" data-copy="community.31">换气页样例</a></p>
-                        <p data-copy="community.32">这门示例课还没有章节，用来表示尚未编写。</p>
-                        <p class="meta" data-copy="community.33">示例作者 · 示例评价：占位句子，不是用户留言。</p>
-                      </article>
-                    </div>
-                  </div>
-                </section>
-                <section class="subproject" data-tax-sub data-domain="body" data-sub="rehab" id="sub-body-rehab">
-                  <h5><a data-tax-link data-domain="body" data-sub="rehab" href="community.html?domain=body&amp;sub=rehab#sub-body-rehab" data-copy="community.tax.sub.body.rehab">运动康复与体态矫正</a></h5>
-                  <div class="entry-body"><p class="empty-note entry-empty" data-entry-empty data-copy="community.entry.empty" hidden>这里还没有内容。</p></div>
-                </section>
-                
-                <section class="subproject" data-tax-sub data-domain="body" data-sub="combat" id="sub-body-combat">
-                  <h5><a data-tax-link data-domain="body" data-sub="combat" href="community.html?domain=body&amp;sub=combat#sub-body-combat" data-copy="community.tax.sub.body.combat">现代搏击格斗</a></h5>
-                  <div class="entry-body"><p class="empty-note entry-empty" data-entry-empty data-copy="community.entry.empty" hidden>这里还没有内容。</p></div>
-                </section>
-              </section>
-              <section class="project" data-tax-project="art" id="domain-art">
-                <h4><a data-tax-link data-domain="art" href="community.html?domain=art#domain-art" data-copy="community.tax.project.art">美术</a></h4>
-                <section class="subproject" data-tax-sub data-domain="art" data-sub="painting" id="sub-art-painting">
-                  <h5><a data-tax-link data-domain="art" data-sub="painting" href="community.html?domain=art&amp;sub=painting#sub-art-painting" data-copy="community.tax.sub.art.painting">绘画</a></h5>
-                  <div class="entry-body"><p class="empty-note entry-empty" data-entry-empty data-copy="community.entry.empty" hidden>这里还没有内容。</p></div>
-                </section>
-                <section class="subproject" data-tax-sub data-domain="art" data-sub="design" id="sub-art-design">
-                  <h5><a data-tax-link data-domain="art" data-sub="design" href="community.html?domain=art&amp;sub=design#sub-art-design" data-copy="community.tax.sub.art.design">设计</a></h5>
-                  <div class="entry-body">
-                    <div class="card-grid">
-                      <article class="course-card" data-example data-kind="work" data-domain="art" data-sub="design" data-search="美术 设计 作品 标志 山湖 示例">
-                        <p class="badge" data-copy="community.50">示例作品</p>
-                        <p class="card-title" data-copy="community.51">山湖标志</p>
-                        <img src="assets/img/mark.svg?v=n3t-20261228" alt="" width="72" height="72">
-                        <p data-copy="community.52">这张图用来说明作品可以放在社区里。它不是学员作业。</p>
-                        <p class="meta" data-copy="community.53">示例作者 · 示例评价：占位句子，不是用户留言。</p>
-                      </article>
-                    </div>
-                  </div>
-                </section>
-              </section>
-              
-              <section class="project" data-tax-project="mind" id="domain-mind">
-                <h4><a data-tax-link data-domain="mind" href="community.html?domain=mind#domain-mind" data-copy="community.tax.project.mind">心灵修习</a></h4>
-                <div class="entry-body"><p class="empty-note entry-empty" data-entry-empty data-copy="community.entry.empty" hidden>这里还没有内容。</p></div>
-              </section>
-              <section class="project" data-tax-project="medicine" id="domain-medicine">
-                <h4><a data-tax-link data-domain="medicine" href="community.html?domain=medicine#domain-medicine" data-copy="community.tax.project.medicine">医</a></h4>
-                <div class="entry-body"><p class="empty-note entry-empty" data-entry-empty data-copy="community.entry.empty" hidden>这里还没有内容。</p></div>
-              </section>
-              <section class="project" data-tax-project="esoteric" id="domain-esoteric">
-                <h4><a data-tax-link data-domain="esoteric" href="community.html?domain=esoteric#domain-esoteric" data-copy="community.tax.project.esoteric">玄术</a></h4>
-                <div class="entry-body"><p class="empty-note entry-empty" data-entry-empty data-copy="community.entry.empty" hidden>这里还没有内容。</p></div>
-              </section>
-            </section>
-            <section class="tax-side" data-tax-side="experience" id="side-experience">
-              <h3><a data-tax-link data-side="experience" href="community.html?side=experience#side-experience" data-copy="community.tax.side.experience">经验侧</a></h3>
-              <section class="project" data-tax-project="philosophy" id="domain-philosophy">
-                <h4><a data-tax-link data-domain="philosophy" href="community.html?domain=philosophy#domain-philosophy" data-copy="community.tax.project.philosophy">哲学</a></h4>
-                <section class="subproject" data-tax-sub data-domain="philosophy" data-sub="marxism" id="sub-philosophy-marxism">
-                  <h5><a data-tax-link data-domain="philosophy" data-sub="marxism" href="community.html?domain=philosophy&amp;sub=marxism#sub-philosophy-marxism" data-copy="community.tax.sub.philosophy.marxism">马哲等</a></h5>
-                  <div class="entry-body"><p class="empty-note entry-empty" data-entry-empty data-copy="community.entry.empty" hidden>这里还没有内容。</p></div>
-                </section>
-                <section class="subproject" data-tax-sub data-domain="philosophy" data-sub="aesthetics" id="sub-philosophy-aesthetics">
-                  <h5><a data-tax-link data-domain="philosophy" data-sub="aesthetics" href="community.html?domain=philosophy&amp;sub=aesthetics#sub-philosophy-aesthetics" data-copy="community.tax.sub.philosophy.aesthetics">美学</a></h5>
-                  <div class="entry-body"><p class="empty-note entry-empty" data-entry-empty data-copy="community.entry.empty" hidden>这里还没有内容。</p></div>
-                </section>
-              </section>
-              <section class="project" data-tax-project="travel" id="domain-travel">
-                <h4><a data-tax-link data-domain="travel" href="community.html?domain=travel#domain-travel" data-copy="community.tax.project.travel">旅行</a></h4>
-                <div class="entry-body">
-                  <div class="card-grid">
-                    <article class="course-card" data-example data-kind="course" data-domain="travel" data-search="旅行 旅游 步行 课程 示例">
-                      <p class="badge" data-copy="community.38">示例课程</p>
-                      <p class="card-title"><a href="course-walk.html" data-copy="community.39">半日步行页样例</a></p>
-                      <p data-copy="community.40">没有具体城市，避免编造行程。</p>
-                      <p class="meta" data-copy="community.41">示例作者 · 示例评价：占位句子，不是用户留言。</p>
-                    </article>
-                  </div>
-                </div>
-              </section>
-              <section class="project" data-tax-project="cooking" id="domain-cooking">
-                <h4><a data-tax-link data-domain="cooking" href="community.html?domain=cooking#domain-cooking" data-copy="community.tax.project.cooking">烹饪饮食</a></h4>
-                <div class="entry-body">
-                  <div class="card-grid">
-                    <article class="course-card" data-example data-kind="course" data-domain="cooking" data-search="烹饪饮食 烹饪 备菜 课程 示例">
-                      <p class="badge" data-copy="community.42">示例课程</p>
-                      <p class="card-title"><a href="course-cook.html" data-copy="community.43">备菜顺序页样例</a></p>
-                      <p data-copy="community.44">只演示顺序栏，不是可以照做的配方。</p>
-                      <p class="meta" data-copy="community.45">示例作者 · 示例评价：占位句子，不是用户留言。</p>
-                    </article>
-                  </div>
-                </div>
-              </section>
-              <section class="project" data-tax-project="digital" id="domain-digital">
-                <h4><a data-tax-link data-domain="digital" href="community.html?domain=digital#domain-digital" data-copy="community.tax.project.digital">数码技术</a></h4>
-                <section class="subproject" data-tax-sub data-domain="digital" data-sub="programming" id="sub-digital-programming">
-                  <h5><a data-tax-link data-domain="digital" data-sub="programming" href="community.html?domain=digital&amp;sub=programming#sub-digital-programming" data-copy="community.tax.sub.digital.programming">程序开发</a></h5>
-                  <div class="entry-body"><p class="empty-note entry-empty" data-entry-empty data-copy="community.entry.empty" hidden>这里还没有内容。</p></div>
-                </section>
-              </section>
-              <section class="project" data-tax-project="media" id="domain-media">
-                <h4><a data-tax-link data-domain="media" href="community.html?domain=media#domain-media" data-copy="community.tax.project.media">影像传媒</a></h4>
-                <section class="subproject" data-tax-sub data-domain="media" data-sub="equipment" id="sub-media-equipment">
-                  <h5><a data-tax-link data-domain="media" data-sub="equipment" href="community.html?domain=media&amp;sub=equipment#sub-media-equipment" data-copy="community.tax.sub.media.equipment">器械</a></h5>
-                  <div class="entry-body"><p class="empty-note entry-empty" data-entry-empty data-copy="community.entry.empty" hidden>这里还没有内容。</p></div>
-                </section>
-              </section>
-              <section class="project" data-tax-project="craft" id="domain-craft">
-                <h4><a data-tax-link data-domain="craft" href="community.html?domain=craft#domain-craft" data-copy="community.tax.project.craft">手工造物</a></h4>
-                <div class="entry-body"><p class="empty-note entry-empty" data-entry-empty data-copy="community.entry.empty" hidden>这里还没有内容。</p></div>
-              </section>
-              <section class="project" data-tax-project="language" id="domain-language">
-                <h4><a data-tax-link data-domain="language" href="community.html?domain=language#domain-language" data-copy="community.tax.project.language">语言学习</a></h4>
-                <div class="entry-body"><p class="empty-note entry-empty" data-entry-empty data-copy="community.entry.empty" hidden>这里还没有内容。</p></div>
-              </section>
-              <section class="project" data-tax-project="business" id="domain-business">
-                <h4><a data-tax-link data-domain="business" href="community.html?domain=business#domain-business" data-copy="community.tax.project.business">商务办公</a></h4>
-                <section class="subproject" data-tax-sub data-domain="business" data-sub="social" id="sub-business-social">
-                  <h5><a data-tax-link data-domain="business" data-sub="social" href="community.html?domain=business&amp;sub=social#sub-business-social" data-copy="community.tax.sub.business.social">人情世故</a></h5>
-                  <div class="entry-body"><p class="empty-note entry-empty" data-entry-empty data-copy="community.entry.empty" hidden>这里还没有内容。</p></div>
-                </section>
-              </section>
-              <section class="project" data-tax-project="care" id="domain-care">
-                <h4><a data-tax-link data-domain="care" href="community.html?domain=care#domain-care" data-copy="community.tax.project.care">生活养护</a></h4>
-                <div class="entry-body"><p class="empty-note entry-empty" data-entry-empty data-copy="community.entry.empty" hidden>这里还没有内容。</p></div>
-              </section>
-              <section class="project" data-tax-project="tradition" id="domain-tradition">
-                <h4><a data-tax-link data-domain="tradition" href="community.html?domain=tradition#domain-tradition" data-copy="community.tax.project.tradition">传统文化</a></h4>
-                <div class="entry-body"><p class="empty-note entry-empty" data-entry-empty data-copy="community.entry.empty" hidden>这里还没有内容。</p></div>
-              </section>
-              <section class="project" data-tax-project="finance" id="domain-finance">
-                <h4><a data-tax-link data-domain="finance" href="community.html?domain=finance#domain-finance" data-copy="community.tax.project.finance">理财规划</a></h4>
-                <div class="entry-body"><p class="empty-note entry-empty" data-entry-empty data-copy="community.entry.empty" hidden>这里还没有内容。</p></div>
-              </section>
-              <section class="project" data-tax-project="law" id="domain-law">
-                <h4><a data-tax-link data-domain="law" href="community.html?domain=law#domain-law" data-copy="community.tax.project.law">法务常识</a></h4>
-                <div class="entry-body"><p class="empty-note entry-empty" data-entry-empty data-copy="community.entry.empty" hidden>这里还没有内容。</p></div>
-              </section>
-              <section class="project" data-tax-project="garden" id="domain-garden">
-                <h4><a data-tax-link data-domain="garden" href="community.html?domain=garden#domain-garden" data-copy="community.tax.project.garden">农林园艺</a></h4>
-                <div class="entry-body"><p class="empty-note entry-empty" data-entry-empty data-copy="community.entry.empty" hidden>这里还没有内容。</p></div>
-              </section>
-            </section>
-          </nav>
-        </section>
-        <section class="section" id="studio" aria-labelledby="studio-title">
-          <h2 id="studio-title" data-copy="community.54">在这台设备上整理</h2>
-          <p data-copy="community.55">三种模板的结构不一样。文字型顺着文章写，经验型顺着经历写，技术型先写结果、准备和步骤。保存之后可以再打开继续改。</p>
-          <p data-storage-note class="status-line" aria-live="polite"></p>
-          <div class="template-grid">
-            <button class="template-card" type="button" data-pick-template="text" aria-pressed="false"><h3 data-copy="community.template.text">文字型</h3><p data-copy="community.template.text.blurb">题旨、展开、例子、收束。</p></button>
-            <button class="template-card" type="button" data-pick-template="experience" aria-pressed="false"><h3 data-copy="community.template.experience">经验型</h3><p data-copy="community.template.experience.blurb">背景、经过、收获、提醒。</p></button>
-            <button class="template-card" type="button" data-pick-template="technical" aria-pressed="false"><h3 data-copy="community.template.technical">技术型</h3><p data-copy="community.template.technical.blurb">结果、准备、步骤、检查、易错处。</p></button>
-          </div>
-          <form class="composer" data-draft-form>
-            <p><span data-copy="community.56">当前模板：</span><strong data-template-name data-copy="community.template.text">文字型</strong></p>
-            <label><span data-copy="community.57">标题
-              </span><input name="title" type="text" required maxlength="80" autocomplete="off">
-            </label>
-            <label><span data-copy="community.58">项目
-              </span><select name="domain" required>
-                <option value="" selected data-copy="community.tax.choose">选择项目</option>
-                <optgroup label="技术侧">
-                  <option value="music" data-copy="community.tax.project.music">音乐</option>
-                  <option value="art" data-copy="community.tax.project.art">美术</option>
-                  <option value="body" data-copy="community.tax.project.body">身体修习</option>
-                  <option value="mind" data-copy="community.tax.project.mind">心灵修习</option>
-                  <option value="medicine" data-copy="community.tax.project.medicine">医</option>
-                  <option value="esoteric" data-copy="community.tax.project.esoteric">玄术</option>
-                </optgroup>
-                <optgroup label="经验侧">
-                  <option value="philosophy" data-copy="community.tax.project.philosophy">哲学</option>
-                  <option value="travel" data-copy="community.tax.project.travel">旅行</option>
-                  <option value="cooking" data-copy="community.tax.project.cooking">烹饪饮食</option>
-                  <option value="digital" data-copy="community.tax.project.digital">数码技术</option>
-                  <option value="media" data-copy="community.tax.project.media">影像传媒</option>
-                  <option value="craft" data-copy="community.tax.project.craft">手工造物</option>
-                  <option value="language" data-copy="community.tax.project.language">语言学习</option>
-                  <option value="business" data-copy="community.tax.project.business">商务办公</option>
-                  <option value="care" data-copy="community.tax.project.care">生活养护</option>
-                  <option value="tradition" data-copy="community.tax.project.tradition">传统文化</option>
-                  <option value="finance" data-copy="community.tax.project.finance">理财规划</option>
-                  <option value="law" data-copy="community.tax.project.law">法务常识</option>
-                  <option value="garden" data-copy="community.tax.project.garden">农林园艺</option>
-                </optgroup>
-              </select>
-            </label>
-            <label data-sub-field hidden><span data-copy="community.tax.sublabel">子项目
-              </span><select name="sub" data-sub-select></select>
-            </label>
-            <label><span data-summary-label data-copy="community.template.text.summary">想说清的一句话</span>
-              <textarea name="summary" rows="3"></textarea>
-            </label>
-            <label data-materials-field hidden><span data-copy="community.59">开始前准备
-              </span><textarea name="materials" rows="3"></textarea>
-            </label>
-            <div data-chapters class="stack"></div>
-            <div class="actions">
-              <button class="text-btn" type="button" data-add-chapter data-copy="community.60">加一节</button>
-              <button class="primary-btn" type="submit" data-copy="community.61">保存到本机</button>
-              <button class="ghost-btn" type="button" data-preview data-copy="community.62">预览</button>
-              <button class="ghost-btn" type="button" data-local-preview data-copy="community.63">标为仅本机预览</button>
-              <button class="ghost-btn" type="button" data-print-current data-copy="community.64">打印 / 另存为 PDF</button>
-            </div>
-            <p data-draft-status class="status-line" role="status" aria-live="polite"></p>
-            <p data-publish-note class="empty-note" hidden data-copy="community.65">仅本机预览，待上线。没有发送给其他人，没有出现在上面的示例区，也没有增加积分。</p>
-          </form>
-          <article data-draft-preview class="draft-preview" hidden></article>
-          <h3 data-copy="community.66">本机草稿</h3>
-          <p class="status-line" data-copy="community.67">只有这台浏览器看得到。刷新不会把它变成社区里的公开内容。</p>
-          <ul class="draft-list" data-draft-list></ul>
-          <noscript><p class="empty-note" data-copy="community.68">整理、保存和筛选需要脚本。示例卡片在不运行脚本时仍然可以阅读。</p></noscript>
-        </section>
+            <p data-example-count aria-live="polite">正在显示全部项目。</p>
+          </form><div class="card-grid" data-live-courses></div><div class="card-grid" data-batch1-courses><article class="course-card" data-kind="course" data-search="技术侧 音乐 音乐 乐理 按上音体系李重光《音乐理论基础》脉络：全目录+前三章，可点钢琴发声、节拍器互动。" data-filter-card data-side="tech" data-domain="music"><div class="card-thumb" style="--c:#8ecfc8" aria-hidden="true"><span>音乐</span></div><p class="badge">乐理</p><p class="card-title"><a href="course-music-theory.html">基础音乐理论</a></p><p>按上音体系李重光《音乐理论基础》脉络：全目录+前三章，可点钢琴发声、节拍器互动。</p><p class="meta">站主发布 · 第一批内容 · 技术侧 / 音乐</p></article><article class="course-card" data-kind="course" data-search="技术侧 音乐 音乐 曲谱库 谱子 中提琴 小提琴 室内乐 下载 文件夹分类搜索排行" data-filter-card data-side="tech" data-domain="music"><div class="card-thumb" style="--c:#8ecfc8" aria-hidden="true"><span>音乐</span></div><p class="badge">曲谱库</p><p class="card-title"><a href="scores.html">曲谱库</a></p><p>文件夹分类：室内乐、中提琴、小提琴、交响乐、奏鸣曲，搜索下载上传，下载排行。</p><p class="meta">站主发布 · 个人学习交流 · 技术侧 / 音乐</p></article><article class="course-card" data-kind="course" data-domain="music" data-search="技术侧 音乐 音乐 课程 西方音乐史 考研 备考 711" data-filter-card data-side="tech" data-domain="music"><div class="card-thumb" style="--c:#8ecfc8" aria-hidden="true"><span>音乐</span></div><p class="badge">考研备考</p><p class="card-title"><a href="xifang-yinyueshi/index.html">西方音乐史考研</a></p><p>219 条名词解释与 30 篇简答（论述）全文，含上音 711 考纲对照与历年真题页。</p><p class="meta">站主发布 · 西方音乐史备考站 · 技术侧 / 音乐</p></article><article class="course-card" data-kind="course" data-search="技术侧 身体修习 身体修习 知识平台 体态地图点部位、评估方法、训练逻辑与就医红旗。" data-filter-card data-side="tech" data-domain="body" data-sub="rehab"><div class="card-thumb" style="--c:#d8b26a" aria-hidden="true"><span>身体修习</span></div><p class="badge">知识平台</p><p class="card-title"><a href="rehab.html">运动康复与体态矫正</a></p><p>体态地图点部位、评估方法、训练逻辑与就医红旗。</p><p class="meta">站主发布 · 第一批内容 · 技术侧 / 身体修习 / 运动康复与体态矫正</p></article><article class="course-card" data-kind="course" data-domain="body" data-sub="martial" data-search="技术侧 身体修习 身体修习 传统武道功法 人体解剖 传统武术 八步螳螂拳 肌肉图鉴" data-filter-card data-side="tech" data-domain="body" data-sub="martial"><div class="card-thumb" style="--c:#d8b26a" aria-hidden="true"><span>身体修习</span></div><p class="badge">传统武术</p><p class="card-title"><a href="shenti-xiuxi/index.html">人体解剖与传统武术</a></p><p>以人体肌肉模型为依托，用现代解剖视角分析传统武术：八步螳螂拳的姿态解剖、26 块肌肉 3D 图鉴与第一课课程阐释。</p><p class="meta">站主发布 · 身体修习板块 · 技术侧 / 身体修习 / 传统武道功法</p></article><article class="course-card" data-kind="course" data-domain="body" data-sub="martial" data-search="技术侧 身体修习 身体修习 传统武道功法 武当三丰太极拳 太极 一百零八势 推手 内功" data-filter-card data-side="tech" data-domain="body" data-sub="martial"><div class="card-thumb" style="--c:#d8b26a" aria-hidden="true"><span>身体修习</span></div><p class="badge">传统武道功法</p><p class="card-title"><a href="course-taiji.html">武当三丰太极拳</a></p><p>据刘嗣传原书整理六章：明理、行功基本功、形体、一百零八势拳架、推手、精进内功，示范图截取标明。</p><p class="meta">站主发布 · 身体修习板块 · 技术侧 / 身体修习 / 传统武道功法</p></article><article class="course-card" data-kind="course" data-search="技术侧 美术 美术 绘画 头颈肩动态、四肢体块比例、手脚步骤与景物分类。" data-filter-card data-side="tech" data-domain="art" data-sub="painting"><div class="card-thumb" style="--c:#c9a0b8" aria-hidden="true"><span>美术</span></div><p class="badge">绘画</p><p class="card-title"><a href="painting.html">人体绘画 · 景物绘画</a></p><p>头颈肩动态、四肢体块比例、手脚步骤与景物分类。</p><p class="meta">站主发布 · 第一批内容 · 技术侧 / 美术 / 绘画</p></article><article class="course-card" data-kind="course" data-search="经验侧 哲学 哲学 马哲 唯物论、辩证法、认识论、唯物史观系统讲解与自测。" data-filter-card data-side="experience" data-domain="philosophy" data-sub="marxism"><div class="card-thumb" style="--c:#93b8d8" aria-hidden="true"><span>哲学</span></div><p class="badge">马哲</p><p class="card-title"><a href="marxism.html">马克思主义基本原理</a></p><p>唯物论、辩证法、认识论、唯物史观系统讲解与自测。</p><p class="meta">站主发布 · 第一批内容 · 经验侧 / 哲学 / 马哲等</p></article><article class="course-card" data-kind="course" data-search="经验侧 烹饪饮食 烹饪饮食 烹饪 200道按做法与地方菜系双分类，冰箱食材多选筛选，食材备菜佐料过程齐全。" data-filter-card data-side="experience" data-domain="cooking"><div class="card-thumb" style="--c:#a8c686" aria-hidden="true"><span>烹饪饮食</span></div><p class="badge">烹饪</p><p class="card-title"><a href="course-home-cooking.html">家常菜200道</a></p><p>200道按做法与地方菜系双分类，冰箱食材多选筛选，食材备菜佐料过程齐全。</p><p class="meta">站主发布 · 第一批内容 · 经验侧 / 烹饪饮食</p></article><article class="course-card" data-kind="course" data-search="经验侧 传统文化 传统文化 民俗 省份形状真地图与方格示意可切换对照，悬停高亮、点击放大进省份民俗历史人物。" data-filter-card data-side="experience" data-domain="tradition"><div class="card-thumb" style="--c:#d8b26a" aria-hidden="true"><span>传统文化</span></div><p class="badge">民俗</p><p class="card-title"><a href="tradition.html">传统文化 · 中国地图</a></p><p>省份形状真地图与方格示意可切换对照，悬停高亮、点击放大进省份民俗历史人物。</p><p class="meta">站主发布 · 第一批内容 · 经验侧 / 传统文化</p></article><article class="course-card" data-kind="course" data-search="经验侧 理财规划 理财规划 理财 开户前必备知识、A股规则、风险与财报基础，不荐股。" data-filter-card data-side="experience" data-domain="finance"><div class="card-thumb" style="--c:#93b8d8" aria-hidden="true"><span>理财规划</span></div><p class="badge">理财</p><p class="card-title"><a href="course-stock.html">股票入门</a></p><p>开户前必备知识、A股规则、风险与财报基础，不荐股。</p><p class="meta">站主发布 · 第一批内容 · 经验侧 / 理财规划</p></article><article class="course-card" data-kind="course" data-search="经验侧 法务常识 法务常识 民法典 民法典七编与常用法律，翻页阅读，官方来源。" data-filter-card data-side="experience" data-domain="law"><div class="card-thumb" style="--c:#8ecfc8" aria-hidden="true"><span>法务常识</span></div><p class="badge">民法典</p><p class="card-title"><a href="law.html">法律常识电子书</a></p><p>民法典七编与常用法律，翻页阅读，官方来源。</p><p class="meta">站主发布 · 第一批内容 · 经验侧 / 法务常识</p></article><article class="course-card" data-kind="course" data-search="经验侧 手工造物 手工造物 手工 八种针法SVG动态示意、步骤用途与选针表。" data-filter-card data-side="experience" data-domain="craft"><div class="card-thumb" style="--c:#c9a0b8" aria-hidden="true"><span>手工造物</span></div><p class="badge">手工</p><p class="card-title"><a href="craft-sewing.html">缝纫针法</a></p><p>八种针法SVG动态示意、步骤用途与选针表。</p><p class="meta">站主发布 · 第一批内容 · 经验侧 / 手工造物</p></article><article class="course-card" data-kind="course" data-search="经验侧 手工造物 手工造物 手工 八个结的场景用途好处，可拖动收紧预览。" data-filter-card data-side="experience" data-domain="craft"><div class="card-thumb" style="--c:#c9a0b8" aria-hidden="true"><span>手工造物</span></div><p class="badge">手工</p><p class="card-title"><a href="craft-knots.html">绳结技法</a></p><p>八个结的场景用途好处，可拖动收紧预览。</p><p class="meta">站主发布 · 第一批内容 · 经验侧 / 手工造物</p></article><article class="course-card" data-kind="course" data-search="经验侧 旅行 旅行 打卡 34省景点地图，涂抹打卡变星点汇聚统计。" data-filter-card data-side="experience" data-domain="travel"><div class="card-thumb" style="--c:#93b8d8" aria-hidden="true"><span>旅行</span></div><p class="badge">打卡</p><p class="card-title"><a href="travel-china.html">中国内地旅行</a></p><p>34省景点地图，涂抹打卡变星点汇聚统计。</p><p class="meta">站主发布 · 第一批内容 · 经验侧 / 旅行</p></article><article class="course-card" data-kind="course" data-search="经验侧 旅行 旅行 国家 26国景点、何时去与注意事项，区域筛选搜索。" data-filter-card data-side="experience" data-domain="travel"><div class="card-thumb" style="--c:#93b8d8" aria-hidden="true"><span>旅行</span></div><p class="badge">国家</p><p class="card-title"><a href="travel-world.html">世界旅行</a></p><p>26国景点、何时去与注意事项，区域筛选搜索。</p><p class="meta">站主发布 · 第一批内容 · 经验侧 / 旅行</p></article></div><p class="wall-empty" data-wall-empty hidden>这一类还没有内容。可以点右上角「把你的技能发出来」，做第一个发布的人。</p></div></section>
       </div>
     </main>
     <footer class="site-footer">
-      <p data-copy="site.footer">化山湖 · 技能学习空间。邀请登录和社区提交已经可以使用。学习笔记和本机草稿默认只留在这台设备上。示例课程的视频和外链还没有配置。</p>
+      <p data-copy="site.footer">化山湖 · 技能交流空间。邀请登录和社区提交已经可以使用。我的学习心得默认只留在自己账户，未同意不公开。</p>
       <p class="device-note" data-copy="site.device-note">如果这是共用电脑，离开前请清除本机数据。</p>
       <p><button class="text-btn" type="button" data-clear-local data-copy="site.clear">清除这台设备上的本机数据</button> <span data-clear-status aria-live="polite"></span></p>
     </footer>
@@ -405,11 +112,12 @@
   <script src="assets/js/auth-config.js"></script>
   <script src="assets/js/authing.js"></script>
   <script src="assets/js/cloudbase-config.js"></script>
-  <script src="assets/js/cloudbase-api.js"></script>
-  <script src="assets/js/site.js"></script>
+  <script src="assets/js/cloudbase-api.js?v=upload20261231"></script>
+  <script src="assets/js/site.js?v=upload20261231"></script>
   <script src="assets/js/taxonomy.js"></script>
-  <script src="assets/js/community.js"></script>
-  <script src="assets/js/publish.js"></script>
-  <script src="assets/js/copy.js"></script>
+  <script src="assets/js/community.js?v=classifier20270101"></script>
+  <script src="assets/js/publish.js?v=classifier20270101"></script>
+  <script src="assets/js/copy.js?v=editfix20261231"></script>
+  <script src="assets/js/admin.js?v=editfix20261231"></script>
 </body>
 </html>

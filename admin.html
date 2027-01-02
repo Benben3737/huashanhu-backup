@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="化山湖技能社区的介绍、边界、鸣谢与赞助说明。">
+  <title>监控 · 化山湖</title>
+  <link rel="icon" href="favicon.svg?v=n3-20261225" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/logo-square.png?v=n3-20261225">
+  <link rel="stylesheet" href="assets/css/site.css?v=mobilemenu20270101">
+  <script src="assets/js/copy-data.js"></script>
+  <script>
+  (function(){try{var d=window.__HSH_COPY__||{copies:{},hidden:[],version:0};
+  try{var c=JSON.parse(localStorage.getItem("hsh.copy.v1")||"null");if(c&&(c.version||0)>(d.version||0))d=c;}catch(e){}
+  window.__HSH_COPY__=d;var hidden={};(d.hidden||[]).forEach(function(k){hidden[k]=1;});
+  function applyOne(el){var k=el.getAttribute("data-copy");if(!k)return;
+  if(hidden[k]){el.style.display="none";return;}
+  if(Object.prototype.hasOwnProperty.call(d.copies||{},k))el.textContent=d.copies[k];}
+  window.__HSH_APPLY_COPY__=function(root){(root.querySelectorAll?root.querySelectorAll("[data-copy]"):[]).forEach(applyOne);};
+  if((d.version||0)>0&&window.MutationObserver){var ob=new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.hasAttribute&&n.hasAttribute("data-copy"))applyOne(n);if(n.querySelectorAll)n.querySelectorAll("[data-copy]").forEach(applyOne);});});});
+  ob.observe(document.documentElement,{childList:true,subtree:true});window.__HSH_COPY_OBSERVER__=ob;}
+  
+  /* 登录身份首屏同步:解析期就把欢迎/身份写好,不等异步脚本,刷新不闪不卡 */
+  var sess=null;try{sess=JSON.parse(sessionStorage.getItem("huashanhu.authing.session")||"null");if(sess&&(!sess.exp||sess.exp*1000<=Date.now()))sess=null;}catch(e){sess=null;}
+  var isAdmin=false;try{isAdmin=!!(sess&&sess.email&&localStorage.getItem("hsh.admin.v1")===sess.email);}catch(e){}
+  if(sess){
+    var who=sess.name||(sess.email||"").split("@")[0]||"受邀成员";
+    var role=isAdmin?"站主 · 管理员":"受邀成员";
+    window.__HSH_IDENTITY__={who:who,email:sess.email||"",role:role,isAdmin:isAdmin};
+    var paintId=function(n){
+      if(!n||n.nodeType!==1)return;
+      var banner=n.classList&&n.classList.contains("proto-banner")?n:(n.querySelector?n.querySelector(".proto-banner"):null);
+      if(banner&&!banner.hasAttribute("data-id-done")){banner.setAttribute("data-id-done","1");banner.removeAttribute("data-copy");banner.textContent="欢迎你，"+who+(sess.email?"（"+sess.email+"）":"")+" · "+role;}
+      var login=n.querySelector?n.querySelector('.header-actions a[href="invite.html"]'):null;
+      if(login&&!login.hasAttribute("data-id-done")){login.setAttribute("data-id-done","1");login.removeAttribute("data-copy");login.textContent=who;login.title=(sess.email||who)+" · "+role;login.href="notes.html";}
+      if(isAdmin){
+        var nav=n.querySelector?n.querySelector("#site-nav"):null;
+        if(nav&&!nav.querySelector("[data-admin-nav]")){var a=document.createElement("a");a.href="admin.html";a.textContent="监控";a.setAttribute("data-admin-nav","");if(/admin\.html$/.test(location.pathname))a.setAttribute("aria-current","page");nav.appendChild(a);}
+        var acts=n.querySelector?n.querySelector(".header-actions"):null;
+        if(acts&&!acts.querySelector("[data-admin-edit-toggle]")){var b=document.createElement("button");b.type="button";b.className="text-btn";b.textContent="编辑文字";b.setAttribute("data-admin-edit-toggle","");acts.appendChild(b);}
+      }
+    };
+    var io2=null;if(window.MutationObserver){io2=new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(paintId);});});io2.observe(document.documentElement,{childList:true,subtree:true});}
+    document.addEventListener("DOMContentLoaded",function(){paintId(document.body);if(io2)io2.disconnect();});
+  }
+}catch(e){}})();
+  </script>
+<link rel="stylesheet" href="assets/css/mobile.css?v=mobiledensity20270101">
+</head>
+<body data-admin-page>
+  <a class="skip" href="#content" data-copy="site.skip">跳到主要内容</a>
+  <div class="ink-field" aria-hidden="true">
+    <svg class="ink-wash" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <radialGradient id="mistA" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#8ecfc8" stop-opacity="0.18"/>
+          <stop offset="72%" stop-color="#8ecfc8" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <ellipse class="mist mist-a" cx="180" cy="140" rx="320" ry="140" fill="url(#mistA)"/>
+      <ellipse class="mist mist-b" cx="1220" cy="220" rx="360" ry="150" fill="url(#mistA)"/>
+    </svg>
+  </div>
+  <div data-inert-root>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="化山湖，技能交流空间">
+        <img src="assets/img/mark.svg?v=polish20261231" alt="" width="68" height="68">
+        <span><strong data-copy="site.brand">化山湖</strong><small data-copy="site.tagline">技能交流空间</small></span>
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="菜单"><span class="menu-bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
+      <nav id="site-nav" class="site-nav" aria-label="主导航"><a href="index.html" data-copy="site.nav.home">首页</a><a href="community.html" data-copy="site.nav.community">社区·技能</a><a href="notes.html" data-copy="site.nav.notes">我的学习</a><a href="points.html" data-copy="site.nav.points">积分</a><a href="about.html" data-copy="site.nav.about">关于</a></nav>
+      <div class="header-actions">
+        <a class="text-btn" href="invite.html" data-copy="site.nav.login">邀请登录</a>
+      </div>
+    </header>
+    <p class="proto-banner" data-copy="site.banner">欢迎</p>
+    <main id="content" class="shell">
+      <header class="page-head">
+        <p class="kicker">管理员</p>
+        <h1>监控</h1>
+        <p class="lede">网站使用情况、成员、内容与成本。当前管理员：<span data-stat-admin>核验中…</span>。在任意页面点右上角「编辑文字」，点一段文字即可改、隐藏或恢复默认，保存实时上云。</p>
+      </header>
+      <p class="admin-denied" data-admin-denied hidden></p>
+      <div data-admin-main hidden>
+        <section class="admin-grid" aria-label="关键数字">
+          <article class="quiet-card admin-card"><small>近 7 天页面访问</small><strong data-stat-pageviews>—</strong></article>
+          <article class="quiet-card admin-card"><small>近 7 天访客</small><strong data-stat-visitors>—</strong></article>
+          <article class="quiet-card admin-card"><small>近 7 天登录次数</small><strong data-stat-logins>—</strong></article>
+          <article class="quiet-card admin-card"><small>登录过的成员</small><strong data-stat-members>—</strong></article>
+          <article class="quiet-card admin-card"><small>已发布课程</small><strong data-stat-courses>—</strong></article>
+          <article class="quiet-card admin-card"><small>管理员改过的文案</small><strong data-stat-overrides>—</strong></article>
+        </section>
+        <section class="quiet-card admin-section"><h2>近 7 天访问趋势</h2><div data-stat-days></div></section>
+        <section class="quiet-card admin-section"><h2>页面访问排行</h2><div data-stat-pages></div></section>
+        <section class="quiet-card admin-section"><h2>成员（登录记录）</h2><div data-stat-members-list></div>
+          <p class="admin-note">这里记的是在本站登录过的成员。Authing 用户池里已邀请总人数需在 Authing 控制台用户管理里看，管理接口未接通，不编数。</p></section>
+        <section class="quiet-card admin-section"><h2>成本与套餐</h2><div data-stat-billing></div>
+          <p class="admin-note"><a href="https://console.cloud.tencent.com/tcb" target="_blank" rel="noopener">打开腾讯云 CloudBase 控制台</a> · <a href="https://console.authing.cn" target="_blank" rel="noopener">打开 Authing 控制台</a></p></section>
+        <section class="quiet-card admin-section"><h2>文案编辑记录</h2><div data-stat-history></div></section>
+      </div>
+      <style>
+        .admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin:24px 0}
+        .admin-card small{display:block;opacity:.72;margin-bottom:8px}
+        .admin-card strong{font-size:32px;line-height:1.1}
+        .admin-section{margin:16px 0}
+        .admin-row{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid rgba(230,226,216,.12);flex-wrap:wrap}
+        .admin-row small{opacity:.7}
+        .admin-bar-row{display:grid;grid-template-columns:56px 1fr 40px;align-items:center;gap:12px;padding:6px 0}
+        .admin-bar{height:12px;border-radius:999px;background:rgba(230,226,216,.12);overflow:hidden}
+        .admin-bar i{display:block;height:100%;background:#8ecfc8;border-radius:999px}
+        .admin-note{opacity:.75;font-size:14px;line-height:1.7}
+        .admin-denied{border:1px solid rgba(142,207,200,.4);border-radius:16px;padding:20px;line-height:1.8}
+        @media (max-width:640px){.admin-card strong{font-size:26px}.admin-bar-row{grid-template-columns:48px 1fr 36px}}
+      </style>
+    </main>
+    <footer class="site-footer">
+      <p data-copy="site.footer">化山湖 · 技能交流空间。邀请登录和社区提交已经可以使用。我的学习心得默认只留在自己账户，未同意不公开。示例课程的视频和外链还没有配置。</p>
+      <p class="device-note" data-copy="site.device-note">如果这是共用电脑，离开前请清除本机数据。</p>
+      <p><button class="text-btn" type="button" data-clear-local data-copy="site.clear">清除这台设备上的本机数据</button> <span data-clear-status aria-live="polite"></span></p>
+    </footer>
+  </div>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/links.js"></script>
+  <script src="assets/js/site.js?v=menu20261231"></script>
+  <script src="assets/js/auth-config.js"></script>
+  <script src="assets/js/authing.js"></script>
+  <script src="assets/js/cloudbase-config.js"></script>
+  <script src="assets/js/cloudbase-api.js?v=menu20261231"></script>
+  <script src="assets/js/copy.js?v=editfix20261231"></script>
+  <script src="assets/js/admin.js?v=editfix20261231"></script>
+</body>
+</html>

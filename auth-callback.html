@@ -7,7 +7,8 @@
   <meta name="robots" content="noindex, nofollow">
   <title>登录回调 · 化山湖</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/site.css?v=mobilemenu20270101">
+<link rel="stylesheet" href="assets/css/mobile.css?v=mobiledensity20270101">
 </head>
 <body>
   <a class="skip" href="#content" data-copy="site.skip">跳到主要内容</a>
@@ -30,7 +31,7 @@
         <span><strong data-copy="site.brand">化山湖</strong><small data-copy="site.tagline">技能学习空间</small></span>
       </a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="打开菜单"><span data-menu-label>菜单</span></button>
-      <nav id="site-nav" class="site-nav" aria-label="主导航"><a href="index.html" data-copy="site.nav.home">首页</a><a href="community.html" data-copy="site.nav.community">社区课程作品</a><a href="notes.html" data-copy="site.nav.notes">学习笔记</a><a href="points.html" data-copy="site.nav.points">积分</a><a href="about.html" data-copy="site.nav.about">关于</a></nav>
+      <nav id="site-nav" class="site-nav" aria-label="主导航"><a href="index.html" data-copy="site.nav.home">首页</a><a href="community.html" data-copy="site.nav.community">社区课程作品</a><a href="notes.html" data-copy="site.nav.notes">我的学习</a><a href="points.html" data-copy="site.nav.points">积分</a><a href="about.html" data-copy="site.nav.about">关于</a></nav>
       <div class="header-actions">
         <a class="text-btn" href="invite.html" data-copy="site.nav.login">邀请登录</a>
       </div>
@@ -46,15 +47,20 @@
       <p><a href="invite.html" data-copy="auth-callback.04">返回邀请登录</a></p>
     </main>
     <footer class="site-footer">
-      <p data-copy="site.footer">化山湖 · 技能学习空间。邀请登录和社区提交已经可以使用。学习笔记和本机草稿默认只留在这台设备上。示例课程的视频和外链还没有配置。</p>
+      <p data-copy="site.footer">化山湖 · 技能学习空间。邀请登录和社区提交已经可以使用。我的学习心得默认只留在自己账户，未同意不公开。示例课程的视频和外链还没有配置。</p>
     </footer>
   </div>
   <script src="assets/js/auth-config.js"></script>
-  <script src="assets/js/authing.js"></script>
+  <script src="assets/js/authing.js?v=mylearn20261231"></script>
   <script src="assets/js/site.js"></script>
   <script>
     window.HuashanhuAuth.completeLogin(location.search).then(function (result) {
       document.querySelector("[data-callback-status]").textContent = result.message;
+      if (result.ok && sessionStorage.getItem("hsh.mylearn.returnTo") === "notes.html") {
+        sessionStorage.removeItem("hsh.mylearn.returnTo");
+        sessionStorage.removeItem("hsh.mylearn.loginSkipped");
+        location.replace("notes.html");
+      }
     }).catch(function () {
       document.querySelector("[data-callback-status]").textContent = "没有连上 Authing。没有登录，也没有建立会话。";
     });
