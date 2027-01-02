@@ -3,7 +3,7 @@
      几何与定版图一致: L圆融外圈 + G一线化形山湖 + 小人抽象山间日出.
      蜡笔颗粒为位图效果, 此处以 feTurbulence 粗糙滤镜模拟; 路径本身可编辑.
      透明底(2026-12-28去黑框,与网页背景融合) 色值: 米白 #ede6d6 湖绿 #60cd8a 湖青 #4abeb6 日金 #eebe58 -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="化山湖标志，圆融外圈中一线化形的山湖与山间日出">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="105 0 820 820" width="1024" height="1024" role="img" aria-label="化山湖标志，圆融外圈中一线化形的山湖与山间日出">
 <title>化山湖</title>
 <defs>
 <linearGradient id="ringTop" x1="0" y1="0" x2="1" y2="0">
